@@ -47,7 +47,7 @@ import picasapy.app
 
 _APP_DIR = Path(picasapy.app.__file__).parent
 _MENU_QML = _APP_DIR / "qml" / "PicasaPy" / "PicasaFileMenu.qml"
-_TS_PATH = _APP_DIR / "i18n" / "picasapy_hu.ts"
+_TS_PATH = _APP_DIR / "i18n" / "picasapy_en.ts"
 
 
 def _elem(root, nev):
@@ -275,7 +275,7 @@ class TestForrasEsFordítas:
             k.replace("&", ""): v.replace("&", "")
             for k, v in forditasok.items()
         }
-        assert tiszta.get("Import From...") == "Importálás forrása…"
+        assert tiszta.get("Import From...") == "Import From..."
 
 
 @pytest.mark.parametrize(

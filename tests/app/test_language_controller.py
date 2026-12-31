@@ -31,16 +31,17 @@ class TestLanguageCatalogue:
         assert DEFAULT_LANGUAGE == "en"
 
     def test_all_41_languages_are_offered(self):
-        assert len(SUPPORTED_LANGUAGES) == 41
-        assert {"en", "enUK", "hu", "pt-BR", "zh-CN", "zh-TW"} <= set(
+        assert len(SUPPORTED_LANGUAGES) == 40
+        assert {"en", "enUK", "pt-BR", "zh-CN", "zh-TW"} <= set(
             SUPPORTED_LANGUAGES
         )
+        assert "hu" not in SUPPORTED_LANGUAGES
 
     def test_all_languages_follow_the_original_langnames_order(self):
         # #4313: a nyelvválasztó sorrendje a kinyert langnames.xml-é.
         assert SUPPORTED_LANGUAGES == (
             "ar", "fa", "iw", "id", "ca", "da", "de", "enUK", "en", "es", "fr",
-            "hr", "it", "lv", "lt", "hu", "nl", "no", "pl", "pt", "pt-BR", "ro",
+            "hr", "it", "lv", "lt", "nl", "no", "pl", "pt", "pt-BR", "ro",
             "sk", "sl", "fi", "sv", "fil", "vi", "tr", "cs", "el", "ru", "sr",
             "uk", "bg", "hi", "th", "zh-CN", "zh-TW", "ja", "ko",
         )
@@ -49,19 +50,17 @@ class TestLanguageCatalogue:
         assert LANGUAGE_KEY == "general/language"
         assert PENDING_LANGUAGE_KEY == "general/language_pending"
 
-    @pytest.mark.parametrize("value", ["en", "hu", "de", "enUK", "pt-BR", "zh-CN"])
+    @pytest.mark.parametrize("value", ["en", "de", "enUK", "pt-BR", "zh-CN"])
     def test_supported_values_pass_through(self, value):
         assert coerce_language(value) == value
 
-    @pytest.mark.parametrize("value", ["", None, 42, "hu_HU", "EN", "klingon"])
+    @pytest.mark.parametrize("value", ["", None, 42, "hu", "hu_HU", "EN", "klingon"])
     def test_unknown_values_fall_back(self, value):
-        # a kézzel elrontott beállítás sosem tehet elérhetetlenné a felületet;
-        # a nyelvi VÁLTOZATOT (hu_HU) viszont ismerjük fel
+        # a kézzel elrontott vagy már nem támogatott beállítás sosem tehet
+        # elérhetetlenné a felületet.
         result = coerce_language(value)
         assert result in SUPPORTED_LANGUAGES
-        if value == "hu_HU":
-            assert result == "hu"
-        elif value == "EN":
+        if value == "EN":
             assert result == "en"
         else:
             assert result == DEFAULT_LANGUAGE
@@ -85,24 +84,24 @@ class TestResolveStartupLanguage:
         assert settings.value(PENDING_LANGUAGE_KEY) == "en"
 
     def test_no_pending_change_keeps_current(self, settings):
-        settings.setValue(LANGUAGE_KEY, "hu")
-        assert resolve_startup_language(settings) == "hu"
-        assert settings.value(LANGUAGE_KEY) == "hu"
+        settings.setValue(LANGUAGE_KEY, "de")
+        assert resolve_startup_language(settings) == "de"
+        assert settings.value(LANGUAGE_KEY) == "de"
 
     def test_pending_change_is_applied_and_synced(self, settings):
         # a Beállítások OK-jára beállt, de MÉG nem alkalmazott választás
         settings.setValue(LANGUAGE_KEY, "en")
-        settings.setValue(PENDING_LANGUAGE_KEY, "hu")
-        assert resolve_startup_language(settings) == "hu"
-        assert settings.value(LANGUAGE_KEY) == "hu"
+        settings.setValue(PENDING_LANGUAGE_KEY, "de")
+        assert resolve_startup_language(settings) == "de"
+        assert settings.value(LANGUAGE_KEY) == "de"
         # a következő induláson már nincs mit alkalmazni
-        assert resolve_startup_language(settings) == "hu"
+        assert resolve_startup_language(settings) == "de"
 
     def test_second_call_is_a_no_op(self, settings):
         settings.setValue(LANGUAGE_KEY, "en")
-        settings.setValue(PENDING_LANGUAGE_KEY, "hu")
+        settings.setValue(PENDING_LANGUAGE_KEY, "de")
         resolve_startup_language(settings)
-        assert resolve_startup_language(settings) == "hu"
+        assert resolve_startup_language(settings) == "de"
 
     def test_system_pending_resolves_and_stays_pending(self, settings):
         # a "rendszer szerint" választás minden induláskor ÚJRA feloldódik,
@@ -115,10 +114,10 @@ class TestResolveStartupLanguage:
         assert settings.value(PENDING_LANGUAGE_KEY) == SYSTEM_LANGUAGE_CODE
 
     def test_unknown_pending_falls_back_to_current(self, settings):
-        settings.setValue(LANGUAGE_KEY, "hu")
+        settings.setValue(LANGUAGE_KEY, "de")
         settings.setValue(PENDING_LANGUAGE_KEY, "klingon")
-        assert resolve_startup_language(settings) == "hu"
-        assert settings.value(PENDING_LANGUAGE_KEY) == "hu"
+        assert resolve_startup_language(settings) == "de"
+        assert settings.value(PENDING_LANGUAGE_KEY) == "de"
 
 
 @pytest.fixture
@@ -148,24 +147,24 @@ class TestLanguageSetting:
         assert controller.pendingLanguage == "en"
 
     def test_set_language_queues_but_does_not_switch(self, controller):
-        controller.setLanguage("hu")
-        assert controller.pendingLanguage == "hu"
+        controller.setLanguage("de")
+        assert controller.pendingLanguage == "de"
         assert controller.language == "en", (
             "#3555: a futó felület nyelve csak a következő indításkor vált"
         )
 
     def test_pending_is_persisted_separately(self, controller):
-        controller.setLanguage("hu")
-        assert controller._get_settings().value(PENDING_LANGUAGE_KEY) == "hu"
+        controller.setLanguage("de")
+        assert controller._get_settings().value(PENDING_LANGUAGE_KEY) == "de"
         assert controller._get_settings().value(LANGUAGE_KEY) == "en"
 
     def test_unknown_language_is_ignored(self, controller):
-        controller.setLanguage("hu")
+        controller.setLanguage("de")
         controller.setLanguage("klingon")
-        assert controller.pendingLanguage == "hu", "a hibás választás nem ronthatja el"
+        assert controller.pendingLanguage == "de", "a hibás választás nem ronthatja el"
 
     def test_system_choice_is_accepted_as_pending(self, controller):
-        controller.setLanguage("hu")
+        controller.setLanguage("de")
         controller.setLanguage(SYSTEM_LANGUAGE_CODE)
         assert controller.pendingLanguage == SYSTEM_LANGUAGE_CODE
 
@@ -174,18 +173,18 @@ class TestLanguageSetting:
         controller.pendingLanguageChanged.connect(
             lambda: seen.append(controller.pendingLanguage)
         )
-        controller.setLanguage("hu")
-        controller.setLanguage("hu")
-        assert seen == ["hu"]
+        controller.setLanguage("de")
+        controller.setLanguage("de")
+        assert seen == ["de"]
 
     def test_language_changed_does_not_fire_on_setlanguage(self, controller):
         seen = []
         controller.languageChanged.connect(lambda: seen.append(controller.language))
-        controller.setLanguage("hu")
+        controller.setLanguage("de")
         assert seen == [], "a setLanguage nem válthat fordítót futás közben"
 
     def test_applied_by_a_new_controller_next_start(self, controller, tmp_path):
-        controller.setLanguage("hu")
+        controller.setLanguage("de")
 
         from picasapy.app.controller import AppController
         from picasapy.app.thumbnail_provider import ThumbnailProvider
@@ -198,8 +197,8 @@ class TestLanguageSetting:
             settings=controller._get_settings(),
             watched_file=tmp_path / "WatchedFolders.txt",
         )
-        assert second.language == "hu"
-        assert second.pendingLanguage == "hu"
+        assert second.language == "de"
+        assert second.pendingLanguage == "de"
 
 
 class TestOwnLanguageNames:
@@ -207,7 +206,8 @@ class TestOwnLanguageNames:
         # a nevek a SAJÁT nyelvükön állnak, a felület nyelvétől függetlenül
         # a hivatalos `Lang::enUS` felirat — a mi `en` kódunk ez (spec A: #6)
         assert controller.ownLanguageName("en") == "English (US)"
-        assert controller.ownLanguageName("hu") == "Magyar"
+        assert controller.ownLanguageName("de") == "Deutsch"
+        assert controller.ownLanguageName("hu") == "hu"
 
     def test_system_suffix_is_a_locale_code(self, controller):
         suffix = controller.systemLanguageSuffix
@@ -248,7 +248,7 @@ class TestApplicationLanguagePath:
 
         monkeypatch.delenv("PICASAPY_LANG", raising=False)
         settings.setValue(LANGUAGE_KEY, "en")
-        settings.setValue(PENDING_LANGUAGE_KEY, "hu")
+        settings.setValue(PENDING_LANGUAGE_KEY, "de")
         assert application._configured_language(settings) == "en"
         assert settings.value(LANGUAGE_KEY) == "en"
         assert settings.value(PENDING_LANGUAGE_KEY) == "hu"
@@ -258,14 +258,14 @@ class TestApplicationLanguagePath:
 
         monkeypatch.delenv("PICASAPY_LANG", raising=False)
         settings.setValue(LANGUAGE_KEY, "en")
-        settings.setValue(PENDING_LANGUAGE_KEY, "hu")
-        assert application._startup_language(settings) == "hu"
-        assert application._configured_language(settings) == "hu"
+        settings.setValue(PENDING_LANGUAGE_KEY, "de")
+        assert application._startup_language(settings) == "de"
+        assert application._configured_language(settings) == "de"
 
     def test_environment_wins_on_both_paths(self, settings, monkeypatch):
         from picasapy.app import application
 
         monkeypatch.setenv("PICASAPY_LANG", "hu_HU")
         settings.setValue(PENDING_LANGUAGE_KEY, "en")
-        assert application._configured_language(settings) == "hu"
-        assert application._startup_language(settings) == "hu"
+        assert application._configured_language(settings) == "en"
+        assert application._startup_language(settings) == "en"

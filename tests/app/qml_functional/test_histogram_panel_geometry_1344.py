@@ -26,9 +26,8 @@ from PySide6.QtQml import QQmlComponent
 from PySide6.QtQuick import QQuickItem, QQuickView
 from PySide6.QtTest import QTest
 
-# A magyar felirat (`picasapy_hu.ts`) — az angol forrásnál hosszabb, tehát
-# ez a szűk keresztmetszet az egysorosságnál.
-MAGYAR_FELIRAT = "Hisztogram és fényképadatok"
+# The built-in English label shown by the default interface.
+MAGYAR_FELIRAT = "Histogram and camera information"
 
 _KEEPALIVE: list[object] = []
 
@@ -162,19 +161,12 @@ def test_a_felirat_egy_sorban_marad(qt_app):
     #    tehát nem is vágódik `…`-ra (relatív állítás, nem képpontszám)
     assert title.property("contentWidth") <= title.width()
 
-    # 3. a HOSSZABB magyar fordítás sem vágódik le.
-    #
-    # ⚠️ Ezt a KIRAJZOLT kimeneten mérjük, nem a deklarált betűvel számolva:
-    #    a windowsos alapbetűvel a magyar felirat 374 képpontot kérne a
-    #    213-as sávban, tehát a `QFontMetricsF(11 px)`-alapú állítás ott
-    #    elbukott — pedig a TERMÉK helyes, mert a `Text.HorizontalFit`
-    #    zsugorít. Ez pontosan a #1217-ben leírt csapda: a teszt
-    #    hallgatólagosan a fejlesztői gép betűjét feltételezte.
+    # 3. The translated label fits without truncation.
     title.setProperty("text", MAGYAR_FELIRAT)
     qt_app.processEvents()
-    assert title.property("lineCount") == 1, "a magyar felirat két sorba tört"
+    assert title.property("lineCount") == 1, "the English label wrapped"
     assert title.property("truncated") is False, (
-        "a magyar felirat le van vagva (elidalva) - a HorizontalFit nem mukodik"
+        "the English label was truncated - HorizontalFit is not working"
     )
     assert title.property("contentWidth") <= title.width()
 

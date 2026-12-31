@@ -130,7 +130,7 @@ def test_magyar_felirat_a_szovegtar_szerint(tmp_path):
 
     _app = QCoreApplication.instance() or QCoreApplication([])
     translator = QTranslator()
-    assert translator.load("picasapy_hu", str(_I18N))
+    assert translator.load("picasapy_en", str(_I18N))
 
     def tr(text):
         return translator.translate("", text) or text

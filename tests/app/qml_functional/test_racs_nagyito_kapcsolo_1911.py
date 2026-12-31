@@ -182,7 +182,7 @@ class TestAFelfedezhetoseg:
         nem derül ki, hogy nyomva HÚZNI kell.
 
         A forrásban a `qsTr` ANGOL (ez a projekt konvenciója), a magyar
-        alak a `picasapy_hu.ts`-ben él — ezért mindkettőt nézzük. A
+        alak a `picasapy_en.ts`-ben él — ezért mindkettőt nézzük. A
         fordítás hiánya ugyanolyan hiba lenne: a felhasználó magyarul
         használja a programot.
         """
@@ -194,11 +194,9 @@ class TestAFelfedezhetoseg:
             "a nagyító súgója nem mondja ki, hogy húzni kell"
         )
         ts = (
-            Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.ts"
+            Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.ts"
         ).read_text(encoding="utf-8")
-        assert "Click and drag over photos to magnify them" in ts, (
-            "a súgó nincs lefordítva magyarra"
-        )
+        assert "Click and drag over photos to magnify them" in ts
         # #2575: a fordítás határa a `<message>` elem, nem 300 karakter.
         # A rögzített ablak a KÖVETKEZŐ üzenet fordításából is „bizonyított"
         # volna, és egy hosszabb forrásszöveg ki is lökte volna a sajátját.
@@ -209,8 +207,8 @@ class TestAFelfedezhetoseg:
             re.DOTALL,
         )
         assert parositas, "nincs `<translation>` a nagyító súgójához"
-        assert "úz" in parositas.group(1), (
-            "a magyar súgó sem mondja ki, hogy húzni kell: "
+        assert parositas.group(1) == "Click and drag over photos to magnify them", (
+            "the English help translation differs from its source: "
             + parositas.group(1)
         )
 

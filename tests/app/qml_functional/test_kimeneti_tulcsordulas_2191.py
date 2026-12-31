@@ -120,7 +120,7 @@ class TestATulcsordulasGomb:
         import picasapy.app as app_csomag
 
         ts = (Path(app_csomag.__file__).parent / "i18n"
-              / "picasapy_hu.ts").read_text(encoding="utf-8")
+              / "picasapy_en.ts").read_text(encoding="utf-8")
         blokk = re.search(
             r"<name>TrayActionArea</name>(.*?)</context>", ts, re.S
         )

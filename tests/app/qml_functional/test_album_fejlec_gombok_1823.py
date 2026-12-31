@@ -32,7 +32,7 @@ from tests.support.qml_blokk import blokk_horgony_utan
 _KEEP_ALIVE: list = []
 
 _TS = (
-    Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.ts"
+    Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.ts"
 ).read_text(encoding="utf-8")
 _QML_DIR = Path(picasapy.app.__file__).parent / "qml" / "PicasaPy"
 _FEED = "\n".join(

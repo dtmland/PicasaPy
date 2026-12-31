@@ -27,11 +27,11 @@ def forditas():
 
     QCoreApplication.instance() or QCoreApplication([])
     translator = QTranslator()
-    assert translator.load("picasapy_hu", str(_I18N_DIR)), (
-        "a picasapy_hu.qm nem tölthető be — lefuttattad a pyside6-lrelease-t?"
+    assert translator.load("picasapy_en", str(_I18N_DIR)), (
+        "a picasapy_en.qm nem tölthető be — lefuttattad a pyside6-lrelease-t?"
     )
     return translator
 
 
 def test_az_uj_album_neve_magyarul_Nevtelen(forditas):
-    assert forditas.translate("FileOpsDialogs", "Untitled") == "Névtelen"
+    assert forditas.translate("FileOpsDialogs", "Untitled") == "Untitled"

@@ -1,475 +1,440 @@
-# Beállítások, nyelv, megjelenés
-
-## A Beállítások párbeszéd
-
-**Eszközök ▸ Beállítások…** nyitja meg. Kilenc füle van: **Általános**,
-**E-mail**, **Fájltípusok**, **Diavetítés**, **Nyomtatás**, **Hálózat**,
-**Webalbumok**, **Névcímkék**, **Google Fotók**. Az első nyolc az eredeti
-Picasáé, a **Google Fotók** fül a PicasaPy saját kiegészítése.
-
-> **Fontos:** hét fül működik: az **Általános**, az **E-mail**, a
-> **Fájltípusok**, a **Diavetítés**, a **Nyomtatás**, a **Névcímkék** és
-> a **Google Fotók**.
-> A **Hálózat** fülön csak a naplózás működik, a proxy-beállítások
-> szürkék. A **Webalbumok** fül **nem működik**: a Picasa Webalbumok
-> megszűnt szolgáltatás, a fül csak az eredeti Picasa elrendezését követi.
-> A **Frissítések keresése automatikusan** kapcsoló működik; alapból be
-> van kapcsolva.
-
-Az ablak mindig azon a fülön nyílik meg, amelyet legutóbb használtál,
-akár **OK**-val, akár **Mégse**-vel zártad be. Ezt a program újraindítás
-után is megjegyzi.
-
-Az ablak alján két gomb áll, ahogy az eredeti Picasában:
-
-- **OK** (vagy az **Enter**) elmenti a füleken végzett változtatásokat,
-  és bezárja az ablakot;
-- **Mégse** (vagy az **Esc**, illetve az ablak bezárása) elveti őket:
-  minden úgy marad, ahogy az ablak megnyitásakor volt.
-
-A beállítások tehát csak az **OK** után lépnek életbe; a **Mégse** az
-**Általános** fül **Gyorsítótárban lévő fájlok törlése** jelölőjének
-módosítását is elveti. A nyelv az **OK** után sem vált át azonnal, lásd
-alább.
-
-Ha az ablakot **keskenyre** húzod, a fülek nem szorulnak össze
-olvashatatlanra: a fülsor vízszintesen **görgethetővé** válik, a két
-szélén egy-egy **‹** és **›** nyíllal. A kiválasztott fül mindig
-láthatóra görög. A **Google Fotók** fül alapméretben sem fér ki mindig:
-ilyenkor a **›** nyíllal érheted el.
-
-Az ablak meglévő feliratai (a szürke vezérlőkéi is) az **eredeti Picasa
-saját szövegei**, ezért néhol másképp fogalmaznak, mint amit a funkció
-alapján várnál. A frissítéskereső saját PicasaPy-funkció.
-
-### Általános fül
-
-**Kezelőfelület:**
-
-- **Speciális effektusok használata** — a felület animációit (például a
-  szerkesztő bal fiókjának becsúszását és a pulzáló gombokat) kapcsolja.
-  Kikapcsolva a változások egyből, mozgás nélkül történnek. Alapból be
-  van kapcsolva.
-- **Segédjelölések megjelenítése** — a gombok és vezérlők fölé vitt
-  egérnél felbukkanó kis súgócímkék. Kikapcsolva nem jelennek meg.
-  Alapból be van kapcsolva.
-- **Szerkesztési nézetből való kilépés egy kattintással** — bekapcsolva
-  a nagy nézetből egyetlen kattintással visszaléphetsz a
-  könyvtárba (képen és videón egyaránt); alapból ehhez dupla
-  kattintás kell. Alapból ki van kapcsolva. A kép nagyított
-  állapotában a húzás ettől függetlenül a képet mozgatja.
-
-**Fájlok:** a **Másodpéldányok észlelése az importálás során** kapcsoló, a
-**Törlés a lemezről megerősítés nélkül**, az **Eltávolítás az albumból
-megerősítés nélkül** és a **Gyorsítótárban lévő fájlok törlése** jelölő,
-lásd lentebb.
-
-**Nyelv:** lásd a következő szakaszt.
-
-**Importált képek mentési helye:** az importálás alapértelmezett
-célmappája. Alapból a **Képek** mappád. A **Tallózás…** gombbal másik
-mappát választasz; ezzel nyílik meg ezután az **Importálás** ablak
-([Importálás](importalas.md)). Ha az **OK**-val új mappát állítottál be,
-a program azt felveszi a **figyelt mappák** közé, mint az eredeti Picasa,
-így az oda importált képek magától megjelennek a könyvtárban (lásd
-[Mappakezelő és figyelt mappák](mappakezelo.md)). Ha a mappát már
-figyeli, vagy egy figyelt mappán belül van, nem történik semmi. Hálózati
-mappát így nem vesz fel.
-
-Az eredeti Picasa névtelen használati statisztikáról szóló sora és a
-Google adatvédelmi oldalára mutató hivatkozás ezen a fülön nincs meg: a
-PicasaPy nem gyűjt használati statisztikát.
-
-### Frissítések keresése
-
-A **Frissítések keresése automatikusan** jelölő alapból be van kapcsolva.
-Bekapcsolva a PicasaPy **minden indításkor**, körülbelül 30 másodperccel
-a főablak megjelenése után, majd futás közben **6 óránként** a PicasaPy
-GitHub-kiadáslistájához (https://github.com/sanchomuzax/PicasaPy/releases/)
-fordul, hogy talál-e újabb verziót. Így a napközben kiadott verziót is
-hamar észreveszi. Ugyanarról a verzióról csak egyszer kapsz értesítést.
-Hálózati hiba vagy offline állapot esetén csendben folytatja a működést.
-A windowsos programnál csak olyan verziót jelez, amelynek a letölthető
-csomagja már fent van a kiadás mellett. A Súgó ▸ **Frissítések keresése…**
-paranccsal bármikor kézzel is kérhetsz ellenőrzést; ilyenkor azt is kiírja,
-ha nincs újabb verzió.
-
-Új verziónál a jobb felső verziófelirat kiemelt címkévé változik. Az első
-észleléskor rövid értesítés jelenik meg az alsó sávban; a felület nem nyit
-felugró ablakot magától. Ha éppen szerkesztesz, diavetítés, exportálás vagy
-feltöltés fut, az értesítés megvárja, amíg a program nyugalmi állapotba
-kerül. A címkére kattintva elolvashatod a kiadás rövid leírását. A
-**Később** bezárja az ablakot, és ugyanaz az értesítés magától nem nyílik
-meg újra. Verziót kihagyni nem lehet: egy újabb kiadást a program mindig
-felajánl, a régebben kihagyottat is.
-
-Windowsos PyInstaller-programnál a **Frissítés most** a háttérben tölti le
-a csomagot, miközben tovább használhatod a PicasaPy-t. A gomb helyén
-kattintás után azonnal folyamatjelző sáv jelenik meg, tehát látod, hogy a
-letöltés elindult. A megkezdett letöltést az időközben lefutó
-frissítéskeresés nem szakítja félbe. Telepítés előtt
-ellenőrzi a kiadáshoz közzétett `SHA256SUMS` ujjlenyomatot. Ha az ellenőrzés
-nem sikerül, nem cserél fájlt. Sikeres letöltés után választhatsz az
-azonnali újraindítás (**Újraindítás most**) és a kilépéskori telepítés
-(**Frissítés kilépéskor**) között. Az azonnali
-újraindítás megvárja a futó háttérmunkát; a csere után az előző verzió
-megmarad, és ha az új példány nem indul el, a program visszaállítja.
-A korábbi frissítésekből megmaradt frissítősegéd-másolatokat a program
-induláskor és frissítés előtt magától törli, így nem gyűlnek a lemezen.
-
-A **Frissítés kilépéskor** után a jobb felső verziófelirat egy környíllal
-és az új verziószámmal jelzi, hogy a frissítés vár; fölé víve az egeret
-ezt olvasod: **A frissítés a PicasaPy bezárásakor települ.**
-
-Frissítés közben a **PicasaPy frissítése** ablak kiírja, melyik lépésnél
-tart a munka (például a fájlok cseréje vagy az új verzió ellenőrzése), és
-mennyi idő telt el. Alatta egy csík az első pillanattól a **teljes**
-telepítés százalékát mutatja; a csík soha nem lép vissza. A két hosszabb
-lépésnél (a csomag kicsomagolása és az indulás előkészítése) a százalék
-mellett az is látszik, hány tétel van már kész az összesből. Ne indítsd el közben a programot: a frissítés végén
-magától újraindul. Ha valami elromlik, az ablak megírja, mi történt, és a
-**Bezárás** gombbal zárhatod be. Ha a frissítés félbemarad,
-vagy a végén mégis a régi változat indul el, a következő indításkor a
-program kiírja, és azt kéri, hogy telepítsd kézzel a legújabb Setupot.
-
-Linuxon (`.deb`) és `pip`-telepítésnél a párbeszédablak megmutatja a
-kiadási oldalt és a pontos parancsot. A program ezeken a rendszereken nem
-cseréli le önmagát.
-
-### Nyelv
-
-Az **Általános** fülön a **Nyelv:** választóval döntöd el, milyen nyelvű
-legyen a felület. Ugyanez elérhető az **Eszközök ▸ Nyelv** menüből is.
-
-A lista **első tétele** az **Alapértelmezett rendszerbeállítás** — utána
-zárójelben a gépeden beállított nyelv. Ezt választva a program minden
-indításnál a rendszer nyelvéből dönt. Alatta a **41 választható nyelv**
-áll, mindegyik **a saját nyelvén** írva (például **English (US)**,
-**Magyar**, **Deutsch**). Mind a 41 nyelven **teljes** a felület: az
-eredeti Picasa fordításai mellett a PicasaPy saját feliratai is le vannak
-fordítva. A párbeszédablakok szabványos gombjai (például **OK**,
-**Mégse**) is a választott nyelven jelennek meg, nem a gép
-rendszernyelvén.
-
-**Első induláskor** a program felajánlja a rendszered nyelvét: ha a
-gép nyelve nem angol, és a PicasaPy tud ilyen nyelvet, egy kérdés
-jelenik meg a program ikonjával. A kérdés angolul szól, ahogy az eredeti
-Picasában is: azt kérdezi, hogy a program a rendszered nyelvén is
-elérhető, és szeretnél-e angolról erre a nyelvre váltani. **Igen** esetén a felület a rendszer nyelvén indul, és
-a beállítás az **Alapértelmezett rendszerbeállítás** lesz: ha később a
-gép nyelvét átállítod, a program is követi. **Nem** esetén angol marad.
-A kérdés csak egyszer jön; a nyelvet később bármikor átállíthatod.
-
-**Később a nyelv nem vált át azonnal.** Amikor a Beállításokban vagy az
-Eszközök menüben rákattintasz egy tételre, a
-program megkérdezi: „Módosítja a PicasaPy kezelőfelületének nyelvét? A
-változás a program következő megnyitásakor lép érvénybe." **Igen** esetén
-a választás elmentődik (a Beállítások ablakban csak az **OK** után), és
-**a következő indításnál** lép életbe; **Nem** vagy **Mégse** esetén
-semmi nem változik. Az eredeti Picasa is így viselkedik.
-
-A választó és a menü **pipája a kért nyelvet mutatja**, tehát a válasz
-után a még nem érvényes nyelven áll — így látszik, mi fog betöltődni
-legközelebb.
-
-### Törlés megerősítése
-
-Ha bekapcsolod a **Törlés a lemezről megerősítés nélkül** pipát, a
-program a törlésnél nem kérdez rá többé. Ugyanezt beállíthatod magában a
-törlés-megerősítő ablakban is, a **Ne kérdezzen újból, mindig
-távolítsa el** pipával.
-
-### Másodpéldányok észlelése az importálás során
-
-Ha be van kapcsolva, az importálás kihagyja azokat a képeket, amik már
-benne vannak a könyvtáradban. Alapból be van kapcsolva, ahogy az eredeti
-Picasában; ha egyszer kikapcsolod, a program megjegyzi. Ugyanez a kapcsoló az importáló ablakban
-**Duplikátumok kizárása** néven látszik — a két hely **ugyanazt az egy
-beállítást** mutatja, tehát amit az egyiken átállítasz, a másikon is
-látszik.
-
-### Gyorsítótárban lévő fájlok törlése
-
-Az **Általános** fülön a **Gyorsítótárban lévő fájlok törlése** jelölő
-a program memóriájában tartott bélyegképeket üríti ki. Alapból ki van
-kapcsolva. A módosítás az Opciók ablakban piszkozat marad: a **Mégse**
-elveti. Ha bejelölve nyomod meg az **OK**-t, a program **azonnal**
-kiüríti a memóriában tartott bélyegképeket, a jelölő pedig újra
-kikapcsolt állapotra áll. A lemezen tárolt bélyegképekhez nem nyúl, és
-kilépéskor sem töröl semmit.
-
-Egyetlen kép sem vész el: a bélyegképek szükség szerint újra betöltődnek.
-Közvetlenül utána a rács egy kicsit lassabban rajzolódhat ki.
-
-### Fájltípusok fül
-
-A **Megjelenítés: JPEG-fájlok és** sor alatt jelölőnégyzetekkel
-választod ki, mely formátumokat vegye fel a könyvtár a JPEG mellé:
-**.BMP**, **.GIF**, **.PNG**, **.TGA**, **.TIF, .TIFF**, **.WEBP**,
-**.PSD (Photoshop)**, **RAW formátumok**, **Mozgófilmek (.AVI, .MPG,
-.ASF, .WMV)** és **Quicktime-filmek (.MOV)**. A **Mozgófilmek** sor
-felirata az eredeti Picasa négy formátumát sorolja, de a program a többi
-ismert videóformátumot (például .MP4, .M4V, .3GP, .MKV) is ehhez a sorhoz
-számítja; csak a .MOV tartozik a külön Quicktime-sorhoz. A
-**RAW formátumok** mellett a **Támogatott formátumok** hivatkozás
-felsorolja, milyen RAW-kiterjesztéseket ismer a program. A JPEG mindig
-része a könyvtárnak.
-
-Alapból **minden formátum be van jelölve**, a **.GIF**, a **.PNG** és a
-**.TGA** is. (Az eredeti Picasában ez a három alapból ki volt kapcsolva;
-a PicasaPy szándékosan nem követi, hogy egy frissítés után ne tűnjenek el
-a meglévő képeid.) Ha korábban már átállítottál egy jelölőt, a program a
-te választásodat tartja meg. Ha az **OK**-val megváltoztatod a
-fájltípusokat, a program azonnal újraolvassa a könyvtárat: a frissen
-bekapcsolt formátumok megjelennek, a kikapcsoltak eltűnnek a nézetből. A
-kikapcsolt formátum képei a rácsból, a mappák és albumok darabszámaiból,
-a keresésből, a diavetítésből, a bal oldali hasábból és a képtálcáról is
-kimaradnak. A fájlok a lemezen maradnak, és a program a nyilvántartásából
-sem törli őket, mint az eredeti Picasa: ha a formátumot visszakapcsolod,
-a képek újra megjelennek.
-
-### Diavetítés fül
-
-- **Diavetítés ismétlése** — a vetítés a végén elölről kezdi.
-  Alapból ki van kapcsolva.
-- **Zenelejátszás a diavetítés alatt** — alapból be van kapcsolva.
-  Alatta a **Zeneszámok mappájának kiválasztása:** sorban a
-  **Tallózás…** gombbal adod meg a zenemappát (a mező csak akkor aktív,
-  ha a zenelejátszás be van kapcsolva). Ha a megnyitott mappához a
-  mappa leírásában saját zenét adtál meg (lásd
-  [Mappakezelő](mappakezelo.md)), a vetítés azt játssza.
-
-### Nyomtatás fül
-
-- **Rendelkezésre álló nyomtatási méretek** — öt választólista. Ezek
-  adják a **Nyomtatás** ablakban a méretlista alatti öt gyorsgombot (a
-  hatodik, **FullPage** gomb állandó, ezért a listákban nem is
-  szerepel). Az alapértékük a számítógéped **területi beállításától**
-  függ: metrikus mértékegységnél 10 × 15, 13 × 18, 15 × 20 és
-  20 × 25 cm, ötödiknek pedig az **Indexképek**; hüvelykesnél
-  Tárcaméret, 3,5 × 5, 4 × 6, 5 × 7 és 8 × 10. A választásod megmarad.
-- **Előnézetek:** **Magas minőségű előnézetek használata (lassabb)** —
-  a nyomtatási előnézet pontosabb, de lassabban készül el.
-- **Nyomtató minősége:** **Kompatibilis (ötven százalékos felbontás)**
-  (alapérték) vagy **Magas minőség (teljes felbontás)**. Ez akkor hat,
-  ha a **Nyomtatás** ablakban a **Normál** mód van kiválasztva; az
-  **Optimalizált** mód mindig teljes felbontással nyomtat.
-- **Nyomtatási mintavételezési minőség:** **Általános (Lanczos-3)**
-  (alapérték) vagy **Extra éles (Lanczos-8)** — a képet ezzel az
-  átméretező szűrővel kicsinyíti a nyomtatás.
-
-A méretek részletei: [Nyomtatás](nyomtatas.md).
-
-### Hálózat fül
-
-A PicasaPy nem használ proxyt, ezért a fül felső része - a **Felhasználónév
-a proxyhoz:**, a **Jelszó a proxyhoz:** és a **Hálózati beállítások
-automatikus észlelése** - szürke, és nem is lesz rá szükség.
-
-Ami működik, az a naplózás. A **Hálózati események naplózási szintje:**
-listából öt fokozat közül választasz:
-
-- **Naplózás letiltása** - nem készül napló;
-- **Csak a hibák naplózása** - csak a sikertelen letöltések;
-- **Minimális mennyiségű naplóadat** (alapérték) - minden letöltés egy
-  rövid sorral;
-- **Részletes naplóadatok** - ezen felül a kapott válasz részletei és az
-  esetleges átirányítás is;
-- **Az összes hálózati információ naplózása** - ezen felül a letöltött
-  adat mérete is.
-
-A választott szint megmarad a következő indításra. A **Napló:** mező
-mutatja, hova kerül a napló: egy `network.log` nevű fájlba, a program
-adatmappájában. A helye nem változtatható, a mező csak olvasható - a
-szövegét viszont kimásolhatod.
-
-A program ma egyetlen dolgot tölt le a hálóról: az arcfelismerő fájlját,
-ha az valamiért hiányzik a telepítésből (lásd
-[Emberek és arcok](emberek.md)). A napló tehát csak ilyenkor bővül -
-akkor érdemes elővenni, ha ez a letöltés nem sikerül.
-
-### Névcímkék fül
-
-- **Arcfelismerés bekapcsolása** — a háttérben automatikusan keresi az
-  arcokat az új képeken. Alapból be van kapcsolva. Kikapcsolva a futó
-  automatikus keresés megáll. Lásd [Emberek](emberek.md).
-- **Javaslatok engedélyezése** — a program névjavaslatot tesz a még
-  névtelen arcokra, és az arckeresés után magától csoportosítja az
-  arcokat. Alapból be van kapcsolva. Alatta két csúszka áll,
-  amelyek csak bekapcsolt javaslatoknál használhatók:
-  - **Javaslati küszöb:** — minél nagyobb az érték, annál biztosabbnak
-    kell lennie a hasonlóságnak, hogy a program nevet javasoljon;
-  - **Csoportküszöb:** — minél nagyobb az érték, annál szigorúbban
-    gyűjti egy csoportba az arcokat.
-  Mindkettő 50 és 95 között, ötösével állítható, és alapból **85**-ön
-  áll, mint az eredeti Picasában. Ha korábban átállítottad a
-  csoportküszöböt, a csoportosítás ugyanúgy viselkedik, mint addig, csak a
-  csúszka most más számot mutathat.
-  Ha a **Javaslati küszöb** értékét megváltoztatod, az **OK** után a
-  program a háttérben újraszámolja a névjavaslatokat az új küszöb
-  szerint.
-- **Névcímkék tárolása a fotón** — ha be van kapcsolva (alapból be van),
-  egy arc elnevezésekor a program az arc adatait a kép mellé egy XMP
-  kísérőfájlba is kiírja.
-
-Az **Emberek album indexképeinek feltöltése a Google Címtárba** jelölő
-nem része a felületnek: az a szolgáltatás megszűnt.
-
-### Google Fotók fül
-
-Itt adod meg a saját Google-kliensed adatait, és itt jelentkezel be a
-Google Fotókba, hogy a képtálca zöld gombjával feltölthess. A lépéseket
-lásd: [Feltöltés a Google Fotókba](google-fotok.md).
-
-## A Fotómegjelenítő beállítása
-
-Az **Eszközök ▸ Fotómegjelenítő beállítása…** egy kis ablakot nyit két
-jelölőnégyzettel:
-
-- **Teljes képernyős indítás (a Fotómegjelenítő újraindítása után lép
-  érvénybe)** — alapból be van jelölve; a választás megmarad. A felirat
-  zárójeles része félrevezető: a program újraindítására nincs szükség, a
-  beállítás a **következő képnézőnyitástól** hat. A jelölő csak az
-  egyszerűsített nézőre (a Fotómegjelenítőre) vonatkozik, vagyis amikor egy
-  képet a programon kívülről, fájlból nyitsz meg: bejelölve ez teljes
-  képernyőn nyílik, ha nincs bejelölve, ablakban. A könyvtárból megnyitott
-  kép mindig a program ablakában marad, a jelölő állásától függetlenül. Az **F11** a megnyitott nézőben bármikor
-  átvált teljes képernyő és ablak közt (lásd [Nézegetés](nezegetes.md));
-- **Színkezelés használata** — ugyanaz az egyetlen beállítás, mint a
-  **Nézet ▸ Színkezelés használata** (lásd lentebb): ha az egyiken
-  átállítod, a másikon is látszik.
-
-## Sötét téma
-
-**Nézet ▸ Sötét téma** ki- és bekapcsolható. A választás megmarad a
-következő indításig.
-
-Bekapcsolva a felület egésze sötét színekkel rajzol: a gombok, a
-beviteli mezők, az idővonal, a címkepanel és a videolejátszó vezérlői is.
-A program a rendszernek is jelzi a sötét témát, így ahol az operációs
-rendszer ezt támogatja, az ablak kerete és címsora is sötét lesz.
-
-## Megjelenítési mód
-
-A **Nézet ▸ Megjelenítési mód** almenüben a képernyőhöz igazítható a
-megjelenítés:
-
-- **Automatikus**, **24 bites** vagy **16 bites (szemcsézett)**
-  színmélység — az utóbbi úgy mutatja a képet, ahogy egy 16 bites
-  képernyő: a színátmenetek finom szemcsézéssel jelennek meg,
-  mindig ugyanúgy (részletek: [Nézegetés](nezegetes.md)),
-- **LCD fehérpont**,
-- **Projektor mód**,
-- **Túlcsordult képpontok megjelenítése** — megmutatja, hol égett ki a
-  kép,
-- **Mac gamma (1.6)** és **Lineáris gamma (2.2)**,
-- **Szépia** és **Fekete-fehér** — az egész felület megjelenítésére.
-
-Ezek csak a képernyőn látszó képet módosítják; a fájljaidat nem érintik.
-A választott mód mindenütt hat, ahol képet látsz: az indexképeken, a nagy
-nézőben és a **diavetítésben** is.
-
-Mostantól **magát a felületet is** követi: a menük, a sávok és a
-hátterek ugyanazt a módot viselik, mint a képek — ahogy az eredeti
-Picasában. Fekete-fehér vagy szépia módban tehát nem csak a fotó, hanem
-a program kinézete is átvált.
-
-## Színkezelés használata
-
-A **Nézet ▸ Színkezelés használata** kapcsolóval azt döntöd el,
-figyelembe vegye-e a program a képbe **beágyazott színprofilt**.
-
-Sok fényképezőgép és képszerkesztő beleírja a fájlba, milyen színteret
-használt — például Adobe RGB-t az sRGB helyett. Ha ezt senki nem veszi
-figyelembe, az ilyen kép fakónak vagy túl élénknek látszik. Bekapcsolva a
-PicasaPy a profil szerint alakítja át a képet a képernyőre.
-
-- Alapból **ki van kapcsolva**, és a választásod megmarad a következő
-  indításig.
-- A **nagy nézőben és a szerkesztőben** látszik a hatása; a képfájlodhoz
-  nem nyúl, és a kimentett képet sem változtatja meg.
-- Ha a képben nincs profil, vagy már eleve sRGB, semmi nem történik — a
-  legtöbb fényképezőgépes JPEG ilyen.
-- Átkapcsolás után a kép azonnal újraépül.
-
-## Ami az ablakról megmarad
-
-A PicasaPy megjegyzi és a következő indításnál visszaállítja:
-
-- az ablak méretét és helyét (maximalizált állapotban is),
-- a bal hasáb szélességét,
-- a sötét témát és a **Színkezelés használata** kapcsolót,
-- a kért nyelvet (ez a következő indításnál lép életbe),
-- a mappák és a bal hasáb rendezését,
-- az indexképek felirat-módját és a feliratsáv állapotát,
-- a bal hasáb három nézet-kapcsolóját: a **mappanézet módját**, az
-  **Egyszerűsített fanézetet** és az **Indexképek megjelenítése a
-  könyvtárban** kapcsolót,
-- a rejtett képek megjelenítését,
-- a legutóbb megnyitott mappát,
-- a gyorscímkéket és a saját képarányokat.
-
-Az indexképek **mérete** viszont **nem marad meg** — ezt minden
-indításnál újra be kell állítani.
-
-## A PicasaPy névjegye
-
-A **Súgó ▸ A PicasaPy névjegye** megmutatja a program pontos verzióját.
-Ezt érdemes megadni, ha hibát jelentesz. A **Hely:** sor azt mutatja,
-melyik mappából fut a program.
-
-Az ablak alján három kattintható hivatkozás áll: **Honlap**,
-**Adatvédelmi tájékoztató** és **Felhasználási feltételek**. Ezek a
-PicasaPy saját oldalait nyitják meg a böngésződben, ezért internet kell
-hozzájuk. (A **Súgó** menü hasonló nevű tételei az eredeti Picasa
-megszűnt oldalaira mutattak, azok nem működnek.)
-
-## Teljesítmény-monitor
-
-**Súgó ▸ Teljesítmény-monitor** egy kis panelt nyit, ami mutatja a
-processzor- és memóriahasználatot. A **Diagnosztika mentése…** gombbal
-fájlba írható, ha hibát jelentesz.
-
-## Tesztüzem
-
-**Súgó ▸ Tesztüzem (a következő indulást naplózza)** bekapcsolásával a
-program a következő induláskor részletes naplót ír arról, mi mennyi ideig
-tartott. Ez akkor hasznos, ha lassú indulást jelentesz. Amíg fut, a
-menüsorban „TESZTÜZEM — az indulás naplózása folyik" felirat
-figyelmeztet rá.
-
-A **Súgó ▸ Napló elküldése…** paranccsal adod tovább a naplót — ez a
-menüpont csak akkor látszik, amíg a tesztüzem be van kapcsolva. Mindig
-megnyit egy mentés-ablakot, ahol **te választod meg, hova kerüljön** a
-fájl; a felkínált név időbélyeges. A program megjegyzi a választott
-mappát, tehát legközelebb már ott nyílik, és a kész fájl útvonalát a
-vágólapra is másolja, hogy be tudd illeszteni egy üzenetbe.
-
-> Korábban a napló egy előre beégetett hálózati mappába került, amit a
-> legtöbb gépről nem is lehetett elérni.
-
-A tesztüzem a `--tesztuzem` kapcsolóval is bekapcsolható indításkor, csak
-arra az egy futásra:
+# Options, language, and appearance
+
+## The Options dialog
+
+Open it from **Tools** ▸ **Options**. It has nine tabs: **General**,
+**E-Mail**, **File Types**, **Slideshow**, **Print**, **Network**,
+**Web Albums**, **Name Tags**, and **Google Photos**. The first eight are
+from the original Picasa; the Google Photos tab is a PicasaPy addition.
+
+Seven tabs have working controls: General, E-Mail, File Types, Slideshow,
+Print, Name Tags, and Google Photos. On the Network tab, only logging works;
+the proxy controls are disabled. The Web Albums tab does not work because
+Picasa Web Albums has been discontinued; it remains to match the original
+Picasa layout. The **Check for updates automatically** control works and is
+on by default.
+
+The dialog always opens on the tab you used last, whether you closed it
+with **OK** or **Cancel**. PicasaPy remembers it after a restart, too.
+
+Two buttons appear at the bottom of the dialog, as in Picasa:
+
+- **OK** (or `Enter`) saves changes made on the tabs and closes the dialog.
+- **Cancel** (or `Esc`, or closing the window) discards the changes and
+  leaves each setting as it was before you opened the dialog.
+
+Settings therefore take effect only after you choose **OK**. **Cancel**
+also discards changes to the cache-cleanup checkbox on the General tab.
+Changing the interface language is not immediate, even after you choose
+**OK**; see below.
+
+If you make the window narrow, the tabs remain readable: the tab strip can
+be scrolled horizontally with the `‹` and `›` arrows at its edges. The
+selected tab scrolls into view automatically. The Google Photos tab may
+also extend beyond the default window width; use `›` to reach it.
+
+The dialog's existing labels, including disabled controls, use the original
+Picasa wording. Some labels may not describe the behavior you expect from the
+feature. Update checking is a PicasaPy feature.
+
+### General tab
+
+**User interface:**
+
+- **Use special effects** enables interface animations, such as the editor
+  drawer sliding open and buttons pulsing. When it is off, changes happen
+  immediately without animation. It is on by default.
+- **Show tooltips** controls the small help labels that appear when you
+  point to buttons and controls. It is on by default.
+- **Single-click to exit Edit View** lets one click return to the library
+  from the enlarged view, for both photos and videos. By default, you need
+  to double-click. This option is off by default. Dragging a zoomed photo
+  still moves it.
+
+**Files:** the **Detect duplicates while importing** checkbox, the
+**Delete from disk without confirmation** option, the
+**Remove from album without confirmation** option, and **Clear cache files**;
+see the sections below.
+
+**Language:** see the next section.
+
+**Import destination folder:** the default folder for imported photos. It
+is your Pictures folder by default. Choose **Browse...** to select another
+folder; that folder is then used when you open the Import window. See
+[Import](importalas.md). When you set a new folder and choose **OK**,
+PicasaPy adds it to the watched folders, as the original Picasa does,
+so photos imported there appear in the library automatically (see
+[Folder manager and watched folders](mappakezelo.md)). If the folder is
+already watched, or lies inside a watched folder, nothing happens.
+Network folders are not added this way.
+
+The original Picasa's anonymous usage statistics row and the link to
+Google's privacy page are not on this tab: PicasaPy does not collect usage
+statistics.
+
+### Checking for updates
+
+**Check for updates automatically** is on by default. When enabled, PicasaPy
+checks the PicasaPy GitHub releases page at
+https://github.com/sanchomuzax/PicasaPy/releases/ for a newer version
+every time it starts, about 30 seconds after the main window appears,
+and then every 6 hours while it runs. A version released during the
+day is therefore noticed quickly. You are notified about the same version
+only once. Network errors and offline use stay quiet. In the Windows
+build, a version is offered only after its downloadable package has been
+published with the release. You can also choose Help ▸
+**Check for Updates**… at any time; a manual check reports when no newer
+version is available.
+
+When a new version is found, the version label in the upper-right corner is
+highlighted. A small notice appears in the bottom bar the first time; the
+program does not open a window by itself. If you are editing, running a
+slideshow, exporting, or uploading, the notice waits until the program is
+idle. Click the label to read the short release notes. **Later** closes the
+window and does not reopen it automatically for that release. Versions
+cannot be skipped: a newer release is always offered, including one you
+skipped in an earlier version.
+
+In the Windows PyInstaller build, **Update now** downloads the package in
+the background while PicasaPy remains usable. As soon as you click it, a
+progress bar replaces the button, so you can see that the download has
+started. An update check that runs meanwhile does not interrupt a download
+that has already started. Before installation it checks
+the fingerprint in the release's `SHA256SUMS` file. A failed check prevents
+replacement. After a successful download, choose **Restart now** or
+**Update on exit**. Restarting waits for background work to finish. The previous
+version is kept, and the updater restores it if the new copy fails to start.
+Leftover copies of the update helper from earlier updates are deleted
+automatically at startup and before an update, so they do not pile up on disk.
+
+After **Update on exit**, the version label in the upper-right corner shows a
+circular arrow and the new version number, so you can see the update is
+waiting. Its tooltip reads **Update will be installed when PicasaPy closes.**
+While the update runs, a small window shows which step it is on (for
+example replacing files or checking the new version) and how much time has
+passed. Below it, a bar shows the percentage of the whole installation
+from the very first moment, and it never moves backwards. During the two
+longer steps (unpacking the package and preparing the start) it also shows
+how many items are done out of the total. Do not start the program meanwhile: it restarts by itself when the
+update is finished. If something goes wrong, the window tells you what
+happened, and you can close it with its **Close** button. If
+the update stops before it finishes, or an earlier version starts after all,
+the program tells you at the next start and asks you to install the latest
+Setup manually.
+
+On Linux (`.deb`) and `pip` installations, the dialog shows the release page
+and the exact update command. PicasaPy does not replace itself on those
+platforms.
+
+### Language
+
+Choose the interface language with the language selector on the General
+tab. The same choice is available from the Tools menu.
+
+The first item in the list is **System Default**, followed by the language
+configured on your computer in parentheses. If you choose it, PicasaPy
+checks the system language each time it starts. Below it are 40 available
+languages, each written in its own language (for example, English (US),
+Deutsch, and Français). The interface is fully translated in all 40
+languages, including PicasaPy's own labels. Standard dialog buttons such as
+OK and Cancel also use the selected interface language rather than the
+system language.
+
+On first launch, PicasaPy offers to use your system language if it is not
+English and is supported. A question with the program icon asks whether to
+switch from English to the available system language. The question is in
+English, as it was in the original Picasa. Choose **Yes** to start in the
+system language and use System Default, so PicasaPy will follow any later
+change to the computer's language. Choose **No** to keep the interface in
+English. If your system language is not supported, the interface remains in
+English. The question appears only once; you can change the language later.
+
+After the first launch, a language change is not immediate. When you select
+a language in Options or from the Tools menu, PicasaPy asks whether to
+change the interface language and explains that the change will take
+effect the next time the application starts. If you confirm, the choice is
+saved (in the dialog, only after you choose **OK**) and takes effect on the
+next launch. If you decline or choose **Cancel**, nothing changes. The
+original Picasa behaves the same way.
+
+The selector and menu checkmark show the requested language. After you
+confirm a change, they therefore show the language that will be loaded next
+time, even though it is not active yet.
+
+### Confirming deletion
+
+When **Delete from disk without confirmation** is enabled, PicasaPy no
+longer asks before deleting a file. You can also change this in the delete
+confirmation dialog with the **Don't ask again, always remove** checkbox.
+
+### Detecting duplicates during import
+
+When **Detect duplicates while importing** is enabled, PicasaPy skips photos
+that are already in your library. It is enabled by default, as in the
+original Picasa, and the application remembers if you turn it off. The
+same setting appears as **Exclude Duplicates** in the Import window. Both
+controls show the same value, so a change in either place appears in the
+other.
+
+### Clearing cached files
+
+The **Clear cache files** checkbox on the General tab clears the
+thumbnails PicasaPy keeps in memory. It is off by default. A change
+remains a draft in the Options dialog; **Cancel** discards it. If you
+choose **OK** with the box checked, PicasaPy clears the thumbnails kept
+in memory at once, and the box returns to unchecked. Thumbnails stored on
+disk are not touched, and nothing is deleted when you exit.
+
+No photos are lost; thumbnails are loaded again as needed. Right after
+clearing, the grid may take a moment longer to draw.
+
+### File Types tab
+
+Under **Display JPEG files and:**, check the formats that the library
+should include alongside JPEG: **.BMP**, **.GIF**, **.PNG**, **.TGA**,
+**.TIF, .TIFF**, **.WEBP**, **.PSD (Photoshop)**, **RAW formats**,
+**Movies (.AVI, .MPG, .ASF, .WMV)**, and **Quicktime Movies (.MOV)**. The
+Movies label lists the four original Picasa formats, but PicasaPy also
+includes other recognized video formats such as `.MP4`, `.M4V`, `.3GP`,
+and `.MKV` in that category. Only `.MOV` belongs to the separate Quicktime
+category. The **Supported Formats** link beside RAW formats lists the RAW
+file extensions PicasaPy recognizes. JPEG is always included.
+
+All formats are enabled by default, including GIF, PNG, and TGA. The
+original Picasa disabled those three by default; PicasaPy does not, so an
+update will not make existing photos disappear. If you have already
+changed a checkbox, PicasaPy keeps your choice. When you change the file
+types and choose **OK**, PicasaPy rescans the library at once: newly
+enabled formats appear, and disabled ones disappear from view. Photos
+in a disabled format are left out of the grid, the folder and album
+counts, search, the slideshow, the left pane, and the picture tray. The
+files remain on disk, and PicasaPy does not remove them from its
+records either, as in the original Picasa: when you enable the format
+again, the photos reappear.
+
+### Slideshow tab
+
+- **Loop slideshow** starts the slideshow over when it reaches the end. It
+  is off by default.
+- **Play music tracks during slideshow** is on by default. Use
+  **Browse...** beside **Select a folder of music tracks:** to choose a
+  folder of music. The field is available only while music playback is
+  enabled. If the open folder has its own music in its description, the
+  slideshow uses it; see [Folder Manager](mappakezelo.md).
+
+### Print tab
+
+- **Available print sizes:** five lists set the five shortcuts below the
+  size list in the Print window. The sixth button, **FullPage**, is fixed
+  and does not appear in these lists. Defaults depend on your computer's
+  regional settings. Metric defaults are 10 × 15, 13 × 18, 15 × 20, and
+  20 × 25 cm, followed by Contact Sheet. Inch-based defaults are Wallet
+  Size, 3.5 × 5, 4 × 6, 5 × 7, and 8 × 10. Your choices are saved.
+- **Previews:** **Use high quality previews (slower)** makes print previews
+  more accurate but takes longer.
+- **Printer quality:** choose **Compatible (half-res)** (the default) or
+  **High Quality (full-res)**. This setting applies when the Print window
+  uses Normal mode. Optimized mode always prints at full resolution.
+- **Print resampler quality:** choose **General (Lanczos-3)** (the default)
+  or **Extra sharp (Lanczos-8)**. This is the filter used to resize the
+  image for printing.
+
+See [Printing](nyomtatas.md) for details about the print sizes.
+
+### Network tab
+
+PicasaPy does not use a proxy, so the **Proxy username:**,
+**Proxy password:**, and **Automatically detect network settings** controls
+are disabled and are not needed.
+
+Logging is available. Choose one of five levels from **Network log level:**
+
+- **Disable Logging** - no log is written.
+- **Log errors only** - only failed downloads are recorded.
+- **Minimal log information** (the default) - one short line per download.
+- **Detailed log information** - also records details of the response and
+  any redirects.
+- **Log all network information** - also records the size of downloaded
+  data.
+
+The selected level is saved for the next launch. The **Log:** field shows
+where the log is stored: in a file named `network.log` in the application
+data folder. The location cannot be changed; the field is read-only, but
+you can copy its text.
+
+PicasaPy currently downloads only one item from the network: the face
+recognition model, if it is missing from the installation. The log only
+grows in that case, so check it if the download fails. See
+[People and faces](emberek.md).
+
+### Name Tags tab
+
+- **Enable face detection** searches new photos for faces automatically in
+  the background. It is on by default. Turning it off stops an automatic
+  search that is running. See [People](emberek.md).
+- **Enable suggestions:** lets PicasaPy suggest names for unnamed faces and
+  group faces automatically after a search. It is on by default. Two
+  sliders below it are available only when suggestions are enabled:
+  - **Suggestion threshold:** a higher value requires a closer match before
+    PicasaPy suggests a name.
+  - **Clustering threshold:** a higher value applies a stricter rule when
+    grouping faces.
+  Both sliders range from 50 to 95 in steps of five and default to 85, as
+  they do in the original Picasa. If you had already changed the clustering
+  threshold, grouping continues to behave as before, even if the slider
+  now displays a different number.
+  When you move the **Suggestion threshold:** slider, PicasaPy recalculates
+  the name suggestions in the background after you choose **OK**.
+- **Store name tags in photo** writes face information to an XMP sidecar
+  file beside the photo when you name a face. It is on by default.
+
+The option to upload People album thumbnails to Google Contacts refers to
+a discontinued service and is not part of the current interface.
+
+### Google Photos tab
+
+Enter your Google client details here and sign in to Google Photos so you
+can upload the contents of the Photo Tray. See
+[Upload to Google Photos](google-fotok.md).
+
+## Configuring the Photo Viewer
+
+**Tools** ▸ **Configure Photo Viewer...** opens a small window with two
+checkboxes:
+
+- **Fullscreen startup (requires restart of Photo Viewer to take effect)**
+  is checked by default, and the choice is saved. The note in parentheses
+  is misleading: you do not need to restart the application. The setting
+  takes effect the next time you open the viewer. It applies only to the
+  simplified viewer (the Photo Viewer), that is, when you open a picture
+  file from outside the program: when checked, it opens full screen; when
+  unchecked, it opens in a window. A picture opened from the library always
+  stays in the program window, whatever the setting. Press `F11` in the viewer to
+  switch between full screen and windowed mode. See
+  [Viewing photos](nezegetes.md).
+- **Use Color Management** is the same setting as the one under the View
+  menu. Changing either control updates the other.
+
+## Dark appearance
+
+PicasaPy includes a dark appearance option that can be turned on or off.
+Your choice is saved for the next launch. PicasaPy also tells the system
+that it uses a dark appearance, so where the operating system supports
+it, the window frame and title bar turn dark too.
+
+## Display mode
+
+The Display Mode submenu under View adjusts the picture for your screen:
+
+- **Automatic**, **24-bit**, or **16-bit (dithered)** color depth. The
+  16-bit option shows the image as it would appear on a 16-bit display,
+  with consistent fine dithering in color gradients. See
+  [Viewing photos](nezegetes.md).
+- **LCD Whitepoint**.
+- **Projector Mode**.
+- A mode for showing overexposed pixels.
+- **Mac Gamma (1.6)** or a linear gamma of 2.2.
+- **Sepia** or **B&W**, which applies to the whole interface.
+
+These modes change only what you see on screen; they do not modify your
+files. The selected mode applies wherever a photo appears: thumbnails, the
+viewer, and slideshows.
+
+Like the original Picasa, PicasaPy also applies the mode to the interface
+itself. Menus, bars, and backgrounds use the same mode as the photos, so
+B&W or Sepia changes the program's appearance as well as the image.
+
+## Use Color Management
+
+The **Use Color Management** setting controls whether PicasaPy uses the
+color profile embedded in a photo.
+
+Many cameras and photo editors record the color space they used, such as
+Adobe RGB instead of sRGB. If an application ignores the profile, the
+photo may look washed out or too vivid. When color management is enabled,
+PicasaPy converts the image for your display using that profile.
+
+- It is off by default, and your choice is saved for the next launch.
+- Its effect is visible in the viewer and editor. It does not change the
+  image file or an exported copy.
+- Nothing changes if the image has no profile or already uses sRGB, as is
+  the case for most camera JPEGs.
+- The image is rebuilt immediately after you change the setting.
+
+## Settings that are remembered
+
+PicasaPy saves these choices and restores them the next time it starts:
+
+- window size and position, including whether it was maximized;
+- the width of the left pane;
+- the dark appearance and **Use Color Management** settings;
+- the requested language, which takes effect on the next launch;
+- folder and left-pane sorting;
+- the thumbnail caption mode and caption bar state;
+- the left pane's three view controls: its folder-view mode,
+  **Simplified Tree View**, and **Show Thumbnails in Library**;
+- whether hidden photos are shown;
+- the most recently opened folder;
+- quick tags and custom aspect ratios.
+
+Thumbnail size is not saved, so you need to set it again each time you
+start the application.
+
+## About PicasaPy
+
+Help ▸ **About PicasaPy** shows the exact program version. Include it when
+you report a problem. The **Location: %1** line (with the actual folder in
+place of %1) shows which folder the program runs from.
+
+At the bottom of the window there are three clickable links: **Website**,
+**Privacy Policy** and **Terms of Service**. They open PicasaPy's own pages
+in your browser, so they need an internet connection. (The similarly named
+items in the **Help** menu pointed to the original Picasa's discontinued
+pages and do not work.)
+
+## Performance and diagnostic information
+
+PicasaPy includes a small panel that shows processor and memory usage. Its
+diagnostics control can save information about what the application is
+doing to a file.
+
+## Startup test mode
+
+PicasaPy can write a detailed log on the next launch, including how long
+each startup step takes. This can help diagnose a slow start. While the
+mode is active, a notice in the menu bar says that startup logging is in
+progress.
+
+The log-sharing command is available only while this mode is active. It
+opens a save dialog so you choose where the file goes; the suggested name
+includes a timestamp. PicasaPy remembers the folder for next time and also
+copies the saved file's path to the clipboard, ready to paste into a
+message.
+
+Previously, the log was written to a fixed network folder that most
+computers could not access.
+
+You can also enable startup test mode for one run with the `--tesztuzem`
+command-line option:
 
 ```bash
-./picasapy --tesztuzem ~/Kepek
+./picasapy --tesztuzem ~/Pictures
 ```
 
-## A fejléc gombsorának testreszabása
+## Customizing the header buttons
 
-Az **Eszközök ▸ Gombok konfigurálása…** azt állítja be, mely gombok
-látszanak a képek fölötti fejlécsávon, és milyen sorrendben. Ugyanez az
-ablak nyílik meg, ha a képtálca kimeneti gombsorára jobbgombbal kattintasz,
-és a **Gombok konfigurálása…** tételt választod.
+**Tools** ▸ **Configure Buttons...** controls which buttons appear in the
+header above the photos and their order. The same window opens if you
+right-click the output button row in the Photo Tray and choose
+**Configure Buttons...**.
 
-Az ablakban két lista van: **Rendelkezésre álló gombok** és **Jelenlegi
-gombok**. A **Hozzáadás >>** és a **<< Eltávolítás** mozgat közöttük, a
-**Feljebb** és a **Lejjebb** a sorrendet állítja.
+The dialog has two lists, **Available buttons:** and **Current buttons:**.
+Use **Add >>** and **<< Remove** to move buttons between them, then use
+**Move Up** and **Move Down** to change their order.
 
-Négy gomb rendezhető így: **Teljes képernyős diavetítés**,
-**Csillagozott fényképek kijelölése**, **Szerkesztett fényképek mentése
-lemezre** és **Fotókollázs készítése**.
+You can arrange four buttons this way: **Play Fullscreen Slideshow**,
+**Select starred photos**, **Save edited photos to disk**, and
+**Create Photo Collage**.
 
-A **Visszaállítás alapértelmezettre** az eredeti sorrendet hozza vissza,
-a **Mégse** elveti a változtatást. A beállítás megmarad a következő
-indításig.
+**Reset to Defaults** restores the original order. **Cancel** discards your
+changes. The setting is saved for the next launch.

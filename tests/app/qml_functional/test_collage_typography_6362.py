@@ -14,7 +14,7 @@ from test_collage_settings_tab_946 import _CollageStub, _betolt, _child
 _REPO = Path(__file__).resolve().parents[3]
 _QML = _REPO / "src/picasapy/app/qml/PicasaPy/CollageSettingsTab.qml"
 _THEME = _REPO / "src/picasapy/app/qml/PicasaPy/Theme.qml"
-_TS = _REPO / "src/picasapy/app/i18n/picasapy_hu.ts"
+_TS = _REPO / "src/picasapy/app/i18n/picasapy_en.ts"
 
 
 def _hivatalos_magyar_felirat() -> str:
@@ -25,7 +25,7 @@ def _hivatalos_magyar_felirat() -> str:
             magyar = uzenet.findtext("translation")
             if magyar:
                 return magyar
-    raise AssertionError("A hivatalos Show Captions fordítás hiányzik a picasapy_hu.ts-ből")
+    raise AssertionError("A hivatalos Show Captions fordítás hiányzik a picasapy_en.ts-ből")
 
 
 def _kollazs_panel(qt_app, magassag: int, tema: str = "picturepile"):

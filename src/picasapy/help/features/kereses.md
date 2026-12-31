@@ -1,221 +1,197 @@
-# Keresés és szűrés
+# Search and filtering
 
-## A keresőmező
+## Search field
 
-Az eszköztár jobb szélén lévő mezőbe gépelve azonnal keres a program.
-Keres a **fájlnévben**, a **képfeliratban**, a **címkékben**, a
-**mappanévben**, az **album nevében**, valamint a kép EXIF-adatai közül a
-**szerző** és a **szerzői jog** mezőben is. Ha egy mappa neve illeszkedik,
-a mappa teljes tartalma találat lesz; ha egy album neve illeszkedik, az
-album képei kerülnek a találatok közé.
+Type in the field at the right end of the toolbar to search as you
+type. PicasaPy searches file names, captions, tags, folder names, album
+names, and the author and copyright fields of the photo's EXIF data. If
+a folder name matches, all photos in that folder are included; if an
+album name matches, the album's photos are included.
 
-Nem kell a mezőbe kattintanod: ha a bélyegképrácson vagy a bal oldali
-mappalistán állsz, és leütsz egy betűt, számot vagy jelet, az a
-keresőmezőbe kerül, és elindul a keresés. Az ékezetes betű, illetve a
-Ctrl vagy Alt billentyűvel együtt leütött gomb nem indít keresést.
+You do not have to click the field first: when the thumbnail grid or the
+folder list on the left has focus, typing a letter, digit, or symbol
+puts it in the search field and starts the search. Accented letters and
+keys pressed together with Ctrl or Alt do not start a search.
 
-### Hogyan értelmezi a beírt szöveget
+### How your text is read
 
-- Több szó esetén a program **mindegyikre** keres: a `tó nyár` csak
-  azokat a képeket adja, amelyekre mindkét szó illik.
-- A szó elé tett **mínuszjel** kizár: a `tó -nyár` a tavas képeket adja,
-  a nyári képek nélkül.
-- A pont, az aláhúzás és a legtöbb írásjel szóelválasztóként számít.
-- A **felvétel dátumára** is kereshetsz, kettősponttal tagolva: a
-  `2019:03:08` egy napra, a `2019:03` egy hónapra, a `2019` egy évre ad
-  találatot.
-- Ha a szöveget **`tag:`** (vagy `címke:`) előtaggal kezded, a program
-  csak a címkék között keres. Előtag nélkül a fájlnévre, a feliratra, a
-  címkékre és a mappanévre is.
-- Gépelés közben a program kivárja, amíg megállsz, és csak akkor keres,
-  így a gyors gépelés nem lassítja.
+- With several words, PicasaPy looks for all of them: `lake summer`
+  returns only photos that match both words.
+- A minus sign before a word excludes it: `lake -summer` returns lake
+  photos without the summer ones.
+- Periods, underscores, and most punctuation separate words.
+- You can search by the date taken, separated by colons: `2019:03:08`
+  finds a day, `2019:03` a month, and `2019` a year.
+- Start the text with `tag:` to search only among tags. Without the
+  prefix, file names, captions, tags, and folder names are searched too.
+- While you type, PicasaPy waits until you pause before searching, so
+  fast typing does not slow it down.
 
-A mező háttere jelzi az eredményt: **világoszöld**, ha van találat, és
-**halványpiros**, ha nincs. Ha a rejtett képek megjelenítése ki van
-kapcsolva, a rejtett képek a találatok számában, a bal oldali listában
-és a zöld sávon sem szerepelnek.
+The field background shows the result: light green when there are
+matches and light red when there are none. When hidden photos are not
+shown, they are left out of the result count, the left pane, and the
+green bar.
 
-### A javaslatlista
+### Suggestion list
 
-Gépelés közben a mező alatt, a mezővel egyező szélességben egy
-javaslatlista nyílik. Ebben a beírt szövegre illő **szavak** (címkék és
-más keresőszavak), **mappák** és **albumok** állnak. A szósorok mellett
-látszik, hány képen szerepel az adott szó, és a gyakoribb szó áll elöl.
-Csak olyan album jelenik meg, amelyben van kép.
+While you type, a suggestion list opens below the field, matching its
+width. It lists matching words (tags and other search words), folders,
+and albums. Word rows show how many photos contain the word, with the
+more frequent words first. Only albums that contain photos appear.
 
-- Egy **szósorra** kattintva a szó és utána egy szóköz kerül a mezőbe,
-  és a keresés lefut.
-- Egy **mappát** vagy **albumot** választva arra a mappára vagy albumra
-  lépsz, a keresés pedig megmarad.
+- Click a word row to put the word and a space in the field and run the
+  search.
+- Choose a folder or album to open it; the search stays in place.
 
-A bal hasáb közben a keresésre szűkül, és csak azokat a mappákat
-mutatja, amelyekben van találat, mappánként a találatok számával. A
-találatok összesített sora az **Albumok** csoportban, album ikonnal áll,
-például: „Találatok a(z) "tó" kifejezésre (12)". Ezer fölött a
-darabszámok ezres tagolással íródnak. Ha nincs találat, a sáv a
-**Nincs találat** feliratot mutatja.
+The left pane narrows to the folders that contain matches and shows how
+many results each contains. A total row appears in the Albums section,
+for example, `Results for “lake” (12)`. Counts above 1,000 use thousands
+separators. When nothing matches, the bar shows **No matches**.
 
-A javaslatlistát billentyűzettel is kezelheted, miközben a kurzor a
-mezőben van: a **↓** és a **↑** lépked a javaslatok között (a kiemelt sor
-mutatja, hol tartasz), az **Enter** megnyitja a kiemeltet. Ha egyik
-javaslatot sem emelted ki, az Enter nem választ semmit.
+With the cursor still in the field, use the up and down arrow keys to
+move through the suggestions, and press `Enter` to open the highlighted
+item. If no suggestion is highlighted, Enter does not choose one.
 
-### Kilépés a keresésből
+### Leaving the search
 
-- Az **Esc** először csak a javaslatlistát zárja be. A következő
-  **Esc** törli a keresést, a kurzor pedig a mezőben marad.
-- A **Ctrl+F** második lenyomása is bezárja a keresést.
-- Keresés után a rács fölötti zöld sávon megjelenik a **Vissza az összes
-  megtekintéséhez** gomb. Erre kattintva kilépsz a keresésből.
-- A mező jobb szélén lévő **×** törli a keresést.
+- The first `Esc` only closes the suggestion list. The next `Esc` clears
+  the search and keeps the cursor in the field.
+- Pressing `Ctrl+F` a second time also closes the search.
+- After searching, a green bar appears above the grid with **Back to
+  View All**. Click it to leave the search.
+- The `×` at the right end of the field clears the search.
 
-Bármelyik úton lépsz ki, a program visszaállítja a keresés előtti
-mappát és a képek kijelölését, a bal hasáb pedig újra a teljes
-mappalistát mutatja.
+Whichever way you leave, PicasaPy restores the folder and the photo
+selection you had before searching, and the left pane shows the full
+folder list again.
 
-A mezőre jobbgombbal kattintva a szokásos szövegszerkesztő parancsok
-jönnek elő: **Visszavonás**, **Kivágás**, **Másolás**, **Beillesztés**,
-**Törlés** és **Az összes kijelölése**.
+Right-click the field for the usual text-editing commands: **Undo**,
+**Cut**, **Copy**, **Paste**, **Delete**, and **Select All**.
 
-### A kereső lenyíló paneljei
+### Search options panel
 
-Amikor a mezőbe kattintasz, vagy már van benne szöveg, a mező mellett
-megjelenik egy kis **⌄** gomb. Ez egy lenyíló panelt nyit (a **Ctrl+F**
-is ezt nyitja, miközben a mezőre ugrik), és újra rákattintva csukja.
-A panelen:
+When you click the search field, or when it contains text, a small
+`⌄` control appears beside it. Click it to open or close a panel; the
+`Ctrl+F` shortcut opens the panel and moves focus to the field. The
+panel shows a summary of results or the active filters, and provides
+controls to show only photos with faces or only duplicate files. The
+duplicate control works like the duplicate-file view; see
+[Find duplicate photos](duplikatumok.md).
 
-- egy sor, ami a találatokat összegzi — keresésnél *Találatok a(z) „…"
-  kifejezésre (N)*, szűrésnél a szűrő állapota;
-- a **Csak az arcokat ábrázoló fotók** gomb: csak az arcot tartalmazó
-  képeket mutatja, újra megnyomva kilép a szűrésből;
-- a **Csak a másodpéldányok mutatása** gomb: ugyanaz, mint az **Eszközök ▸
-  Kísérleti ▸ Fájlok másodpéldányainak megjelenítése** — lásd
-  [Duplikátumok keresése](duplikatumok.md).
+The panel can also be opened and closed from the View menu. A check
+mark appears by that command while the panel is open.
 
-Ugyanezt a panelt a **Nézet ▸ Keresési opciók** menüpont is nyitja és
-csukja, pontosan úgy, mint a **⌄** gomb. A menüpont előtt pipa áll,
-amíg a panel nyitva van.
+## Search by color
 
-## Keresés szín szerint
-
-A keresőmezőbe színt is írhatsz, a szó elé tett `szín:` (vagy `color:`)
-kulcsszóval:
+You can search for a color by putting `color:` before its name in the
+search field, for example:
 
 ```
-szín:kék
+color:blue
 ```
 
-Elfogadott színek: piros (vörös), narancs (narancssárga), sárga, zöld,
-kék, lila (bíbor), rózsaszín, fekete, fehér, szürke. Az angol nevek is
-működnek (`color:blue`), és az ékezet nélküli `szin:` alak is.
+The supported colors are red, orange, yellow, green, blue, purple,
+pink, black, white, and gray. Hungarian color names and the unaccented
+Hungarian keyword also work.
 
-Hét tétel menüből is elérhető: **Eszközök ▸ Kísérleti ▸ Keresés…**
-almenüben a **Piros**, **Narancssárga**, **Sárga**, **Zöld**, **Kék**,
-**Lila** és a **Fekete-fehér** — ez utóbbi a sötét, színtelen képeket
-keresi (`color:black`). Bármelyikre kattintva a keresés beíródik a keresőmezőbe, és a
-rács azonnal a hasonló színű képeket mutatja. Ugyanaz történik, mintha
-te gépelted volna be, tehát utólag bővítheted a keresést szöveggel.
+Shortcuts for seven colors are available from the color-search submenu
+under Tools ▸ Experimental. Choosing one enters the matching color
+query in the search field and immediately shows photos with similar
+colors. You can extend the query by typing more text.
 
-A színkeresés összevonható szöveggel: a `szín:kék nyaralás` olyan képeket
-ad, amik kékek **és** illeszkednek a „nyaralás" szóra. Két különböző
-színt megadva a kettő **vagy** kapcsolatban áll.
+Color and text can be combined: `color:blue vacation` finds photos
+that are blue and also match “vacation”. Two different colors in one
+query are combined with OR.
 
-A színeket a program a háttérben számolja ki a képekhez. Egy frissen
-felvett kép ezért csak kis késéssel jelenik meg a színkeresésben.
+PicasaPy calculates colors for photos in the background. A newly added
+photo may take a short time to appear in color search results.
 
-## Szűrők az eszköztáron
+## Toolbar filters
 
-Az eszköztár közepén, a **Szűrők** felirat mellett négy kapcsoló van.
-Mindegyik a jelenlegi nézetet szűkíti, és mindig csak az éppen aktív
-szűrő gombja látszik bekapcsoltnak:
+Four filters in the center of the toolbar narrow the current view. Only
+the active filter appears selected:
 
-- **csillag** — csak a csillagozott képek,
-- **arc** — csak azok a képek, amikben arcot talált a program,
-- **film** — csak a videók,
-- **földgömb** — csak a helyhez kötött (geocímkézett) képek.
+- Star: show only starred photos.
+- Face: show only photos where a face was found.
+- Movie: show only videos.
+- Globe: show only photos with a location.
 
-Van egy ötödik kapcsoló is, a **másodpéldány-jelvény**, de az alapból
-nem látszik: csak akkor jelenik meg, ha a másodpéldány-nézet be van
-kapcsolva, és egy kattintással ki is vezet belőle. Lásd
-[Duplikátumok keresése](duplikatumok.md).
+A fifth, duplicate badge is normally hidden. It appears only while the
+duplicate view is active and lets you leave that view. See
+[Find duplicate photos](duplikatumok.md).
 
-A szűrők a keresőmezőbe írt szöveggel **együtt** szűkítenek: ha közben
-keresel is, csak az a kép marad, amely a szűrőnek és a keresésnek is
-megfelel. A szűrőgomb kikapcsolása megtartja a keresőszöveget, a szöveg
-törlése pedig a bekapcsolt szűrőt. A film szűrőnél is így van: a szöveg
-törlése után a filmnézet marad.
+Filters work together with the text in the search field: while you also
+search, only photos that match both the filter and the search remain.
+Turning a filter off keeps the search text, and clearing the text keeps
+the filter on. The movie filter works the same way: after clearing the
+text, the movie view stays.
 
-Szűrés közben zöld sáv jelzi, hány kép látszik; a sávon a **Vissza az
-összes megtekintéséhez** gombbal lépsz ki a szűrésből.
+A green bar shows how many photos remain while filtering. Use **Back to
+View All** to leave the filter.
 
-A kapcsolók után nincs más gomb: a szűrősáv végén korábban látszott
-egy kis „▤" jel, de az nem csinált semmit, ezért kikerült.
+The filter area hides in a narrow window so the toolbar stays on one
+line. An inactive decorative control that used to appear at the end of
+the filter bar was removed because it did nothing.
 
-Szűk ablakban a szűrő-zóna elrejtőzik, hogy az eszköztár egy sorban
-maradjon.
+## The age slider
 
-## Az idő-csúszka: „legfeljebb ennyi idős képek"
+A small slider beside the filters limits results by age. Its hint says
+“Filter by date range”, but it sets only an upper age limit: move it to
+the right to keep newer photos. The misleading hint is inherited from
+the original Picasa.
 
-A szűrők mellett jobbra van egy kis csúszka. A buboréksúgója **Szűrés
-dátumtartomány szerint**, de valójában **egyetlen felső korhatárt** ad
-meg: minél jobbra húzod, annál frissebb képek maradnak a rácson. (A
-félrevezető felirat az eredeti Picasáé, nem fordítási hiba.)
+The green bar shows the active limit, for example “Photos no more than
+9 weeks old”. PicasaPy chooses the unit - days, weeks, months, or years
+ - based on the age.
 
-A zöld sávon megjelenik, mit szűrtél — például **„Legfeljebb 9 hetes
-képek."** A program a kor nagyságához igazítja a mértékegységet: nap,
-hét, hónap vagy év.
+The slider works together with the search text. If you set it while
+searching, the text stays in the field, and the slider stays where it
+is when you change or clear the text. The right end of the green bar
+then shows the limit after the “Date Range:” label.
 
-A csúszka a keresőszöveggel együtt szűr. Ha keresés közben állítod, a
-szöveg a mezőben marad, és a csúszka akkor is a helyén marad, ha a
-szöveget módosítod vagy törlöd. Ilyenkor a zöld sáv jobb szélén a
-**Dátumtartomány:** felirat után látszik a beállított korhatár.
+Drag the slider fully left to turn the filter off. Switching to another
+folder or another filter resets it to the left and removes the age
+limit from the green bar.
 
-A csúszkát **balra, a szélére** húzva kikapcsolod a szűrőt. Ha másik
-mappára vagy másik szűrőre váltasz, a csúszka magától alaphelyzetbe,
-balra áll vissza, és a kor felirata is eltűnik a zöld sávról.
+## Find similar photos
 
-## Hasonló képek keresése
+Select a photo and press `Ctrl+F7` to find pictures similar to it. As
+in the original Picasa, this command is not in the photo's right-click
+menu. The results header shows the sample photo. Choose **Clear
+Sample** or press `Ctrl+F8` to end the search.
 
-Jelölj ki egy képet, és nyomd meg a **Ctrl+F7** billentyűt: a **Keresés
-hasonló képekre** parancs a kiválasztott képhez hasonló felvételeket gyűjti
-össze. (Az eredeti Picasához hasonlóan a kép jobb gombos menüjében ez nem
-szerepel.) A
-találati fejléc mutatja, melyik kép a minta; a **Minta törlése** gombbal
-(**Ctrl+F8**) zárod le a keresést.
+PicasaPy uses the original Picasa method: it compares reduced color
+images, color distribution, and edges, then ranks the library photos.
+The ranking also considers how close in time a photo was taken to the
+sample; nearer dates appear higher. The first 1000 results are shown.
+The first search may take longer in a large library while PicasaPy
+calculates image features. It saves them so later searches are faster.
 
-A program az eredeti Picasa módszerével hasonlít: a képek kicsinyített
-színképét, színeloszlását és éleit veti össze a mintáéval, és a
-könyvtár képeit ez alapján **rangsorolja**. A sorrendben az is számít,
-mennyire közel készült egy kép a mintához **időben**: a mintához időben
-közelebbi felvételek előrébb kerülnek. A találat a rangsor
-első **1000** képe. Az első keresés nagy könyvtárnál lassabb lehet, mert
-a program ekkor számolja ki minden kép jellemzőit; ezeket megjegyzi, így
-a következő keresés gyorsabb.
+This differs from duplicate search, which looks for identical files;
+see [Find duplicate photos](duplikatumok.md).
 
-Ez nem ugyanaz, mint a másodpéldány-keresés — az azonos fájlokat keres,
-lásd [Duplikátumok keresése](duplikatumok.md).
+## Save search results as an album
 
-## A keresés eredményének megőrzése albumként
+While viewing search results, use the command for saving search results
+to create an album from the full result set. The album name starts with
+the search text and can be changed later.
 
-Amíg keresési találatot látsz, az **Eszközök ▸ Kísérleti ▸ Keresési
-eredmények mentése…** paranccsal a **teljes találatból** album lesz. Az
-album neve a keresés szövege, de bármikor átnevezheted.
+For more than 1000 results, PicasaPy asks before creating the album and
+offers **Create Album**. With 1000 or fewer results, it creates the
+album without asking.
 
-Ezer találat felett a program megkérdezi, biztosan létrehozza-e az
-albumot — a gomb felirata **Album létrehozása**. Ezer alatt szó nélkül
-elkészül.
+The command is enabled only while viewing search results that contain
+at least one photo.
 
-A menüpont csak akkor él, ha keresési nézetben vagy, és van találat.
+## Selection commands
 
-## Kijelölés-parancsok
+The **Edit** menu includes:
 
-A **Szerkesztés** menüben:
+- **Select All** (`Ctrl+A`)
+- **Select Starred**
+- **Invert Selection** (`Ctrl+I`)
+- **Clear Selection** (`Ctrl+D`)
 
-- **Az összes kijelölése** (Ctrl+A)
-- **Csillagozottak kijelölése**
-- **Kiválasztás megfordítása** (Ctrl+I)
-- **Kijelölés törlése** (Ctrl+D)
-
-Egérrel: kattintás, Ctrl+kattintás az egyenkénti hozzávételhez,
-Shift+kattintás tartományhoz, és a rács üres részéről indított húzással
-lasszóval is jelölhetsz.
+You can also click to select, use `Ctrl`+click to add or remove one
+photo, and `Shift`+click to select a range. Drag from an empty area of
+the grid to draw a selection lasso.

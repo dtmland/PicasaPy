@@ -58,7 +58,7 @@ _FOLTOK = {"szurke": (0.25, 0.25), "bezs": (0.75, 0.25), "kek": (0.25, 0.75)}
 @pytest.fixture
 def _magyar_forditas(qt_app):
     translator = QTranslator(qt_app)
-    assert translator.load("picasapy_hu", str(_I18N_DIR)), "a hu .qm nem tölthető be"
+    assert translator.load("picasapy_en", str(_I18N_DIR)), "a hu .qm nem tölthető be"
     qt_app.installTranslator(translator)
     yield
     qt_app.removeTranslator(translator)

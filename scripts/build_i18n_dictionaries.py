@@ -6,20 +6,20 @@ Példa:
     python3 scripts/build_i18n_dictionaries.py \
         --references ~/picasapy-agent/referencia/i18n
 
-A pár kulcsa a #2971 kinyerője szerinti `panel:azonosító`. Az első lépésben a
-saját magyar fordítás normalizált alakja az eredeti magyar szöveghez kapcsolódik
+A pár kulcsa a #2971 kinyerője szerinti `panel:azonosító`. Az első lépésben az
+angol forrásszöveg normalizált alakja kapcsolódik az eredeti Picasa-szöveghez
 (NFC, `&` és záró írásjel elhagyása, kisbetűsítés). A célnyelvi érték csak akkor
-kerül be, ha az összes azonos magyar jelöltkulcs megvan, és mindegyik pontosan
+kerül be, ha az összes azonos angol jelöltkulcs megvan, és mindegyik pontosan
 ugyanazt a célnyelvi szöveget adja. Kétértelmű esetben üres `unfinished` marad.
 Az eredeti fájlokhoz a program nem ír.
 
 Idempotens (#4866): a már meglévő, kitöltött (nem `unfinished`, nem üres)
 fordítást és eredetjelölőjét a program változatlanul átveszi a célnyelvi `.ts`-ből
 (kulcs: környezet + forrásszöveg + előfordulási sorszám); csak a hiányzó vagy még
-`unfinished` sort számolja újra, a magyar katalógusból megszűnt üzenetet pedig
-elhagyja. A magyar `.ts` meglévő eredetjelölőit sem írja át (a magyar a mérvadó);
-csak a jelölő nélküli sorhoz számol újat. Két eltérő, kiírt záró írásjelű
-(`...` vs `:`) elem nem párosodik automatikusan.
+`unfinished` sort számolja újra, az angol alapkatalógusból megszűnt üzenetet pedig
+elhagyja. Az angol `.ts` meglévő eredetjelölőit sem írja át; csak a jelölő nélküli
+sorhoz számol újat. Két eltérő, kiírt záró írásjelű (`...` vs `:`) elem nem
+párosodik automatikusan.
 """
 
 from __future__ import annotations
@@ -49,7 +49,7 @@ from picasapy.app.language_controller import OWN_LANGUAGE_NAMES, SUPPORTED_LANGU
 
 _REFERENCE_LANGUAGES = (
     "ar", "fa", "iw", "id", "ca", "da", "de", "enUK", "enUS", "es", "fr",
-    "hr", "it", "lv", "lt", "hu", "nl", "no", "pl", "pt", "pt-BR", "ro",
+    "hr", "it", "lv", "lt", "nl", "no", "pl", "pt", "pt-BR", "ro",
     "sk", "sl", "fi", "sv", "fil", "vi", "tr", "cs", "el", "ru", "sr",
     "uk", "bg", "hi", "th", "zh-CN", "zh-TW", "ja", "ko",
 )
@@ -151,18 +151,12 @@ def _set_source_language(message: ET.Element) -> None:
         _set_text(translation, source)
 
 
-def _hungarian_text(message: ET.Element) -> str:
-    translation = message.find("translation")
-    if translation is None:
-        return ""
-    forms = translation.findall("numerusform")
-    if forms:
-        return forms[0].text or ""
-    return translation.text or ""
+def _source_text(message: ET.Element) -> str:
+    return message.findtext("source") or ""
 
 
 def _single_picasa_origin_key(message: ET.Element) -> str | None:
-    """A magyar TS-ben megadott egyetlen eredetkulcs, ha Picasa-sor jelöli."""
+    """Az angol alapkatalógus egyetlen eredetkulcsa, ha Picasa-sor jelöli."""
     if message_origin(message) != ORIGIN_PICASA:
         return None
     key_lines = [
@@ -217,8 +211,8 @@ def _is_settled(message: ET.Element) -> bool:
 def _keep_existing(message: ET.Element, existing: ET.Element) -> bool:
     """A kitöltött meglévő fordítás és eredetjelölő átvétele; igaz, ha átvette.
 
-    Az `extracomment`-ből csak a jelölősorokat vesszük át, a többi a magyarból
-    jön; jelölő nélküli kitöltött sor `picasapy` jelölőt kap.
+    Az `extracomment`-ből csak a jelölősorokat vesszük át, a többi az
+    alapkatalógusból jön; jelölő nélküli kitöltött sor `picasapy` jelölőt kap.
     """
     if not _is_settled(existing):
         return False
@@ -253,13 +247,13 @@ def _build_language(
         previous = existing.get(key)
         if previous is not None and _keep_existing(message, previous):
             continue
-        hungarian_translation = _hungarian_text(message)
+        source_text = _source_text(message)
         exact_key = _single_picasa_origin_key(message)
         if exact_key is not None:
             set_message_origin(message, ORIGIN_PICASA, (exact_key,))
         else:
             origin_match = match_original_translation(
-                hungarian_translation,
+                source_text,
                 source_texts,
                 source_texts,
                 hungarian_index=source_index,
@@ -293,7 +287,7 @@ def _build_language(
             continue
 
         match = match_original_translation(
-            hungarian_translation,
+            source_text,
             source_texts,
             target_texts,
             hungarian_index=source_index,
@@ -308,23 +302,22 @@ def _build_language(
 
 
 def build_dictionaries(references: Path, i18n_dir: Path, *, compile_qm: bool = True) -> list[tuple[str, int]]:
-    """Mind a 41 TS fájl generálása; visszaadja a hiányzó sorok számát."""
+    """Mind a 40 TS fájl generálása; visszaadja a hiányzó sorok számát."""
     reference_folders = {path.name: path for path in references.iterdir() if path.is_dir()}
-    if set(reference_folders) != set(_REFERENCE_LANGUAGES):
-        missing = sorted(set(_REFERENCE_LANGUAGES) - set(reference_folders))
-        extra = sorted(set(reference_folders) - set(_REFERENCE_LANGUAGES))
-        raise ValueError(f"a referencia nyelvlistája eltér: hiányzó={missing}, fölös={extra}")
+    missing = sorted(set(_REFERENCE_LANGUAGES) - set(reference_folders))
+    if missing:
+        raise ValueError(f"a referencia nyelvlistájából hiányzik: {missing}")
     if tuple(SUPPORTED_LANGUAGES) != tuple(_APP_CODE[code] for code in _REFERENCE_LANGUAGES):
         raise ValueError("a nyelvválasztó és az eredeti nyelvlista sorrendje eltér")
     if set(OWN_LANGUAGE_NAMES) != set(SUPPORTED_LANGUAGES):
         raise ValueError("a nyelvválasztó nyelvnevei hiányosak")
 
-    hu_path = i18n_dir / "picasapy_hu.ts"
-    base = ET.parse(hu_path).getroot()
+    en_path = i18n_dir / "picasapy_en.ts"
+    base = ET.parse(en_path).getroot()
     if base.tag != "TS":
-        raise ValueError(f"nem Qt TS fájl: {hu_path}")
-    hu_originals = _original_texts(reference_folders["hu"])
-    hu_index = index_original_texts(hu_originals)
+        raise ValueError(f"nem Qt TS fájl: {en_path}")
+    source_originals = _original_texts(reference_folders["enUS"])
+    source_index = index_original_texts(source_originals)
     originals = {
         language: _original_texts(folder)
         for language, folder in reference_folders.items()
@@ -333,31 +326,14 @@ def build_dictionaries(references: Path, i18n_dir: Path, *, compile_qm: bool = T
     summaries: list[tuple[str, int]] = []
     for reference_code in _REFERENCE_LANGUAGES:
         app_code = _APP_CODE[reference_code]
-        if app_code == "hu":
-            catalog = copy.deepcopy(base)
-            catalog.set("sourcelanguage", "en_US")
-            for message in catalog.iter("message"):
-                if message_origin(message) is not None:
-                    continue  # a magyar a mérvadó: meglévő jelölőt nem írunk át (#4866)
-                match = match_original_translation(
-                    _hungarian_text(message),
-                    hu_originals,
-                    hu_originals,
-                    hungarian_index=hu_index,
-                )
-                if match is None:
-                    set_message_origin(message, ORIGIN_PICASAPY)
-                else:
-                    set_message_origin(message, ORIGIN_PICASA, match[1])
-        else:
-            catalog = _build_language(
-                base,
-                app_code,
-                hu_originals,
-                originals[reference_code],
-                hu_index,
-                _existing_messages(i18n_dir / f"picasapy_{app_code}.ts"),
-            )
+        catalog = _build_language(
+            base,
+            app_code,
+            source_originals,
+            originals[reference_code],
+            source_index,
+            _existing_messages(i18n_dir / f"picasapy_{app_code}.ts"),
+        )
 
         ts_path = i18n_dir / f"picasapy_{app_code}.ts"
         ts_path.write_bytes(dump_catalog(catalog))

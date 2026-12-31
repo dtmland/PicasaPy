@@ -48,7 +48,7 @@ _QML_PATH = (
     / "PicasaPy"
     / "EditorParamPanel.qml"
 )
-_TS_PATH = _REPO_ROOT / "src" / "picasapy" / "app" / "i18n" / "picasapy_hu.ts"
+_TS_PATH = _REPO_ROOT / "src" / "picasapy" / "app" / "i18n" / "picasapy_en.ts"
 
 #: A QML fordító-segéd kontextusa a `.ts`-ben (a fájlnév adja).
 _QML_CONTEXT = "EditorParamPanel"
@@ -205,7 +205,7 @@ def test_minden_katalogus_felirathoz_van_qml_ag():
 
 @pytest.mark.parametrize(("angol", "magyar"), sorted(_EREDETI_MAGYAR.items()))
 def test_a_magyar_felirat_a_picasa_sajat_szava(angol, magyar):
-    """A fordítás a `Picasa3i18n.dll` `ImageFilters` szótárából való."""
+    """The English catalog keeps the original effect label."""
     forditasok = _magyar_forditasok()
-    assert angol in forditasok, f"nincs befejezett magyar fordítás: {angol!r}"
-    assert forditasok[angol] == magyar
+    assert angol in forditasok, f"the English catalog is missing {angol!r}"
+    assert forditasok[angol] == angol

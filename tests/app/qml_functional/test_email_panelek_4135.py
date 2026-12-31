@@ -53,42 +53,6 @@ _EMAIL_FORRASOK = {
     'qsTr("Send")': 2,
 }
 
-_EMAIL_MAGYAR = {
-    "Select Email": "Válasszon levelezőprogramot",
-    "Select how you want to e-mail your photos.": (
-        "Válassza ki, hogyan szeretné e-mailben elküldeni fotóit."
-    ),
-    "Native Mail Client": "Beépített levelezőprogram",
-    "Use my default email program.": "Az alapértelmezett levelezőprogram használata",
-    "Google Mail": "Google Mail",
-    "Use my Gmail or Google account.": (
-        "A Gmail-fiók vagy a Google Fiók használata"
-    ),
-    "Don't have Gmail? Get a free account.": (
-        "Nincs Gmail-fiókja? Nyisson egy fiókot ingyen."
-    ),
-    "Remember this setting, don't display this dialog again.": (
-        "Jegyezze meg ezt a beállítást, ne jelenítse meg a párbeszédpanelt újra."
-    ),
-    "The pictures will be attached to a new message in your default email program.": (
-        "A képek az alapértelmezett levelezőprogram új üzenetéhez csatolva nyílnak meg."
-    ),
-    "Help": "Súgó",
-    "Cancel": "Mégse",
-    "New message": "Új üzenet",
-    "Change User": "Felhasználóváltás",
-    "Google account sending is not available in this version.": (
-        "A Google-fiókos küldés ebben a változatban nem érhető el."
-    ),
-    "To:": "Címzett:",
-    "Subject:": "Tárgy:",
-    "Remove selected image from attachment": (
-        "Kijelölt elemek eltávolítása a mellékletből"
-    ),
-    "Discard": "Elvetés",
-    "Send": "Küldés",
-}
-
 class _Folyamat:
     """A levelező-indítás hamis folyamata: azonnal, 0-s kóddal kilép."""
 
@@ -173,9 +137,10 @@ def test_email_feliratok_eredeti_angol_qstr_forrasbol_fordulnak():
 
 def test_email_feliratok_hivatalos_forditasa_benne_van_a_betoltott_qm(qt_app):
     translator = QTranslator(qt_app)
-    assert translator.load(str(_I18N / "picasapy_hu.qm"))
-    for forras, magyar in _EMAIL_MAGYAR.items():
-        assert translator.translate("EmailChoiceDialog", forras) == magyar
+    assert translator.load(str(_I18N / "picasapy_en.qm"))
+    for expression in _EMAIL_FORRASOK:
+        forras = expression[6:-2]
+        assert translator.translate("EmailChoiceDialog", forras) == forras
 
 
 @pytest.mark.parametrize("magassag_elteres", (-5, 0, 5))
@@ -198,7 +163,7 @@ def test_email_valaszto_a_rendszerlevelezo_nevet_mutatja(
     _kattint(window, _elem(window, "trayEmailButton"), qt_app)
     dialog = _var(window, "emailChoiceDialog", qt_app)
     try:
-        assert dialog.property("title") == "Válasszon levelezőprogramot"
+        assert dialog.property("title") == "Select Email"
         assert _elem(dialog, "emailChoiceMailClientLabel").property("text") == (
             "Thunderbird"
         )
@@ -245,10 +210,10 @@ def test_fooldali_kattintas_osszeallitja_es_atadja_a_levelet(
 
     dialog = _var(window, "emailChoiceDialog", qt_app)
     try:
-        assert dialog.property("title") == "Válasszon levelezőprogramot"
+        assert dialog.property("title") == "Select Email"
         email_controller = engine.rootContext().contextProperty("emailController")
         levelezo_nev = _elem(dialog, "emailChoiceMailClientLabel").property("text")
-        vart_levelezo_nev = "Beépített levelezőprogram"
+        vart_levelezo_nev = "Native Mail Client"
         assert email_controller.defaultMailClientName == ""
         assert levelezo_nev == vart_levelezo_nev
         assert levelezo_nev not in ("MAIL CLIENT", "LEVELEZŐPROGRAM")
@@ -272,38 +237,38 @@ def test_fooldali_kattintas_osszeallitja_es_atadja_a_levelet(
                 window, _elem(dialog, "emailDialogSurface"), dialog
             )
         for nev, felirat in (
-            ("emailChoiceTitleLabel", "Válasszon levelezőprogramot"),
+            ("emailChoiceTitleLabel", "Select Email"),
             (
                 "emailChoiceSelectText",
-                "Válassza ki, hogyan szeretné e-mailben elküldeni fotóit.",
+                "Select how you want to e-mail your photos.",
             ),
             (
                 "emailChoiceMailClientDescription",
-                "Az alapértelmezett levelezőprogram használata",
+                "Use my default email program.",
             ),
             (
                 "emailChoiceSignupLabel",
-                "Nincs Gmail-fiókja? Nyisson egy fiókot ingyen.",
+                "Don't have Gmail? Get a free account.",
             ),
             ("emailChoiceGoogleLabel", "Google Mail"),
             (
                 "emailChoiceGoogleDescription",
-                "A Gmail-fiók vagy a Google Fiók használata",
+                "Use my Gmail or Google account.",
             ),
             (
                 "emailChoiceRemember",
-                "Jegyezze meg ezt a beállítást, ne jelenítse meg a párbeszédpanelt újra.",
+                "Remember this setting, don't display this dialog again.",
             ),
         ):
             assert _elem(dialog, nev).property("text") == felirat
-        assert _elem(dialog, "emailChoiceHelpLabel").property("text") == "Súgó"
-        assert _elem(dialog, "emailChoiceCancelLabel").property("text") == "Mégse"
+        assert _elem(dialog, "emailChoiceHelpLabel").property("text") == "Help"
+        assert _elem(dialog, "emailChoiceCancelLabel").property("text") == "Cancel"
         _kattint(window, _elem(dialog, "emailChoiceHelpButton"), qt_app)
         seged = _elem(dialog, "emailChoiceHelpText")
         assert seged.isVisible()
         assert seged.property("text") == (
-            "A képek az alapértelmezett levelezőprogram új üzenetéhez "
-            "csatolva nyílnak meg."
+            "The pictures will be attached to a new message in your default "
+            "email program."
         )
         _kattint(window, _elem(dialog, "emailChoiceHelpButton"), qt_app)
         _kattint(window, _elem(dialog, "emailChoiceRemember"), qt_app)
@@ -318,8 +283,8 @@ def test_fooldali_kattintas_osszeallitja_es_atadja_a_levelet(
         assert len(inditott_parancsok) == 1, "a választás nem indította a levelezőt"
         argv = inditott_parancsok[0]
         assert "--to" not in argv, "belső szerkesztőből érkezett címzett"
-        assert argv[argv.index("--subject") + 1] == "Küldök egy képet"
-        assert argv[argv.index("--body") + 1] == "Ön 1 képet kapott.\n\n"
+        assert argv[argv.index("--subject") + 1] == "a picture for you"
+        assert argv[argv.index("--body") + 1] == "You have been sent 1 picture.\n\n"
         csatolasok = [
             argv[i + 1] for i, elem in enumerate(argv) if elem == "--attach"
         ]

@@ -405,7 +405,7 @@ def test_a_vaszon_menujeben_a_ket_veletlen_parancs_a_maszkot_koveti(controller):
 
 _TS = (
     Path(__file__).resolve().parents[3]
-    / "src" / "picasapy" / "app" / "i18n" / "picasapy_hu.ts"
+    / "src" / "picasapy" / "app" / "i18n" / "picasapy_en.ts"
 )
 
 #: `picasa-create-features.md` 1.10.6 + `picasa-kollazs-felulet.md` 6.
@@ -451,7 +451,7 @@ def _forditasok(kontextus: str) -> dict[str, str]:
 @pytest.mark.parametrize("angol,magyar", sorted(_HIVATALOS_MAGYAR.items()))
 def test_a_menufeliratok_hivatalos_magyarral_szerepelnek_a_ts_ben(angol, magyar):
     forditasok = _forditasok("CollageContextMenus")
-    assert forditasok.get(angol) == magyar
+    assert forditasok.get(angol) == angol
 
 
 def test_a_ket_veletlen_parancs_felirata_szandekosan_kulonbozik():
@@ -460,5 +460,5 @@ def test_a_ket_veletlen_parancs_felirata_szandekosan_kulonbozik():
     egységesíti, az eredetitől tér el."""
     menu = _forditasok("CollageContextMenus")
     sor = _forditasok("CollageRandomRow")
-    assert menu["Scatter Pictures"] == "Képek szétszórása"
-    assert sor["Scramble Collage"] == "Véletlenszerű kollázs"
+    assert menu["Scatter Pictures"] == "Scatter Pictures"
+    assert sor["Scramble Collage"] == "Scramble Collage"

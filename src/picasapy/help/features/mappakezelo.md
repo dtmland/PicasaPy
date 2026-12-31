@@ -1,114 +1,105 @@
-# Mappakezelő és figyelt mappák
+# Folder manager and watched folders
 
-A PicasaPy csak azokat a mappákat mutatja, amiket megadtál neki. Ezeket
-hívjuk **figyelt mappáknak**.
+PicasaPy shows only folders you add to it. These are the watched
+folders.
 
-## A Mappakezelő
+## Folder manager
 
-Megnyitás: **Eszközök ▸ Mappakezelő…** vagy **Fájl ▸ Mappa hozzáadása a
-Picasához…**
+Open the folder manager from **Tools** or from the File menu's
+add-folder command.
 
-Bal oldalt a **Mappalista**, jobb oldalt **A jelenlegi mappára**
-vonatkozó beállítások. A jobb oldal tetején az eredeti Picasa útmutató
-szövege áll: „Minden mappa esetében megadhatja, hogy a PicasaPy keressen-e
-bennük képeket. Kijelölhet egyes mappákat is, és beállíthatja, hogy a
-program figyelje bennük az új képek megjelenését." Ha még nem
-választottál mappát, alatta ez olvasható: „Jelölj ki egy mappát bal
-oldalt."
+The left side shows the **Folder List**. The right side contains
+settings for the current folder. Its introductory text explains that
+you can choose whether PicasaPy searches each folder for photos and
+watches it for new ones. If no folder is selected, the panel asks you
+to select one from the left.
 
-### Beállítások mappánként
+### Settings for each folder
 
-- **Keresés mindig** — a program figyeli a mappát, és az új képek
-  maguktól megjelennek.
-- **Keresés egyszer** — most átnézi, de utána nem figyeli tovább.
-- **Eltávolítás a Picasából** — a mappa kikerül a nézetből. A lemezen
-  lévő fájlokhoz **nem nyúl**. Figyelt mappánál a program rákérdez: „Ha
-  egy figyelt mappát eltávolít, a lemezen oda mentett új fájlokat a
-  PicasaPy nem veszi fel automatikusan. Biztosan ezt szeretné?"
-- **Arcfelismerés bekapcsolva / kikapcsolva** — mappánként külön
-  eldöntheted, keressen-e arcokat. A beállítás a mappára **és az alfáira**
-  is vonatkozik.
+- **Scan Always** watches the folder and automatically finds new
+  photos.
+- **Scan Once** scans the folder now without watching it afterward.
+- Removing a folder from PicasaPy hides it from the view and leaves all
+  files on disk. PicasaPy asks for confirmation if it is a watched
+  folder, because new files saved there will no longer be added
+  automatically.
+- The face-detection setting controls whether PicasaPy searches that
+  folder for faces. It applies to the folder and its subfolders.
 
-Az **OK** gomb menti a változtatásokat, a **Mégse** elveti őket.
+Choose **OK** to save changes or **Cancel** to discard them.
 
-Ha **egy egész meghajtót** vennél fel figyelésre, a program szól: „Egy
-teljes meghajtó figyelése lelassíthatja a rendszert. Jobb lenne több
-almappát kiválasztani. Biztosan ezt kívánja tenni?"
+If you try to watch an entire drive, PicasaPy warns that it may slow
+the system and recommends choosing several subfolders instead.
 
-### Ha kikapcsolod az arcfelismerést
+### Turning off face detection
 
-Az **OK** megnyomásakor a program megkérdezi: „Biztosan eltávolítja az
-összes arcot és névcímkét a kihagyott mappákból?"
+When you choose **OK**, PicasaPy asks whether it should remove all
+faces and name tags from the folders where face detection was disabled.
 
-- **Igen** esetén a mappa és az alfái képeiről törlődnek azok az arcok,
-  amiket a program maga talált, és a képek jelölést kapnak, hogy a
-  következő arckeresés ne nézze meg őket újra.
-- A **nevek és arckeretek, amiket még a Picasában vettél fel**,
-  megmaradnak: azok a te saját adataid, azokhoz a program nem nyúl.
-- **Nem** esetén semmi nem mentődik el — sem az arcfelismerés kapcsolója,
-  sem a többi változtatásod —, és a Mappakezelő nyitva marad.
+- If you confirm, faces found automatically by PicasaPy are removed
+  from those folders and their subfolders. Photos are marked so that
+  the next face search skips them.
+- Names and face boxes that you added in Picasa are kept; PicasaPy
+  does not change those personal details.
+- If you choose **No**, none of the changes are saved and the folder
+  manager remains open.
 
-> A jelölés akkor is megmarad, ha **később visszakapcsolod** az
-> arcfelismerést a mappára: a már megjelölt képeken a keresés nem indul
-> újra. Az eredeti Picasa is így viselkedik. Egy mappa
-> egészére a jelölés visszavonására nincs parancs; a kijelölt képeken a
-> **Kép ▸ Arcok alaphelyzetbe állítása** törli az arcokat és a jelölést is,
-> majd a program újra megkeresi őket.
+The skip marker remains even if you later turn face detection back on.
+There is no command to clear the marker for an entire folder. To reset
+selected photos, use the face-reset command, which removes their faces
+and markers and searches them again.
 
-### Ha nem sikerül felvenni
+### If a folder cannot be added
 
-A Mappakezelő megmondja, mi a baj:
+The folder manager explains the problem. It reports if the folder is
+already watched, cannot be opened because it does not exist or you do
+not have permission, or another error occurred.
 
-- „Ez a mappa már figyelve van" — már benne van a listában.
-- „Ez a mappa nem nyitható meg" — nincs jogosultságod, vagy nem létezik.
-- Egyéb hiba esetén a program kiírja az okot.
+The **Help** button opens a short explanation that can be read without
+leaving the dialog.
 
-### Súgó a párbeszéden belül
+## Unavailable folders
 
-A **Súgó** gomb egy rövid, helyben olvasható magyarázatot nyit meg
-(„Mappakezelő — Súgó").
+If a watched folder is on a network share or external drive that is
+currently disconnected, the pane reports that it is unavailable. The
+folder stays in the database and its thumbnails remain available from
+the cache.
 
-## Elérhetetlen mappák
+You can browse these photos, but cannot open or edit them. Everything
+works again automatically after the drive is reconnected.
 
-Ha egy figyelt mappa hálózati megosztáson vagy külső lemezen van, és az
-épp nincs csatlakoztatva, a hasábon ez látszik: „Jelenleg nem elérhető —
-a mappa az adatbázisban marad, a bélyegképek a gyorsítótárból látszanak."
+## Network (NAS) folders
 
-Ilyenkor a képek böngészhetők, de nem nyithatók meg és nem
-szerkeszthetők. Amint a lemez visszakerül, minden magától működik tovább.
+A folder on a network share can be added and browsed like a local one.
+A slow network does not freeze the window:
 
-## Hálózati (NAS) mappák
+- at startup and when you click the folder, PicasaPy does not wait for
+  the network: photos already scanned appear at once, and the refresh
+  runs in the background;
+- checking the folder when you add it, opening a photo, and folder
+  operations (such as rename, move, and delete) also wait for the
+  network in the background.
 
-Egy hálózati megosztáson lévő mappa ugyanúgy felvehető és böngészhető,
-mint egy helyi. A lassú hálózat nem fogja meg a felületet:
+A network folder appears once in the folder list. If an earlier
+version added it twice, PicasaPy merges the two rows automatically,
+without losing any photo data.
 
-- indításkor és a mappára kattintva a program nem vár a hálózatra: a már
-  beolvasott képek azonnal megjelennek, a frissítés a háttérben fut;
-- a mappa felvételekor az ellenőrzés, a kép megnyitása és a
-  mappaműveletek (például átnevezés, áthelyezés, törlés) is a háttérben
-  várják ki a hálózatot.
+## Folder commands in the pane
 
-Egy hálózati mappa a mappalistában **egyszer** szerepel. Ha egy korábbi
-változatban kétszer került fel, a program a két sort magától egyesíti,
-a képek adatai nem vesznek el.
+Right-click a folder for commands to select all its photos, invert or
+clear the selection, refresh thumbnails, hide or show the folder, or
+open it in the file manager.
 
-## Mappa-parancsok a hasábon
+**Sort Folder By** offers date, name, size, color, manual order, and
+reverse order. It sorts the photos in the folder once; see
+[The library](konyvtar.md).
 
-A mappára jobbgombbal kattintva:
+**Edit Folder Description...** opens **Folder Properties**, where you
+can change the folder name, date, slideshow and movie music, and
+description. For the currently open folder, the same description
+editor is available from **Folder** ▸ **Edit Description...**. See
+[The library](konyvtar.md).
 
-- **Az összes kép kijelölése**, **Kiválasztás megfordítása**,
-  **Kijelölés törlése**
-- **Mappa rendezésének alapja** - dátum, név, méret, szín, kézi sorrend
-  vagy fordított sorrend; egyszer rendezi a mappa képeit, lásd
-  [A könyvtár](konyvtar.md)
-- **Indexképek frissítése** — újraolvassa a mappát
-- **Mappaleírás szerkesztése…** — a **Mappa tulajdonságai** ablak: név (itt
-  át is nevezheted a mappát), dátum, zene a mappa diavetítéséhez és
-  filmjéhez, és leírás (a megnyitott mappára ugyanez a **Mappa ▸ Leírás
-  szerkesztése…** menüpontból is). Részletek: [A könyvtár](konyvtar.md)
-- **Mappa elrejtése** / **Mappa megjelenítése**
-- **Keresés a lemezen** — megnyitja a fájlkezelőben
-- **Áthelyezés gyűjteménybe** — meglévőbe vagy újba
-- **Mappa áthelyezése…**, **Mappa törlése…**
-- **Eltávolítás a Picasából…** — csak a nézetből veszi ki
-- **Exportálás HTML-oldalként…**
+Other commands can move the folder to a collection, move or delete the
+folder, remove it from the PicasaPy view without deleting its files, or
+export it as an HTML page.

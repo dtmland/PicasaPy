@@ -1,4 +1,4 @@
-"""#6239: a beépített súgó tartalma követi a felület nyelvét."""
+"""#6239: a beépített súgó kizárólag az angol tartalmat használja."""
 
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ _TRANSLATED = {
 }
 _MISSING: set[str] = set()
 _SUGO = Path(__file__).parents[1] / "src/picasapy/help"
-_TS = Path(__file__).parents[1] / "src/picasapy/app/i18n/picasapy_hu.ts"
+_TS = Path(__file__).parents[1] / "src/picasapy/app/i18n/picasapy_en.ts"
 
 
 class _EnglishHelp(HelpMixin):
@@ -69,10 +69,10 @@ def _normalise(text: str) -> str:
 
 
 def test_english_and_hungarian_help_have_the_same_complete_chapter_list():
-    hungarian = set(fejezetek(language="hu"))
-    english = set(fejezetek(language="en"))
-    assert english == _TRANSLATED, f"angol súgólapok eltérése: {sorted(english ^ _TRANSLATED)}"
-    assert hungarian == english, f"a magyar és angol fejezetlista eltér: {sorted(hungarian ^ english)}"
+    expected = set(fejezetek())
+    assert expected == _TRANSLATED, f"angol súgólapok eltérése: {sorted(expected ^ _TRANSLATED)}"
+    for language in ("en", "de", "fr"):
+        assert set(fejezetek(language=language)) == expected
 
 
 def test_english_ui_gets_english_text_and_never_falls_back_to_hungarian():
@@ -82,14 +82,15 @@ def test_english_ui_gets_english_text_and_never_falls_back_to_hungarian():
     assert "PicasaPy súgó" not in text
     assert "Folders" in help_controller.helpTopicText("features/konyvtar.md")
     assert help_controller.helpSearch("internet")
+    assert fejezet_szovege("index.md", language="de") == text
 
 
 def test_translated_pages_are_not_served_from_the_hungarian_tree():
     for chapter in sorted(_TRANSLATED):
         english = fejezet_szovege(chapter, language="en")
-        hungarian = fejezet_szovege(chapter, language="hu")
-        assert english and hungarian
-        assert _normalise(english) != _normalise(hungarian), chapter
+        assert english
+        assert fejezet_szovege(chapter, language="fr") == english
+        assert fejezet_szovege(chapter, language="de") == english
         visible_text = re.sub(r"\]\([^)]*\)", "](...)", english)
         assert not re.search(
             r"\b(súgó|mappák|beállítások|nézőben|képek|adatbázis|nyomtatás|"
@@ -102,13 +103,11 @@ def test_translated_pages_are_not_served_from_the_hungarian_tree():
 def test_translated_pages_keep_the_hungarian_link_targets_and_resolve_in_english():
     for chapter in sorted(_TRANSLATED):
         english = fejezet_szovege(chapter, language="en") or ""
-        hungarian = fejezet_szovege(chapter, language="hu") or ""
         english_links = re.findall(r"\[[^\]]*\]\(([^)]+)\)", english)
-        hungarian_links = re.findall(r"\[[^\]]*\]\(([^)]+)\)", hungarian)
-        assert english_links == hungarian_links, chapter
         for target in english_links:
             if target in _TRANSLATED:
                 assert hivatkozas_celja(chapter, target, language="en") == target
+                assert hivatkozas_celja(chapter, target, language="fr") == target
 
 
 def test_english_bold_ui_names_match_original_picasa_sources():
@@ -118,7 +117,7 @@ def test_english_bold_ui_names_match_original_picasa_sources():
     sources = {_normalise(message.findtext("source", "")) for message in root.iter("message")}
     bold_names = set()
     for chapter in _TRANSLATED:
-        text = (_SUGO / "en" / chapter).read_text(encoding="utf-8")
+        text = (_SUGO / chapter).read_text(encoding="utf-8")
         bold_names.update(_normalise(match) for match in re.findall(r"\*\*(.+?)\*\*", text, re.S))
     missing = sorted(name for name in bold_names if name not in sources)
     assert not missing, f"nincs eredeti Picasa-forrás a félkövér felületi névhez: {missing}"

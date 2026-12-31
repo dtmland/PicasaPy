@@ -81,7 +81,7 @@ def test_first_run_prompt_accepts_the_original_recognized_languages(
     assert settings.value(language_controller.PENDING_LANGUAGE_KEY) == "en"
 
 
-@pytest.mark.parametrize("system_language", ["hu", "fil"])
+@pytest.mark.parametrize("system_language", ["fa", "fil"])
 def test_first_run_prompt_also_offers_picasapy_only_catalogues(
     settings, monkeypatch, windows_nt, system_language
 ):
@@ -100,7 +100,7 @@ def test_first_run_prompt_also_offers_picasapy_only_catalogues(
 
 def test_saved_language_suppresses_first_run_question(settings, monkeypatch):
     settings.setValue(language_controller.LANGUAGE_KEY, "en")
-    monkeypatch.setattr(language_controller, "resolve_system_language", lambda: "hu")
+    monkeypatch.setattr(language_controller, "resolve_system_language", lambda: "de")
 
     def unexpected_prompt(_system_language):
         pytest.fail("beállított nyelvnél nem szabad kérdezni")
@@ -125,23 +125,23 @@ def test_english_or_unsupported_system_language_suppresses_question(
 
 
 def test_saved_first_run_choice_prevents_a_second_question(settings, monkeypatch, windows_nt):
-    monkeypatch.setattr(language_controller, "resolve_system_language", lambda: "hu")
+    monkeypatch.setattr(language_controller, "resolve_system_language", lambda: "de")
     calls = []
 
     def ask(code):
         calls.append(code)
         return True
 
-    assert language_controller.resolve_first_run_language(settings, ask) == "hu"
+    assert language_controller.resolve_first_run_language(settings, ask) == "de"
     assert language_controller.resolve_first_run_language(settings, ask) is None
-    assert calls == ["hu"]
+    assert calls == ["de"]
 
 
 def test_accepted_system_choice_tracks_the_system_language_on_later_startup(
     settings, monkeypatch, windows_nt
 ):
-    monkeypatch.setattr(language_controller, "resolve_system_language", lambda: "hu")
-    assert language_controller.resolve_first_run_language(settings, lambda _code: True) == "hu"
+    monkeypatch.setattr(language_controller, "resolve_system_language", lambda: "de")
+    assert language_controller.resolve_first_run_language(settings, lambda _code: True) == "de"
     assert settings.value(language_controller.PENDING_LANGUAGE_KEY) == "system"
 
     monkeypatch.setattr(language_controller, "resolve_system_language", lambda: "fr")

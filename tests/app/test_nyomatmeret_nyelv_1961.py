@@ -264,7 +264,7 @@ class TestAFeliratokAQMLben:
 
         import picasapy.app
 
-        ts_ut = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.ts"
+        ts_ut = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.ts"
         kontextus = next(
             elem
             for elem in ET.parse(ts_ut).getroot().findall("context")

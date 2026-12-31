@@ -5,7 +5,7 @@
   kevesebb képnél nincs kérdés;
 - a saját levelező választásakor (`EmailPrepType = 3`, `0x00742a2c`) nincs
   belső szerkesztőpanel: a levelező közvetlenül nyílik a csatolmányokkal;
-- a tárgy és a törzs a képszám szerint, a hivatalos magyar szöveggel
+- a tárgy és a törzs a képszám szerint, a hivatalos angol szöveggel
   töltődik, a reklámsor (`IDS_MAPITAGLINE`) nélkül.
 
 A levelező indítása a `_which`/`_popen` modulszintű fogantyún át cserélt:
@@ -37,11 +37,11 @@ class _Folyamat:
 
 @pytest.fixture
 def qml_app(qt_app, tmp_path, request):
-    """A valódi főablak 21 képpel, e-mail-vezérlővel és magyar fordítással."""
+    """A valódi főablak 21 képpel, e-mail-vezérlővel és angol katalógussal."""
     import picasapy.app.application as app_module
 
     fordito = QTranslator(qt_app)
-    assert fordito.load(str(app_module._APP_DIR / "i18n" / "picasapy_hu.qm"))
+    assert fordito.load(str(app_module._APP_DIR / "i18n" / "picasapy_en.qm"))
     qt_app.installTranslator(fordito)
 
     def kepeket_keszit(mappa):
@@ -145,14 +145,14 @@ def test_a_21_kep_kerdezi_a_megse_nem_keszit_elo_az_ok_folytat(
 
     _kattint(window, _elem(window, "trayEmailButton"), qt_app)
     kerdes = _var(window, "emailCountConfirmDialog", qt_app)
-    assert kerdes.property("title") == "Jóváhagyás"
+    assert kerdes.property("title") == "Confirm"
     assert (
         _elem(kerdes, "emailCountConfirmMessageLabel").property("text")
-        == "21 fájlt elküld e-mailben?"
+        == "Email 21 files?"
     )
     assert _elem(kerdes, "emailCountConfirmYesButton").property("text") == "OK"
     assert (
-        _elem(kerdes, "emailCountConfirmCancelButton").property("text") == "Mégse"
+        _elem(kerdes, "emailCountConfirmCancelButton").property("text") == "Cancel"
     )
     assert levelezo.elokeszitesek == [], "a kérdés előtt már készült előkészítés"
 
@@ -201,8 +201,8 @@ def test_a_sajat_levelezo_belso_panel_nelkul_nyilik_kepszam_szerinti_szoveggel(
     assert len(levelezo.parancsok) == 1
     argv = levelezo.parancsok[0]
     assert len(_csatolmanyok(argv)) == 1
-    assert argv[argv.index("--subject") + 1] == "Küldök egy képet"
-    assert argv[argv.index("--body") + 1] == "Ön 1 képet kapott.\n\n"
+    assert argv[argv.index("--subject") + 1] == "a picture for you"
+    assert argv[argv.index("--body") + 1] == "You have been sent 1 picture.\n\n"
     # a reklámsor (`IDS_MAPITAGLINE`) nincs a levélben; a melléklet útvonalát
     # nem vizsgáljuk, abban a munkafa neve szerepelhet
     levelszoveg = (
@@ -221,8 +221,8 @@ def test_tobb_kepnel_a_targy_es_a_torzs_a_kepszamot_mondja(
     _kattint(window, _elem(window, "trayEmailButton"), qt_app)
 
     argv = levelezo.parancsok[0]
-    assert argv[argv.index("--subject") + 1] == "Küldök 3 képet"
-    assert argv[argv.index("--body") + 1] == "Ön 3 képet kapott.\n\n"
+    assert argv[argv.index("--subject") + 1] == "3 pictures for you"
+    assert argv[argv.index("--body") + 1] == "You have been sent 3 pictures.\n\n"
 
 
 def test_a_kerdezz_mod_valasztasa_utan_is_kozvetlenul_nyilik_a_levelezo(
@@ -241,6 +241,6 @@ def test_a_kerdezz_mod_valasztasa_utan_is_kozvetlenul_nyilik_a_levelezo(
     assert len(levelezo.parancsok) == 1
     argv = levelezo.parancsok[0]
     assert "--to" not in argv
-    assert argv[argv.index("--subject") + 1] == "Küldök 2 képet"
+    assert argv[argv.index("--subject") + 1] == "2 pictures for you"
     assert len(_csatolmanyok(argv)) == 2
     assert Path(_csatolmanyok(argv)[0]).is_file()

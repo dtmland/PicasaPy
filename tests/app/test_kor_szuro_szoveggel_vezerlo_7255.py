@@ -297,7 +297,7 @@ class TestASavFeliratMagyarul:
         from PySide6.QtCore import QCoreApplication, QTranslator
 
         translator = QTranslator()
-        assert translator.load("picasapy_hu", str(_I18N)), "a .qm nem tölthető be"
+        assert translator.load("picasapy_en", str(_I18N)), "a .qm nem tölthető be"
         QCoreApplication.installTranslator(translator)
         yield translator
         QCoreApplication.removeTranslator(translator)

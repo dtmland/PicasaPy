@@ -379,7 +379,7 @@ class TestMappaRendezes:
 
 
 class TestNyelvvalasztas(_KizaroCsoportProba):
-    """Eszközök ▸ Nyelv — HÁROM kizáró tétel (`pendingLanguage`, #3555).
+    """Eszközök ▸ Nyelv — a rendszer és az angol kizáró tételei (`pendingLanguage`).
 
     #3555 óta a kattintás CSAK egy megerősítő kérdésen át vezet a
     kiválasztott nyelvre (a `menuLanguageConfirm*` ConfirmDialog, Main.qml)
@@ -389,14 +389,11 @@ class TestNyelvvalasztas(_KizaroCsoportProba):
     (`checked = Qt.binding(...)`) ez nem érinti — az a `triggered`-del
     egy időben fut le, a megerősítéstől függetlenül."""
 
-    nevek = ("menuLanguageSystem", "menuLanguageEnglish", "menuLanguageHungarian")
+    nevek = ("menuLanguageSystem", "menuLanguageEnglish")
     menu = "menuToolsLanguage"
-    # SZÁNDÉKOSAN a magyar (nem az alapértelmezett angol): az első
-    # kattintásnak VALÓDI váltásnak kell lennie, hogy a második legyen a
-    # „már aktív tételre kattintás". Ha a cél az alapértelmezés volna, a
-    # két kattintás párosan kioltaná egymást, és a teszt hibás kód mellett
-    # is zöld maradna (ezen a párosságon MÉRVE bukott meg az első változat).
-    cel = "menuLanguageHungarian"
+    # A rendszer tétel nem alapértelmezett, így az első kattintás valódi
+    # váltást végez, a második pedig az aktív tételt ellenőrzi.
+    cel = "menuLanguageSystem"
 
     @staticmethod
     def _trigger_es_igen(window, name, qt_app):

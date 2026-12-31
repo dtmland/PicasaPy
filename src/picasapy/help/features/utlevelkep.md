@@ -1,67 +1,64 @@
-# Útlevélkép
+# Passport photo
 
-Az **Útlevélkép** a képen lévő arcra vágja a fotót — útlevélhez és
-igazolványképhez való méretben —, majd átadja a nyomtatási nézetnek. A
-képet **nem módosítja**: a kivágás egy külön, ideiglenes fájlba készül,
-és a fotókönyvtárban semmi nem változik.
+Passport Photo crops a face from a picture to an identification-photo
+size, then opens the print dialog. It does not change the original
+picture: the crop is written to a separate temporary file, and the
+photo library is left unchanged.
 
-## Használata
+## Use it
 
-1. Jelölj ki **egy** képet, amin **egyetlen** arc van.
-2. **Eszközök ▸ Kísérleti ▸ Útlevélkép…**
-3. A program megkeresi az arcot, kivágja a képet, és megnyitja vele a
-   [Nyomtatás](nyomtatas.md) párbeszédet.
+1. Select one picture containing exactly one face.
+2. In PicasaPy's experimental tools menu, choose **Passport photo...**.
+3. PicasaPy finds the face, crops the picture, and opens it in the
+   [Print](nyomtatas.md) dialog.
 
-Ha több képet jelöltél ki, a parancs a **kijelölés első** képére
-dolgozik. Kijelölés nélkül szürke.
+If several pictures are selected, the command uses the first one. It is
+disabled when nothing is selected.
 
-Az arc keresése **a háttérben** fut, ezért nagy képnél sem fagy be
-közben a program: a könyvtár közben is használható.
+Face detection runs in the background, so the application remains
+usable while a large picture is processed.
 
-## Hogyan vágja ki a program
+## How the crop works
 
-A kivágás **négyzet**, és az arc **vízszintes közepére** igazodik: fölé
-fejtérnek kerül az arc magasságának a harmada, alá — a vállnak — a hat
-tizede. Ha az arc közel van a kép széléhez, a kivágás a kép határáig
-megy, tehát ott nem lesz teljesen négyzet. Ez nem hiba: az eredeti
-Picasa is így viselkedik.
+The crop is square and centered horizontally on the face. It leaves
+headroom equal to one third of the face height and includes space for
+the shoulders equal to six tenths of the face height. Near an edge, the
+crop extends only as far as the picture boundary, so it may not be a
+perfect square. The original Picasa behaves the same way.
 
-Ha a képet a PicasaPy-ban **elforgattad**, a kivágás a forgatott képből
-készül — azt látod, amit a nézőben is.
+If you rotated the picture in PicasaPy, the crop uses the rotated view,
+as shown in the viewer.
 
-## A nyomtatási nézet útlevél-módban
+## Passport print settings
 
-A megnyíló nyomtatási párbeszéd három dologban tér el a szokásostól:
+The print dialog opens with these settings:
 
-- a **Nyomatméret** mezőben **Útlevél** áll: 2 × 2 hüvelykes, azaz
-  körülbelül 5 × 5 cm-es nyomat. Az **Útlevél** a nyomatméretek
-  listájában is ott van, de ha ott választod, a program a képet nem
-  vágja arcra: arcra vágott képet csak ez a parancs ad;
-- az **Illesztés a laphoz** **Lapkitöltés (vágással)**;
-- a **Példány képenként** annyi marad, amennyit a párbeszédben épp
-  beállítottál; új nyomtatásnál ez egy.
+- **Print size:** is **Passport**, a 2 × 2 inch (about 5 × 5 cm) print.
+  Passport is also available in the print-size list, but choosing it
+  there does not crop a face; only this command creates a face crop.
+- **Fit to page:** is set to **Fill the page (crop)**.
+- The current number of copies per picture is kept. For a new print job
+  the default is one.
 
-Egy lapra annyi útlevélkép kerül, amennyi elfér — a nyomatok rácsba
-rendeződnek, ahogy a többi méretnél is.
+The page holds as many passport photos as fit, arranged in a grid.
 
-Az itteni beállítás **nem ragad meg**: a nyomtatási nézet következő,
-szokásos megnyitása visszakapja a korábbi illesztésedet és
-példányszámodat, és a megjegyzett nyomatméretet.
+These temporary settings do not replace your usual print settings. The
+next standard print dialog restores the previous fit, copy count, and
+remembered print size.
 
-## Ha nem sikerül
+## If it does not work
 
-| üzenet | mit jelent |
+| Message | Meaning |
 |---|---|
-| **Nem találhatók arcok** | a program nem talált a képen pontosan egy arcot: vagy egyet sem, vagy egynél többet |
-| **A kép nem olvasható be.** | a képfájlt nem tudta megnyitni |
-| **A kivágott kép nem menthető.** | a kivágást nem tudta ideiglenes fájlba kiírni |
+| **Can't find any faces** | PicasaPy did not find exactly one face; it found none or more than one. |
+| **The picture could not be read.** | The picture file could not be opened. |
+| **The cropped picture could not be saved.** | The crop could not be written to the temporary file. |
 
-Az eredeti Picasához hasonlóan a több arcos képnél is ez az üzenet
-jelenik meg, külön szöveg nincs rá. Fölötte **Megpróbálkozik egy másik
-képpel?** áll: válassz
-olyan képet, amin egyetlen, jól látható arc van. A párbeszédet az **OK**
-zárja, és semmi nem történik — a kép érintetlen marad.
+For a picture with several faces, the original Picasa also uses the same
+message and has no separate one. The dialog asks **Try another picture?**
+Choose a picture with one clearly visible face. Choose **OK** to close
+the dialog; the original picture is unchanged.
 
-Ha a program az arcot nem találja meg, de te látod, hol van, a
-[néző arckeret-szerkesztésével](emberek.md) felvett arc **nem** segít:
-az Útlevélkép mindig magától keresi meg az arcot.
+If PicasaPy cannot find a face that you can see, adding a face with the
+[viewer face-box editor](emberek.md) does not help: Passport Photo always
+detects the face itself.

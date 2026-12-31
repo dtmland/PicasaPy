@@ -375,7 +375,7 @@ def test_a_mozgofilmkeszito_foablaklap_es_minden_bezarasi_utja(
         / "picasapy"
         / "app"
         / "i18n"
-        / "picasapy_hu.qm"
+        / "picasapy_en.qm"
     )
     assert translator.load(str(qm_path)), "a magyar .qm nem tölthető be"
     assert qt_app.installTranslator(translator)
@@ -386,12 +386,12 @@ def test_a_mozgofilmkeszito_foablaklap_es_minden_bezarasi_utja(
         qt_app,
         lambda: window.property("activeDocumentTabId") == "movieMaker",
     )
-    assert _elem(window, "documentTab0").property("title") == "Mozgófilmkészítés"
-    assert _elem(window, "movieCancelButton").property("text") == "Bezárás"
-    assert _elem(window, "movieAudioPathLabel").property("text") == "Egyik sem"
+    assert _elem(window, "documentTab0").property("title") == "Movie Maker"
+    assert _elem(window, "movieCancelButton").property("text") == "Close"
+    assert _elem(window, "movieAudioPathLabel").property("text") == "None"
     assert (
         _elem(window, "movieCropToFit").property("text")
-        == "Teljes képkockás fotó körbevágása"
+        == "Full frame photo crop"
     )
     movie_qml = create_dialogs_source_text()
     assert movie_qml.count("font.pixelSize: Theme.fontSize - 4") == 2, (
@@ -709,17 +709,17 @@ def test_a_mozgofilm_elemei_a_mercehez_igazodnak(movie_app, qt_app):
         / "picasapy"
         / "app"
         / "i18n"
-        / "picasapy_hu.qm"
+        / "picasapy_en.qm"
     )
     assert translator.load(str(qm_path)), "a magyar .qm nem tölthető be"
     assert qt_app.installTranslator(translator)
     _engine.retranslate()
     assert _varj(
         qt_app,
-        lambda: _elem(window, "movieAudioPathLabel").property("text") == "Egyik sem",
+        lambda: _elem(window, "movieAudioPathLabel").property("text") == "None",
     )
-    assert _elem(window, "movieSecondsLabel").property("text") == "Dia időtartama:"
-    assert _elem(window, "movieSecondsValueLabel").property("text") == "4.0 mp"
+    assert _elem(window, "movieSecondsLabel").property("text") == "Slide Duration:"
+    assert _elem(window, "movieSecondsValueLabel").property("text") == "4.0 Sec"
 
     dialog = _elem(window, "movieDialog")
     image = _elem(window, "moviePreviewTransitionImage")

@@ -108,8 +108,7 @@ def menu_items(qml_app):
     window, controller, _engine = qml_app
     system = _gyerek(window, "menuLanguageSystem")
     english = _gyerek(window, "menuLanguageEnglish")
-    hungarian = _gyerek(window, "menuLanguageHungarian")
-    return window, controller, system, english, hungarian
+    return window, controller, system, english
 
 
 class TestLanguageMenu:
@@ -128,8 +127,8 @@ class TestLanguageMenu:
         qt_app.processEvents()
 
         menu = _nyelv_menu_megnyit(window, qt_app)
-        assert len(controller.availableLanguages) == 41
-        assert int(menu.property("count")) == 42
+        assert len(controller.availableLanguages) == 40
+        assert int(menu.property("count")) == 41
 
         german = _vizualis(
             window,
@@ -144,71 +143,59 @@ class TestLanguageMenu:
         assert application._startup_language(controller._get_settings()) == "de"
 
     def test_english_is_checked_by_default(self, menu_items):
-        _window, controller, system, english, hungarian = menu_items
+        window, controller, system, english = menu_items
         assert controller.pendingLanguage == "en"
         assert system.property("checked") is False
         assert english.property("checked") is True
-        assert hungarian.property("checked") is False
+        assert window.findChild(QObject, "menuLanguageHungarian") is None
 
     def test_names_are_the_official_own_language_names(self, menu_items):
-        _window, _controller, _system, english, hungarian = menu_items
+        _window, _controller, _system, english = menu_items
         assert english.property("text") == "English (US)"  # Lang::enUS
-        assert hungarian.property("text") == "Magyar"
-
-    def test_clicking_hungarian_opens_a_confirmation(self, menu_items, qt_app):
-        window, controller, _system, _english, _hungarian = menu_items
-        _menu_tetelre_kattint(window, qt_app, "menuLanguageHungarian")
-        assert _var(qt_app, lambda: _kerdes_nyitva(window)), "a kérdés nem nyílt meg"
-        assert controller.pendingLanguage == "en", (
-            "#3555: a menüpont önmagában nem válthat, csak kérdez"
-        )
-        uzenet = _gyerek(window, "menuLanguageConfirmMessageLabel").property("text")
-        assert uzenet.startswith("Change the language PicasaPy uses?")
 
     def test_yes_click_queues_for_the_next_start(self, menu_items, qt_app, monkeypatch):
-        window, controller, _system, _english, _hungarian = menu_items
+        window, controller, _system, english = menu_items
         monkeypatch.delenv("PICASAPY_LANG", raising=False)
         settings = controller._get_settings()
-        _menu_tetelre_kattint(window, qt_app, "menuLanguageHungarian")
+        _menu_tetelre_kattint(window, qt_app, "menuLanguagede")
         _valaszol(window, qt_app, igen=True)
 
-        assert controller.pendingLanguage == "hu"
+        assert controller.pendingLanguage == "de"
         assert controller.language == "en", (
             "#3555: a futó felület nyelve a következő indításig nem vált"
         )
         # futás közben az alkalmazás nyelve a régi marad…
         assert application._configured_language(settings) == "en"
         # …a következő indítás viszont a függő választást tölti be
-        assert application._startup_language(settings) == "hu"
+        assert application._startup_language(settings) == "de"
 
     def test_no_click_changes_nothing(self, menu_items, qt_app, monkeypatch):
-        window, controller, _system, english, hungarian = menu_items
+        window, controller, _system, english = menu_items
         monkeypatch.delenv("PICASAPY_LANG", raising=False)
         settings = controller._get_settings()
-        _menu_tetelre_kattint(window, qt_app, "menuLanguageHungarian")
+        _menu_tetelre_kattint(window, qt_app, "menuLanguagede")
         _valaszol(window, qt_app, igen=False)
 
         assert controller.pendingLanguage == "en"
         assert controller.language == "en"
         assert english.property("checked") is True
-        assert hungarian.property("checked") is False
         assert application._startup_language(settings) == "en"
 
     def test_check_marks_follow_the_pending_setting(self, menu_items, qt_app):
-        window, _controller, system, english, hungarian = menu_items
-        _menu_tetelre_kattint(window, qt_app, "menuLanguageHungarian")
+        window, _controller, system, english = menu_items
+        german = _gyerek(window, "menuLanguagede")
+        _menu_tetelre_kattint(window, qt_app, "menuLanguagede")
         _valaszol(window, qt_app, igen=True)
-        assert hungarian.property("checked") is True
+        assert german.property("checked") is True
         assert english.property("checked") is False
         assert system.property("checked") is False
 
         _menu_tetelre_kattint(window, qt_app, "menuLanguageEnglish")
         _valaszol(window, qt_app, igen=True)
         assert english.property("checked") is True
-        assert hungarian.property("checked") is False
 
     def test_clicking_the_pending_entry_asks_nothing(self, menu_items, qt_app):
-        window, controller, _system, english, _hungarian = menu_items
+        window, controller, _system, english = menu_items
         _menu_tetelre_kattint(window, qt_app, "menuLanguageEnglish")
         qt_app.processEvents()
         assert not _kerdes_nyitva(window)
@@ -216,11 +203,11 @@ class TestLanguageMenu:
         assert english.property("checked") is True
 
     def test_system_entry_label_has_the_locale_suffix(self, menu_items):
-        _window, controller, system, _english, _hungarian = menu_items
+        _window, controller, system, _english = menu_items
         assert controller.systemLanguageSuffix in system.property("text")
 
     def test_choosing_system_opens_a_confirmation_and_applies(self, menu_items, qt_app):
-        window, controller, system, _english, _hungarian = menu_items
+        window, controller, system, _english = menu_items
         _menu_tetelre_kattint(window, qt_app, "menuLanguageSystem")
         _valaszol(window, qt_app, igen=True)
         assert controller.pendingLanguage == controller.systemLanguageCode

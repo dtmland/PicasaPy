@@ -183,7 +183,7 @@ class TestMenusavMagyarul:
     @pytest.fixture
     def magyar_menusav(self, qml_app, qt_app):
         forditó = QTranslator(qt_app)
-        assert forditó.load("picasapy_hu", str(_I18N_DIR)), (
+        assert forditó.load("picasapy_en", str(_I18N_DIR)), (
             f"a magyar .qm nem tölthető be innen: {_I18N_DIR}"
         )
         qt_app.installTranslator(forditó)

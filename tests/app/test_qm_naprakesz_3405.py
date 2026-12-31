@@ -9,8 +9,8 @@ teljességi őr (`test_i18n_completeness.py`) a `.ts`-t nézi.
 Ez az őr minden kész, egyes számú `.ts`-fordítást a TÉNYLEGESEN betöltött
 `.qm`-en keresztül kérdez le. Javítás bukáskor:
 
-    pyside6-lrelease src/picasapy/app/i18n/picasapy_hu.ts \\
-        -qm src/picasapy/app/i18n/picasapy_hu.qm
+    pyside6-lrelease src/picasapy/app/i18n/picasapy_en.ts \\
+        -qm src/picasapy/app/i18n/picasapy_en.qm
 """
 
 from __future__ import annotations
@@ -42,7 +42,7 @@ def _qt_ts_text(element):
 
 
 def _kesz_forditasok():
-    for context in ET.parse(_I18N / "picasapy_hu.ts").getroot().iter("context"):
+    for context in ET.parse(_I18N / "picasapy_en.ts").getroot().iter("context"):
         nev = context.findtext("name")
         for msg in context.iter("message"):
             if msg.get("numerus") == "yes":
@@ -67,7 +67,7 @@ def test_minden_kesz_forditas_a_qm_bol_is_betoltodik():
 
     _app = QCoreApplication.instance() or QCoreApplication([])
     translator = QTranslator()
-    assert translator.load("picasapy_hu", str(_I18N)), "a picasapy_hu.qm nem tölthető be"
+    assert translator.load("picasapy_en", str(_I18N)), "a picasapy_en.qm nem tölthető be"
 
     hianyzo = [
         f"[{ctx}] {forras!r}"

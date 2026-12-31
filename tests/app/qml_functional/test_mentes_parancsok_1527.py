@@ -16,7 +16,7 @@ kattintani, és a végén a LEMEZEN méri az eredményt.
 A teszt-fixture nem telepít `QTranslator`-t, tehát a `qsTr()` a
 FORRÁSSZTRINGET adja vissza. A hivatalos MAGYAR feliratokat ezért nem itt,
 hanem a `tests/app/test_mentes_feliratok_1527.py`-ban mérjük, közvetlenül a
-`picasapy_hu.ts`-ből — így mindkét oldal fedve van, és egyik állítás sem
+`picasapy_en.ts`-ből — így mindkét oldal fedve van, és egyik állítás sem
 függ attól, betöltött-e fordítás.
 
 ## A „többé ne kérdezd" túléli az újraindítást

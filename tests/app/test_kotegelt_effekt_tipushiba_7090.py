@@ -31,7 +31,7 @@ _APP = Path(picasapy.app.__file__).parent
 _NOTIFIER = (_APP / "qml" / "PicasaPy" / "PicasaNotifier.qml").read_text(
     encoding="utf-8"
 )
-_TS = (_APP / "i18n" / "picasapy_hu.ts").read_text(encoding="utf-8")
+_TS = (_APP / "i18n" / "picasapy_en.ts").read_text(encoding="utf-8")
 
 #: Az eredeti `IDS_SOME_EDITS_FAILED_TYPE` angol forrása (`enUS/stringres.xml`,
 #: a két szóköz a mondatok között az eredetié) és hivatalos magyar fordítása

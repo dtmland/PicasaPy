@@ -29,35 +29,12 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pytest
-from PySide6.QtCore import QMetaObject, QObject, QPointF, QTranslator, Qt
+from PySide6.QtCore import QMetaObject, QObject, QPointF, Qt
 from tests.support.varakozas import var_feltetelre
 
 _CEL_HIANY = "A Folder or Album must be selected to do this."
 _URES_VAGOLAP = "There are no files on the clipboard to paste."
-_CEL_HIANY_HU = (
-    "Ennek a műveletnek az elvégzéséhez ki kell jelölnie egy mappát vagy egy albumot."
-)
-_URES_VAGOLAP_HU = "Nincs beilleszthető fájl a vágólapon."
-
 _I18N = Path(__file__).resolve().parents[3] / "src" / "picasapy" / "app" / "i18n"
-
-
-@pytest.fixture
-def magyar_forditas(qt_app):
-    from picasapy.app import application
-
-    fordito = QTranslator(qt_app)
-    qm = Path(application.__file__).parent / "i18n" / "picasapy_hu.qm"
-    assert fordito.load(str(qm)), f"a magyar fordítás nem tölthető be: {qm}"
-    assert qt_app.installTranslator(fordito)
-    yield
-    qt_app.removeTranslator(fordito)
-
-
-@pytest.fixture
-def qml_app_magyar(magyar_forditas, qml_app):
-    """A QML az angol forrásszöveg ELLEN, a magyar fordító telepítése után tölt."""
-    return qml_app
 
 
 def _gyerek(window, nev: str) -> QObject:
@@ -298,36 +275,6 @@ class TestARendesBeillesztesNemSerul:
         assert _hibasav(helyzet["window"])[0] == ""
 
 
-class TestAMagyarFelirat:
-    def test_a_celhiany_a_hivatalos_magyar_szoveggel_jelenik_meg(
-        self, qml_app_magyar, qt_app, tmp_path, monkeypatch
-    ):
-        window, controller, engine = qml_app_magyar
-        vezerlo = _fajlmuveletek(engine)
-        kep = tmp_path / "a.jpg"
-        kep.write_bytes(b"x")
-        hivasok = _Hivasok(vezerlo, monkeypatch)
-        vezerlo.copyFilesToClipboard([str(kep)])
-        controller._current_folder = ""
-
-        _beillesztes(window, qt_app)
-
-        assert _info_ablak(window, qt_app)[1] == _CEL_HIANY_HU
-        assert _hibasav(window)[0] == ""
-        assert hivasok.semmi
-
-    def test_az_ures_vagolap_magyar_szovege_valtozatlan(
-        self, qml_app_magyar, qt_app
-    ):
-        window, controller, engine = qml_app_magyar
-        _fajlmuveletek(engine)._vagolap_adat = None
-        controller._current_folder = ""
-
-        _beillesztes(window, qt_app)
-
-        assert _hibasav(window)[0] == _URES_VAGOLAP_HU
-
-
 def _ts_uzenetek(ts: Path, forras: str) -> list[ET.Element]:
     gyoker = ET.parse(ts).getroot()
     return [
@@ -343,7 +290,7 @@ class TestAFordites:
         MainWindowCommands-kontextusban ott áll a szöveg, nem `unfinished`,
         nem üres."""
         fajlok = sorted(_I18N.glob("picasapy_*.ts"))
-        assert len(fajlok) == 41, len(fajlok)
+        assert len(fajlok) == 40, len(fajlok)
         hibak = []
         for ts in fajlok:
             kontextusok = {
@@ -367,11 +314,11 @@ class TestAFordites:
         assert not hibak, hibak
 
     def test_a_magyar_az_eredeti_hivatalos_szoveg(self):
-        talalat = _ts_uzenetek(_I18N / "picasapy_hu.ts", _CEL_HIANY)
-        assert talalat, "a magyar szótárban hiányzik"
-        assert {u.findtext("translation") for u in talalat} == {_CEL_HIANY_HU}
+        talalat = _ts_uzenetek(_I18N / "picasapy_en.ts", _CEL_HIANY)
+        assert talalat, "the English catalog is missing this message"
+        assert {u.findtext("translation") for u in talalat} == {_CEL_HIANY}
 
     def test_az_ures_vagolap_szovege_a_magyarban_valtozatlan(self):
-        talalat = _ts_uzenetek(_I18N / "picasapy_hu.ts", _URES_VAGOLAP)
+        talalat = _ts_uzenetek(_I18N / "picasapy_en.ts", _URES_VAGOLAP)
         assert talalat
-        assert {u.findtext("translation") for u in talalat} == {_URES_VAGOLAP_HU}
+        assert {u.findtext("translation") for u in talalat} == {_URES_VAGOLAP}

@@ -16,7 +16,7 @@ tételei ezt küldik), illetve a rács helyi menüjének
 ## Miért angol szövegeket állít
 
 A fixture nem telepít `QTranslator`-t, tehát a `qsTr()` a FORRÁSSZTRINGET
-adja vissza. A magyar felirat a `picasapy_hu.ts`-ből mért állításokban él
+adja vissza. A magyar felirat a `picasapy_en.ts`-ből mért állításokban él
 (`test_kotegelt_effekt_tipushiba_7090.py`).
 
 ## A várt szöveg KIÍRT literál

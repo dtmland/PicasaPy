@@ -1,284 +1,277 @@
-# Effektek listája
+# Effects
 
-Az effektek a szerkesztő 3-6. fülén vannak. Mindegyik nem-destruktív:
-bármikor visszavonható, és az eredeti fájlt nem érinti.
+The effects are on tabs 3-6 of the editor. They are non-destructive: you
+can undo them at any time, and they do not change the original file.
 
-Ha egy effektnek csúszkái vannak, azok a gomb megnyomása után jelennek
-meg a panelben; az **Alkalmaz** véglegesíti, a **Mégse** elveti.
+For an effect with sliders, its controls appear in the panel after you
+select it. **Apply** commits the settings; **Cancel** discards them.
 
-Az effektek hatása az eredeti Picasa számolását követi, ezért a mostani
-változatban több effekt — például a **Neon**, a **Lomo-szerű**, a **Helyi
-kontraszt** és a **HDR-szerű** — az eredetihez hűbben néz ki. Ha egy
-korábbi PicasaPy-verzióban szerkesztett képen ezeknél apró árnyalatbeli
-eltérést látsz, ez az oka; a beállításaid nem változtak.
+Effects follow the original Picasa calculations. In this version,
+several effects - including **Neon**, **Lomo-ish**, **Local Contrast**,
+and **HDR-ish** - now look closer to the original. If a photo edited in
+an older PicasaPy version looks slightly different with one of these
+effects, that is why; your saved settings have not changed.
 
-A csempe sarkában látható **kék jelvény** azt jelenti, hogy az az effekt
-**egy kattintással** hat: nincs mit állítani rajta, azonnal rákerül a
-képre.
+A blue badge in the corner of a tile marks an effect that applies in one
+click, with no settings to adjust.
 
-A **Polaroid**, a **60-as évek** és a **Kerekített élek** színválasztója
-**Háttérszín** néven szerepel: ez a kép köré kerülő háttér színe.
+The color chooser for **Polaroid**, **1960s**, and **Rounded Edges** is
+called **Background Color**. It controls the background around the
+photo.
 
-Néhány effektnek **színválasztója** is van a csúszkák mellett — például a
-**Neon**é, ahol te adod meg, milyen színnel világítsanak a kontúrok
-(alapból piros). A **Szűrt FF** színe új képnél **fehérről** indul, mint
-az eredetiben. Ha a képen már van Szűrt FF, a panel a legutóbb alkalmazott
-színével nyílik meg.
+Some effects also have a color chooser beside their sliders. For
+example, **Neon** lets you choose the color of the glowing edges; red is
+the default. **Filtered B&W** starts with white on a new photo, as it
+did in the original Picasa. If the photo already has this effect, the
+panel opens with the last color used.
 
-A csempék kis előnézete a képed **mostani állapotát** mutatja: ha már
-tettél rá effektet — mondjuk fekete-fehérré alakítottad —, akkor minden
-csempe alapja is az, és a csempe csak a saját hatását teszi rá. Az
-előnézetek minden effekt **Alkalmaz**-a után azonnal a frissített
-állapotot mutatják. Így
-látod előre, mi lesz az eredmény, nem pedig azt, hogy hogyan hatna az
-effekt a nyers fotóra.
+The small tile preview shows the photo's current state. If you have
+already edited the photo - for example, made it black and white - the
+tiles start from that version and add their own effect. After each time
+you select **Apply**, all previews update to show the new state. This
+lets you see the result before choosing an effect, rather than seeing
+how it would look on the untouched photo.
 
-## Effektek (3. fül)
+## Effects tab (tab 3)
 
-| effekt | mit csinál |
+| Effect | What it does |
 |---|---|
-| Élesítés | a kontúrok kiemelése |
-| Szépia | barnás, régies árnyalat |
-| Fekete-fehér | a színek elvétele |
-| Melegítés | a bőrtónusok melegebbé tétele |
-| Filmszemcse | filmes szemcsézettség, csúszkával állítható |
-| Árnyalás | egyszínű árnyalat a képre — a **Tinta színe** választóval (alapból világoskék) és a **Fokozat** csúszkával |
-| Telítettség | a színek erőssége |
-| Lágy fókusz | lágy, elmosott kép középen éles ponttal |
-| Ragyogás | fénylő, álmodozó hatás |
-| Szűrt FF | fekete-fehér, színszűrővel |
-| Fókuszos FF | egy pontot színesen hagy, a többit fekete-fehérré teszi — a **Méret** és az **Élesség** csúszkával |
-| Színátmenet | színes átmenet a kép egyik széle felől — a **Lágy perem** csúszka alapértéke 0,25 |
+| Sharpen | Emphasizes edges |
+| Sepia | Adds a warm, aged tone |
+| B&W | Removes color |
+| Warmify | Warms skin tones |
+| Film Grain | Adds film grain; adjustable with a slider |
+| Tint | Applies a single-color tint with the **Tint Color** chooser (light blue by default) and **Fade** slider |
+| Saturation | Adjusts color intensity |
+| Soft Focus | Blurs the image while keeping a central point sharp |
+| Glow | Adds a soft, luminous effect |
+| Filtered B&W | Converts to black and white using a color filter |
+| Focal B&W | Leaves one spot in color and makes the rest black and white; use the **Size** and **Sharpness** sliders |
+| Graduated Tint | Applies a colored gradient from one edge; the **Feather** slider starts at 0.25 |
 
-## Kreatív (4. fül)
+## Creative tab (tab 4)
 
-| effekt | mit csinál |
+| Effect | What it does |
 |---|---|
-| Áttűnés | a keresztelőhívás színferdítése |
-| Kéttónusú | két szín közti átmenetre alakítja a képet |
-| HDR-szerű | a nagy dinamikatartományú képek hatása |
-| Hőtérkép | a fényességet hőtérkép-színekre képezi |
-| Holga-szerű | olcsó műanyag fényképezőgép hangulata |
-| Infravörös film | infravörös felvétel hatása |
-| Színinvertálás | negatív kép |
-| Lomo-szerű | erős kontraszt és színek, sötét sarkok |
-| Orton-szerű | lágy, ragyogó, festményszerű hatás |
-| Poszterizálás | kevés színre egyszerűsíti a képet — a színeket a képből veszi |
-| 60-as évek | korabeli színvilág |
-| Kinemaszkóp | széles, filmes formátum és színek |
+| Fade | Shifts colors as in cross-processing |
+| Duo-tone | Maps the image to a transition between two colors |
+| HDR-ish | Simulates a high-dynamic-range image |
+| Heat Map | Maps brightness to heat-map colors |
+| Holga-ish | Emulates an inexpensive plastic camera |
+| Infrared Film | Simulates infrared photography |
+| Invert | Creates a negative image |
+| Lomo-ish | Adds strong contrast and color with dark corners |
+| Orton-ish | Creates a soft, glowing, painterly look |
+| Posterize | Reduces the image to a few colors sampled from the photo |
+| 1960s | Applies colors associated with the decade |
+| Cinemascope | Adds a wide cinematic look and color treatment |
 
-### A Poszterizálás a kép saját színeit használja
+### Posterize uses colors from the photo
 
-A **Poszterizálás** nem egy előre megszabott színkészletre vált, hanem
-**megnézi, milyen színek vannak a képen**, kiválaszt közülük néhányat, és
-minden képpontot a hozzá legközelebbire cserél. Ezért ugyanaz a beállítás
-más képen más színeket ad: egy naplemente meleg sávokat kap, egy erdei kép
-zöldeket.
+**Posterize** does not switch to a fixed palette. It looks at the colors
+in the photo, selects a few, and replaces each pixel with the closest
+one. The same settings therefore give different results on different
+photos: a sunset gets warm bands, while a forest image gets greens.
 
-A színfoltok széle nem teljesen éles: a program egy kicsit elmossa a képet,
-mielőtt a színeket kiválasztja, ahogy az eredeti Picasa is tette.
+The boundaries between color areas are not perfectly sharp. The program
+softens the image slightly before choosing the colors, as the original
+Picasa did.
 
-## Művészi (5. fül)
+## Artistic tab (tab 5)
 
-| effekt | mit csinál |
+| Effect | What it does |
 |---|---|
-| Felpörgetés | erősebb színek és kontraszt |
-| Szegély | keret a kép köré |
-| Képregény | rajzolt, képregényes, pontrácsos hatás — a **Színes ecset**, a **Pontsűrűség** és a **Ponthalványítás** csúszkával |
-| Árnyékvetés | árnyék a kép mögé |
-| Fókusznagyítás | egy pont felnagyítása, sugaras elmosással — a **Suhanás** és a **Fókuszméret** csúszkával |
-| Múzeumi matt | képkeret-szerű paszpartu |
-| Neon | világító kontúrok, választható színben |
-| Ceruzarajz | ceruzavázlat hatás — a **Sugár**, az **Erősség** és a **Fokozat** csúszkával |
-| Képpontnagyítás | durva képpontokra bontás — a **Képpontméret**, a **Keverési mód** és az **Elhalványítás** csúszkával |
-| Polaroid | fehér polaroid keret, megdöntve |
-| Lágyítás | lágy, elmosott kép — a **Lágyítás** és az **Elhalványítás** csúszkával |
-| Vignetta | sötétedő sarkok |
+| Boost | Increases color and contrast |
+| Border | Adds a frame around the photo |
+| Comic | Creates a comic-book look with a halftone pattern; adjust **Color Brush**, **Dot Density**, and **Dot Fade** |
+| Drop Shadow | Adds a shadow behind the photo |
+| Focal Zoom | Magnifies a point with radial blur; adjust **Zoominess** and **Focal Size** |
+| Museum Matte | Adds a picture-frame-style mat |
+| Neon | Draws glowing edges in a chosen color |
+| Pencil Sketch | Simulates a pencil drawing; adjust **Radius**, **Strength**, and **Fade** |
+| Pixelate | Breaks the image into large pixels; adjust **Pixel Size**, **Blend Mode**, and **Fade** |
+| Polaroid | Tilts the photo in a white Polaroid frame |
+| Soften | Softens and blurs the photo; adjust **Softness** and **Fade** |
+| Vignette | Darkens the corners |
 
-### A Polaroid kerete és színe
+### Polaroid frame and background
 
-A **Polaroid** négyzetesre vágja a képet, **fehér** polaroid-keretet tesz
-köré — oldalt keskenyet, alul szélesebbet —, árnyékot vet alá, és megdönti.
-A **Forgatás** csúszka pozitív értékénél a kép az **óramutató járása
-szerint** dől.
+**Polaroid** crops the photo to a square, adds a white frame that is
+narrower at the sides and wider at the bottom, casts a shadow, and tilts
+the result. A positive **Rotate** value tilts it clockwise.
 
-A **Háttérszín** nem a keretet festi: azt a hátteret adja, ami a megdöntött
-kép köré kerül, és amelyen az árnyék látszik. A keret fehér marad, bármit
-állítasz be — az eredeti Picasa is így csinálta.
+**Background Color** changes the area around the tilted photo where the
+shadow appears; it does not recolor the frame. The frame remains white
+for every background color, just as in the original Picasa.
 
-### A Lágyítás nulla erősségnél
+### Soften at zero strength
 
-Ha a **Lágyítás** csúszkát nullára húzod, a kép **változatlan marad** —
-nem lesz tőle sem lágyabb, sem sötétebb. Az eredeti Picasa is így
-viselkedik.
+When **Soften** is set to zero, the photo remains unchanged. It does
+not become softer or darker. The original Picasa behaved the same way.
 
-### A Képpontnagyítás csúszkái
+### Pixelate sliders
 
-A **Képpontnagyítás** három csúszkát kap: **Képpontméret**, **Keverési
-mód** és **Elhalványítás**. A Képpontmérettel a kockák nagyságát állítod,
-az Elhalványítással azt, mennyire üssön át alóla az eredeti fotó.
+**Pixelate** has three sliders: **Pixel Size**, **Blend Mode**, and
+**Fade**. Pixel Size controls the size of the blocks. Fade controls how
+much of the original photo shows through.
 
-A **Keverési mód** azt szabja meg, hogyan kerüljön a képpontos változat az
-eredeti fotóra. Tíz állása van, balról jobbra: összeadás, sötétítés,
-különbség, kemény fény, világosítás, szorzás, átfedés, kiszűrés, kivonás,
-és a jobb szélső **normál** — ez az alapértelmezés, ilyenkor a képpontos
-változat egyszerűen eltakarja a fotót. A nevek az eredeti Picasa keverési
-módjai; a csúszkán nem jelennek meg, csak a fogantyú helye mutatja, melyiket
-választottad.
+Blend Mode controls how the pixelated version combines with the
+original. It has ten positions, from left to right: Add, Darken,
+Difference, Hard Light, Lighten, Multiply, Overlay, Screen, Subtract,
+and Normal at the far right. Normal is the default and simply covers
+the photo with the pixelated version. These are the original Picasa
+blend modes. Their names do not appear on the slider; the handle's
+position shows which one is selected.
 
-## Régi effektek (6. fül)
+## Legacy Effects (tab 6)
 
-A fül buboréksúgója: **Régi elfeledett vagy kivezetett effektek
-újraélesztve**. Egyetlen görgethető rács, amelyből egyszerre nagyjából
-négy és fél sor látszik; a többit görgetéssel éred el. Kis
-ablakmagasságnál a rács a hisztogram fölött ér véget, és a
-**Visszavonás**/**Újra** sor sem csúszik a hisztogram alá.
+The tab's tooltip reads **Forgotten or deprecated effects brought back to
+life**. It holds a single scrollable grid that shows about four and a half
+rows at a time; scroll to reach the rest. In a short window, the grid ends
+above the histogram, and the **Undo**/**Redo** row does not slide under the
+histogram either.
 
-A rács elején öt effekt áll, amely megvan a Picasa motorjában, de az
-eredeti Picasa 3.9 felületén nem volt hozzá gomb:
+The grid starts with five effects that are available in the Picasa engine
+but had no button in the original Picasa 3.9 interface:
 
-| effekt | mit csinál |
+| Effect | What it does |
 |---|---|
-| Matt | matt, tompított felület |
-| Éjjellátó | zöldes, éjjellátó-szerű kép |
-| Helyi kontraszt | a részletek helyi kiemelése |
-| Kerekített élek | lekerekített sarkú kép |
-| Filmszemcse | ugyanaz, mint az Effektek fülön (kétszer szerepel) |
+| Matte | Adds a muted, matte finish |
+| Night Vision | Adds a green night-vision look |
+| Local Contrast | Emphasizes local detail |
+| Rounded Edges | Rounds the corners |
+| Film Grain | Same as the effect on the Effects tab (listed twice) |
 
-Utánuk jönnek a régebbi Picasa-változatokból származó szűrők. A mai
-Picasa felületén nincs saját gombjuk, de a régi `.picasa.ini` fájljaidban
-előfordulhatnak, és a PicasaPy felismeri és megőrzi őket. **Húsz** ilyen
-csempe van, és mindegyik használható:
+They are followed by filters from older Picasa versions. They have no
+button in the current Picasa interface, but they may still be present in
+older `.picasa.ini` files, and PicasaPy recognizes and preserves them.
+There are twenty such tiles, and all of them can be applied:
 
-**Sugaras árnyalás**, **Derítőfény (egykattintásos)**, **Derítőfény
-(csúszka)**, **Lineáris homályosítás**, **Irányított telítettség**,
-**Irányított fényesség**, **Irányított élesítés**, **Megvilágítási
-javítások (v1)**, **Megvilágítási javítások (v2)**, **Megvilágítási
-javítások (v3)**, **Színjavítások**, **Árnyék és
-kiemelés**, **Fehérpont**, **Gammakorrekció**, **Kontraszt**,
-**Színhőmérséklet**, **Elhomályosítás**, **Háttérfényjavítás**,
-**Szivárvány** és **Automatikus kontraszt**.
+**Radial Tint**, **Fill Light (one-click)**, **Fill Light (slider)**,
+**Linear Blur**, **Directional Saturation**, **Directional Brightness**,
+**Directional Sharpen**, **Lighting Fixes (v1)**, **Lighting Fixes (v2)**,
+**Lighting Fixes (v3)**,
+**Color Fixes**, **Shadow & Highlight**, **Whitepoint**, **Gamma
+Correct**, **Contrast**, **Color Temperature**, **Blur**, **Backlight
+Fix**, **Rainbow**, and **Auto Contrast**.
 
-Ahol az eredeti Picasa csúszkát adott, ott a PicasaPy is azt adja,
-ugyanazzal a tartománnyal és alapértékkel. Néhány példa:
+Where the original Picasa offered sliders, PicasaPy offers the same ones,
+with the same range and default value. Some examples:
 
-- az **Irányított telítettség**, **fényesség** és **élesítés**:
-  **Balról jobbra** és **Felülről lefelé** csúszka;
-- a **Megvilágítási javítások (v1)**: **Fényesség**, **Kontraszt**,
-  **Derítőfény**; a **(v2)** változat: **Derítőfény**, **Feketepont**,
-  **Fehérpont**; a **(v3)** változat: **Derítőfény**, **Kiemelések**,
-  **Árnyékok**;
-- az **Árnyék és kiemelés**: sugár, **Árnyék %** és **Kiemelés %**;
-- a **Gammakorrekció**: **Szint**;
-- a **Színhőmérséklet**: **Hidegtől a melegig** és **Fehérváltás**;
-- az **Elhomályosítás**: **Küszöbérték**.
+- **Directional Saturation**, **Brightness**, and **Sharpen**: **Left to
+  Right** and **Top to Bottom** sliders;
+- **Lighting Fixes (v1)**: **Brightness**, **Contrast**, **Fill Light**;
+  **Lighting Fixes (v2)**: **Fill Light**, **Black Point**, **White Point**;
+  **Lighting Fixes (v3)**:
+  **Fill Light**, **Highlights**, **Shadows**;
+- **Shadow & Highlight**: radius, **Shadow %**, and **Highlight %**;
+- **Gamma Correct**: **Level**;
+- **Color Temperature**: **Cool to Warm** and **White Shift**;
+- **Blur**: **Threshold**.
 
-A **Színjavítások** és a **Fehérpont** színválasztót ad (ezzel a képen
-jelölheted ki, minek kellene semlegesnek lennie), a **Színjavítások**
-mellé színhőmérséklet-csúszka is jár. Egykattintásos a két **Derítőfény**
-és az **Automatikus kontraszt**. A beállított értékek mentés és
-újranyitás után is megmaradnak.
+**Color Fixes** and **Whitepoint** offer a color picker (use it to pick
+what should be neutral in the photo), and **Color Fixes** also has a color
+temperature slider. Both **Fill Light** tiles and **Auto Contrast** are
+one-click effects. The values you set are kept after saving and reopening.
 
-A **Lineáris homályosítás** a kép egyik oldalát élesen hagyja, a másikat
-elmossa, és a kettő közt átmenetet ad. A panelen a mértékét állítod, a
-helyét pedig a képen húzható koronggal adod meg. Az elmosás erőssége
-attól függ, **hol áll a korong vízszintesen**; ha csak fel-le mozgatod a
-középvonalon, az effekt nem mos. Az eredeti Picasa is így viselkedik.
+**Linear Blur** keeps one side sharp and blurs the other, with a
+transition between them. You set its amount in the panel and its position
+with a handle you drag on the photo. The strength depends on where the
+handle is positioned horizontally. Moving it only up and down along the
+center line does not apply blur. The original Picasa behaved the same way.
 
-## A fókuszpont húzása a képen
+## Drag the focus point on the photo
 
-A pontra összpontosító effekteknél — **Lágy fókusz**, **Fókuszos FF**,
-**Színátmenet**, **Sugaras árnyalás**, **Fókusznagyítás** és
-**Képpontnövelés** — a hatás középpontját **a képen is megfoghatod**.
-Amíg az effekt csúszkás panelje nyitva van, a képen egy fehér karikás
-jelölő mutatja a fókuszpontot, és az egérmutató célkereszt. Kattints
-vagy húzz a bal egérgombbal oda, ahová a középpontot szeretnéd: a
-jelölő odaugrik, és a panel **Középpont X** és **Középpont Y** csúszkája
-követi.
+For effects centered on a point - **Soft Focus**, **Focal B&W**,
+**Graduated Tint**, **Radial Tint**, **Focal Zoom**, and **Focal
+Pixelate** - you can also drag the center of the effect on the photo.
+While the effect's slider panel is open, a white-ring marker shows the
+focus point and the pointer becomes a crosshair. Click or drag with the
+left mouse button to move the center. The marker jumps to that point,
+and the **Center X** and **Center Y** sliders follow it.
 
-A **Lágy fókusz** panelje a **Méret** és a **Mennyiség** csúszkát a sáv
-közepén, 0 értékkel nyitja, mint az eredeti Picasa.
+The **Soft Focus** panel opens with the **Size** and **Amount** sliders in
+the middle of the track, at 0, as in the original Picasa.
 
-A **Színátmenet**nél a jelölőn egy rövid vonal is látszik: ez az átmenet
-irányát mutatja, és a pont vízszintes helyével együtt kissé el is fordul.
+For **Graduated Tint**, the marker also has a short line showing the
+gradient direction. It turns slightly as the point moves horizontally.
 
-## Csúszkák, amiknek a felső vége a képmérethez igazodik
+## Sliders that scale with the photo
 
-Öt csúszka felső vége nem fix szám, hanem **a kép méretéhez** igazodik:
+The upper limit of five sliders is based on the photo's dimensions
+rather than a fixed number:
 
-- **Képpontnövelés** ▸ **Sugár**,
-- **Fókusznagyítás** ▸ **Fókuszméret**,
-- **Kerekített élek** ▸ **Sarok sugara**,
-- **Szegély** ▸ **Sarok sugara** és **Képfelirat magassága**.
+- **Focal Pixelate** ▸ **Radius**
+- **Focal Zoom** ▸ **Focal Size**
+- **Rounded Edges** ▸ **Corner Radius**
+- **Border** ▸ **Corner Radius** and **Caption Height**
 
-Ezeknél a csúszka képpontban mutatja az értéket, a
-`.picasa.ini` fájlba viszont a tartomány **százalékában** kerül —
-ugyanúgy, ahogy az eredeti Picasa tárolja. Ezért ugyanaz a beállítás egy
-nagyobb és egy kisebb képen is arányosan ugyanúgy néz ki.
+These sliders display pixel values, but the value saved to `.picasa.ini`
+is a percentage of the range, as in the original Picasa. This makes
+the same setting look proportional on large and small photos.
 
-Ennek egy következménye van: ha ezeket a csúszkákat **egy korábbi
-PicasaPy-változatban** állítottad be, az ott képpontban elmentett szám
-most százalékként értelmeződik, tehát az a néhány kép **másképp
-jelenhet meg**. Húzd meg újra a csúszkát, és a kép rendben lesz. Az
-eredeti Picasában készült szerkesztések ezzel a változással **helyesen**
-jelennek meg.
+As a result, values saved in an older PicasaPy version as pixel
+counts are now read as percentages, so a few photos may look different.
+Move the slider again to correct the appearance. Edits
+created in the original Picasa continue to display correctly.
 
-## Négy effekt, amelyek ecset nélkül az egész képre hatnak
+## Four effects that work on the whole image without a brush
 
-A **Felpörgetés**, a **Képpontnagyítás**, a **Lágyítás** és az
-**Árnyalás** ecset nélkül működnek: a szerkesztőben, a bélyegképen és
-exportáláskor is az egész képre hatnak. A **Vámpírszem** az egyetlen
-festhető effekt; az ecset vezérlője csak olyan képnél jelenik meg,
-amelynek beállításai között már szerepel a Vámpírszem, például egy
-Picasában szerkesztett képnél. Részletek: [A szerkesztő](szerkeszto.md).
+**Boost**, **Pixelate**, **Soften**, and **Tint** work without a brush:
+in the editor, in the thumbnail, and during export, they affect the
+whole photo. One older eye effect can be painted. Its brush control
+appears only on photos whose saved settings already include that effect,
+for example a photo edited in Picasa. See [The editor](szerkeszto.md)
+for details.
 
-## Rejtett párok: a Shift billentyű
+## Hidden pairs: the Shift key
 
-Tíz csempe **másik effektet ad, ha a Shift billentyűt lenyomva tartod,
-amikor átváltasz az adott fülre**. A felirat és a kis előnézet is átvált,
-tehát látod, mit kapsz. Ezt az eredeti Picasa is így csinálta.
+Ten tiles switch to a different effect when you hold Shift while
+switching to the relevant tab. Their labels and previews also change,
+so you can see the alternative. The original Picasa behaved the same
+way.
 
-| fül | a csempe alapból | Shifttel |
+| Tab | Tile by default | With Shift |
 |---|---|---|
-| Effektek | Élesítés | Élesítés (régi) |
-| Effektek | Filmszemcse | Régi filmszemcse |
-| Effektek | Árnyalás | Árnyalás (régi) |
-| Effektek | Ragyogás | Ragyogás (régi) |
-| Effektek | Színátmenet | Sugaras árnyalás |
-| Kreatív | Hőtérkép | Éjjellátó |
-| Művészi | Vignetta | Matt |
-| Művészi | Szegély | Kerekített élek |
-| Művészi | Képpontnagyítás | Képpontnövelés |
-| Régi effektek | Filmszemcse | Régi filmszemcse |
+| Effects | Sharpen | Sharpen (Old) |
+| Effects | Film Grain | Film Grain (Old) |
+| Effects | Tint | Tint (Old) |
+| Effects | Glow | Glow (Old) |
+| Effects | Graduated Tint | Radial Tint |
+| Creative | Heat Map | Night Vision |
+| Artistic | Vignette | Matte |
+| Artistic | Border | Rounded Edges |
+| Artistic | Pixelate | Focal Pixelate |
+| Legacy Effects | Film Grain | Film Grain (Old) |
 
-A **Ragyogás (régi)** csúszkás panelt nyit, mint a többi effekt: az
-**Intenzitás** és a **Sugár** csúszkával állíthatod. A **Sugár** a
-**Ragyogás** és a **Ragyogás (régi)** panelen is 3,0-ról indul, mint az
-eredetiben.
+**Glow (Old)** opens a slider panel like other effects; adjust it with
+**Intensity** and **Radius**. **Radius** starts at 3.0 on both the
+**Glow** and the **Glow (Old)** panel, as in the original.
 
-A **Képpontnövelés** nem az egész képet bontja durva képpontokra, hanem
-**csak a kör körül** — a kép egy pontja körüli folt éles marad, kifelé
-pedig fokozatosan elképpontosodik. Rákattintva **saját csúszkapanel
-nyílik**, mint a többi effektnél:
+**Focal Pixelate** pixelates only the area around a point, leaving a
+spot in the photo sharp and gradually pixelating outward. Selecting it
+opens its own slider panel:
 
-- a képen látható **korong** húzásával jelölöd ki, mi maradjon élesen;
-- **Hatás** — mekkorák legyenek a képpontok;
-- **Sugár** — milyen messzire ér az éles folt;
-- **Élkeménység** — mennyire élesen vált át az éles folt a képpontosba;
-- **Fokozat** — mennyire üssön át alóla az eredeti fotó;
-- **Megfordítás** — megcseréli a kettőt: a kör belseje lesz képpontos, a
-  külseje éles.
+- Drag the on-image disc to choose the area that stays sharp.
+- **Impact** controls pixel size.
+- **Radius** controls the size of the sharp area.
+- **Edge Hardness** controls how sharply the image changes from sharp
+  to pixelated.
+- **Fade** controls how much of the original photo shows through.
+- **Reverse** swaps the areas: inside the circle becomes pixelated and
+  outside remains sharp.
 
-A váltás **azonnali**: elég lenyomni a Shiftet, miközben az effekt-fülön
-állsz, és a tíz csempe felirata átvált; elengedve visszaáll.
+The change is immediate: while you are on an effects tab, hold Shift
+to switch the labels on the ten tiles; release it to restore the
+defaults.
 
-A felirattal együtt a csempe **kis előnézete is átvált**: Shift alatt a
-másik effekt mintaképét mutatja, elengedve az alapét.
+The tile previews change too. While Shift is held they show the
+alternative effects, and when you release it they return to the default
+previews.
 
-A többi csempén a Shiftnek nincs hatása.
+Shift has no effect on the other tiles.
 
-## Csoportos alkalmazás
+## Apply effects to several photos
 
-Néhány effektet egyszerre több képre is rátehetsz a **Kép ▸ Csoportos
-szerkesztés** menüből — lásd [Csoportos
-szerkesztés](csoportos-szerkesztes.md).
+You can apply some effects to several photos at once from **Picture** ▸
+**Batch Edit**. See [Batch editing](csoportos-szerkesztes.md).

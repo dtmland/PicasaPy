@@ -30,7 +30,7 @@ _QML = print_qml_family_text()
 #: A forrás-őrökhöz: a QML a hosszú szövegeket tördelheti, a keresett minta
 #: viszont egy sor. A sortörés nem tartalmi különbség.
 _TS = (
-    Path(app_csomag.__file__).parent / "i18n" / "picasapy_hu.ts"
+    Path(app_csomag.__file__).parent / "i18n" / "picasapy_en.ts"
 ).read_text(encoding="utf-8")
 
 GOMB = "printPrinterSetupButton"

@@ -24,7 +24,7 @@ from support.backup_host_harness import epits_ablakot
 from support.jpeg_factory import make_jpeg
 from support.qt_wait import varj_feltetelre
 
-_TS = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.ts"
+_TS = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.ts"
 _QML = Path(picasapy.app.__file__).parent / "qml"
 _HIVATALOS = "Készlet szerkesztése"
 
@@ -46,14 +46,14 @@ def test_a_szerkesztes_gomb_forditasa_HIVATALOS():
 
 def test_a_qm_bol_is_a_hivatalos_felirat_jon(qt_app):
     fordito = QTranslator()
-    assert fordito.load("picasapy_hu", str(_TS.parent))
+    assert fordito.load("picasapy_en", str(_TS.parent))
     assert fordito.translate("PublishPanel", "Edit Set...") == _HIVATALOS
 
 
 @pytest.fixture
 def magyar_panel(qt_app, tmp_path, monkeypatch):
     fordito = QTranslator()
-    assert fordito.load("picasapy_hu", str(_TS.parent))
+    assert fordito.load("picasapy_en", str(_TS.parent))
     QCoreApplication.installTranslator(fordito)
     monkeypatch.setattr(
         "picasapy.app.backup_controller._kepek_mappaja",

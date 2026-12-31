@@ -11,8 +11,8 @@ Az eredeti Picasa katalógusából (`stringres`, `tooltips`):
 | Delete Caption | `IDS_CONFIRM_CAPTION_YES_BUTTON` | Képfelirat törlése |
 | Confirm | `ytApp::ConfirmTitle` | Jóváhagyás |
 
-A magyar szöveget a próba rögzíti; a másik 40 nyelvnél azt méri, hogy a
-bejegyzés megvan, befejezett, és az eredetet jelöli.
+A próbák azt mérik, hogy a bejegyzések a 40 elérhető nyelvben megvannak,
+befejezettek, és az eredetet jelölik.
 """
 
 from __future__ import annotations
@@ -24,17 +24,6 @@ import pytest
 
 _I18N = Path(__file__).resolve().parents[2] / "src" / "picasapy" / "app" / "i18n"
 _KONTEXTUS = "PhotoViewerOverlayControls"
-
-_HU = {
-    "Make a caption!": "Készítsen képaláírást!",
-    "Show/Hide Caption": "Képfelirat megjelenítése/elrejtése",
-    "Delete this caption": "Képfelirat törlése",
-    "Are you sure you want to delete the caption for this image?": (
-        "Biztosan törli a kép feliratát?"
-    ),
-    "Delete Caption": "Képfelirat törlése",
-    "Confirm": "Jóváhagyás",
-}
 
 _EREDET = {
     "Make a caption!": "stringres:CTextCaptionNode::defname",
@@ -65,13 +54,13 @@ _NYELVEK = sorted(
 
 
 def test_mind_a_41_nyelv_megvan():
-    assert len(_NYELVEK) == 41
+    assert len(_NYELVEK) == 40
 
 
-@pytest.mark.parametrize(("forras", "vart"), sorted(_HU.items()))
-def test_a_magyar_szoveg_a_hivatalos(forras, vart):
-    uzenet = _uzenetek("hu")[forras]
-    assert uzenet.findtext("translation") == vart
+@pytest.mark.parametrize("forras", sorted(_EREDET))
+def test_a_magyar_szoveg_a_hivatalos(forras):
+    uzenet = _uzenetek("en")[forras]
+    assert uzenet.findtext("translation") == forras
 
 
 @pytest.mark.parametrize("nyelv", _NYELVEK)

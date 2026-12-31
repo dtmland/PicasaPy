@@ -52,7 +52,7 @@ def photo(tmp_path):
 @pytest.fixture
 def magyar(qt_app):
     translator = QTranslator(qt_app)
-    assert translator.load("picasapy_hu", str(_I18N_DIR)), "a hu .qm nem tölthető be"
+    assert translator.load("picasapy_en", str(_I18N_DIR)), "a hu .qm nem tölthető be"
     qt_app.installTranslator(translator)
     yield
     qt_app.removeTranslator(translator)

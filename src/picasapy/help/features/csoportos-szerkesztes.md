@@ -1,95 +1,91 @@
-# Csoportos szerkesztés és az effektus-vágólap
+# Batch editing and the effects clipboard
 
-## Csoportos szerkesztés
+## Batch Edit
 
-Jelölj ki több képet, majd **Kép ▸ Csoportos szerkesztés**. Az almenüből
-választott műveletet a program **minden kijelölt képre** ráteszi:
+Select several photos, then choose **Picture** ▸ **Batch Edit**. The
+operation you choose from the submenu is applied to every selected
+photo:
 
-- **Átnevezés…** (F2) — a kijelölt képek átnevezése, lásd
-  [Fájlműveletek](fajlmuveletek.md)
-- **Forgatás jobbra** és **Forgatás balra**
-- **Automatikus kontraszt**
-- **Automatikus szín**
-- **Jó napom van**
-- **Szépia**
-- **Élesítés**
-- **Melegítés**
-- **Filmszemcse**
-- **Fekete-fehér**
-- **Automatikus vörösszem-eltávolítás**
+- **Rename...** (F2) - rename the selected photos; see [File
+  operations](fajlmuveletek.md).
+- **Rotate Clockwise** and **Rotate Counterclockwise**.
+- **Auto Contrast**.
+- **Auto Color**.
+- **I'm Feeling Lucky**.
+- **Sepia**.
+- **Sharpen**.
+- **Warmify**.
+- **Film Grain**.
+- **B&W**.
+- **Auto Red Eye Correction**.
 
-Az almenü tételei csoportokban állnak, vonalakkal elválasztva: elöl az
-átnevezés, utána a forgatás, majd az automatikus javítások, a
-hatások, végül a vörösszem-eltávolítás.
+The submenu groups its items with separators: rename first, then rotate,
+automatic corrections, effects, and finally red-eye correction.
 
-Munka közben haladásjelző sáv látszik, ami meg is szakítható.
+A progress bar appears while the operation runs, and you can cancel it.
 
-A kijelölt **videókat** a program kihagyja: azok nem kapnak effektet és
-nem fordulnak el. Ha a kijelölésben videó is volt, a munka végén egy
-**Információ** ablak figyelmeztet rá. Ha semmi nincs kijelölve, a
-program ugyanígy szól, és nem csinál semmit.
+Selected videos are skipped: they get no effect and are not rotated. If
+the selection included a video, an information window points this out
+when the work is done. If nothing is selected, PicasaPy tells you the
+same way and does nothing.
 
-A nézőben a menü a **megnyitott képre** hat: ott a kiválasztott művelet
-csak arra az egy képre kerül rá, a rácsban hagyott kijelöléshez nem nyúl.
-Ha a kép a **szerkesztőben** van nyitva, az **Automatikus kontraszt**,
-az **Automatikus szín**, a **Jó napom van**, a **Szépia**, a
-**Fekete-fehér**, a **Melegítés** és a **Filmszemcse** ugyanazt teszi,
-mint a szerkesztő megfelelő csempéje: a szerkesztő átvált a csempe
-fülére, és a hatás azonnal rákerül a megnyitott képre. Egy
-**Visszavonás** leveszi. Az **Élesítés** a csempéjével azonos
-beállítópanelt nyitja meg; a kép csak az ottani **Alkalmaz** után
-változik. Ahol a csempe éppen nem használható (például nyitott vágás vagy
-Kiegyenesítés közben), ott a menüparancs sem csinál semmit. Amíg a
-szerkesztőben egy effekt beállítópanelje nyitva van, a **Kép** menü
-tételei és a **Csoportos szerkesztés** almenü szürkék; a panel
-bezárása után újra választhatók.
+In the viewer, the menu applies to the open photo only. It does not
+affect the selection left in the grid. If the photo is open in the
+editor, **Auto Contrast**, **Auto Color**, **I'm Feeling Lucky**,
+**Sepia**, **B&W**, **Warmify**, and **Film Grain** do the same as the
+editor's matching tile: the editor switches to that tile's tab and the
+effect is applied to the open photo at once. A single **Undo** removes
+it. **Sharpen** opens the same settings panel as its tile; the photo
+changes only after you click **Apply** there. Where the tile cannot be
+used at the moment (for example while Crop or Straighten is open), the
+menu command does nothing either. While an effect's settings panel is
+open in the editor, the **Picture** menu items and the **Batch Edit**
+submenu are disabled; they become available again when you close the
+panel.
 
-### Szöveg megjelenítése és elrejtése
+### Show or hide text
 
-Az almenü két külön parancsa, a **Szöveg megjelenítése** és a **Szöveg
-elrejtése** a kijelölt képekre írt **szövegfedvényt** kapcsolja be vagy ki
-- nem törli, csak elrejti vagy újra láthatóvá teszi. Csak azokra a képekre
-hat, amelyeken van szöveg, a többihez nem nyúl. Kijelölt képeknél a két
-parancs mindig elérhető, akkor is, ha egyik képen sincs ráírt szöveg.
-Egy képre ugyanezt a szerkesztő
-**Szöveg megjelenítése** jelölője adja — lásd [A szerkesztő](szerkeszto.md).
+The submenu has separate **Show Text** and **Hide Text** commands for
+the text overlay on selected photos. They hide or show the overlay
+without deleting it. Photos without text are left alone. With photos
+selected, both commands are always available, even if none of the
+photos has text on it. The editor has a **Show Text** checkbox
+for an individual photo; see [The editor](szerkeszto.md).
 
-Ha meggondolod magad: **Szerkesztés ▸ Csoportos szerkesztés
-visszavonása** egy lépésben visszacsinálja az egész köteget.
+To reverse a batch operation, use the batch undo command. It reverses
+the whole batch in one step.
 
-## Az effektus-vágólap
+## Effects clipboard
 
-Ha egy képet beállítottál, a szerkesztéseit átviheted másik képekre:
+After editing a photo, you can copy its edits to other photos:
 
-1. Jelöld ki a kész képet, majd **Szerkesztés ▸ Az összes effektus
-   másolása**. Egyetlen képet jelölj ki: ha több kép van kijelölve, a
-   program egy **Információ** ablakban kéri, hogy egy képet válassz
-   (**Válasszon ki egy képet, amelyről az effektusokat másolni
-   szeretné.**), és nem másol semmit.
-2. Jelöld ki azokat a képeket, amikre rá szeretnéd tenni, majd
-   **Szerkesztés ▸ Az összes effektus beillesztése**.
+1. Select the edited photo and choose **Edit** ▸ **Copy All Effects**.
+   Select only one photo: if several are selected, an **Info** window
+   asks you to choose one (**Please select a single picture to copy the
+   effects from.**) and nothing is copied.
+2. Select the photos to receive the edits, then choose **Edit** ▸
+   **Paste All Effects**.
 
-A beillesztés csak akkor kapcsolható be, ha van már mit beilleszteni.
+The paste command is available only when there are effects to paste.
 
-Visszavonás: **Szerkesztés ▸ Az összes effektus beillesztésének
-visszavonása**.
+Use the undo command to reverse the last paste operation.
 
-## Forgatás
+## Rotation
 
-A forgatás is nem-destruktív: nem írja át a fájlt, csak megjegyzi.
-Elérhető
+Rotation is non-destructive: it records the change without rewriting
+the file. You can rotate a photo in these ways:
 
-- a képtálca két forgatás-gombjával,
-- a kép helyi menüjének **Forgatás jobbra** / **Forgatás balra**
-  parancsával,
-- a **Ctrl+R** és **Ctrl+Shift+R** billentyűvel,
-- diavetítés közben a vezérlősáv két forgatógombjával (a billentyűk
-  vetítés közben nem forgatnak).
+- Use either of the rotation buttons in the photo tray.
+- Choose **Rotate Clockwise** or **Rotate Counterclockwise** from the
+  photo's context menu.
+- Press `Ctrl+R` or `Ctrl+Shift+R`.
+- During a slideshow, use the two rotate buttons on the control bar (the
+  shortcuts do not rotate during a slideshow).
 
-Videót nem lehet forgatni.
+Videos cannot be rotated.
 
-## Összes szerkesztés visszavonása
+## Undo all edits
 
-A **Kép ▸ Összes szerkesztés visszavonása** (vagy a kép helyi menüjének
-ugyanilyen tétele) a kijelölt képekről minden szerkesztést letöröl, és a
-képek visszaállnak az eredeti állapotukba. A program megerősítést kér.
+**Picture** ▸ **Undo all Edits**, or the same command in a photo's
+context menu, removes every edit from the selected photos and restores
+their original appearance. The program asks for confirmation.

@@ -116,16 +116,16 @@ class TestACimkek:
         assert "Tags" not in szoveg
 
     def test_a_MERT_magyar_elotag(self):
-        """`CThumbUI::GetTagInfo::format` — `Tags: ` → `Címkék: `."""
+        """`CThumbUI::GetTagInfo::format` — `Tags: `."""
         from pathlib import Path
 
         import picasapy.app as app_csomag
 
         ts = (
-            Path(app_csomag.__file__).parent / "i18n" / "picasapy_hu.ts"
+            Path(app_csomag.__file__).parent / "i18n" / "picasapy_en.ts"
         ).read_text(encoding="utf-8")
         assert "<source>Tags: %1</source>" in ts
-        assert "<translation>Címkék: %1</translation>" in ts
+        assert "<translation>Tags: %1</translation>" in ts
 
 
 class TestASzamlaloAMERTHelyen:

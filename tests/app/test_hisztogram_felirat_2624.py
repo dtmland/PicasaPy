@@ -37,7 +37,7 @@ HIVATALOS = "Hisztogram és fényképezőgép-adatok"
 FORRAS = "Histogram and camera information"
 
 _TS = (
-    Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.ts"
+    Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.ts"
 ).read_text(encoding="utf-8")
 _QML = (
     Path(picasapy.app.__file__).parent / "qml" / "PicasaPy" / "HistogramBox.qml"
@@ -95,7 +95,7 @@ class TestAHivatalosAlak:
         olvassa. Ez a próba a #2448 tanulságát rögzíti — a fordítás
         HÁROM lépés, és a harmadik a `pyside6-lrelease`."""
         qm = (
-            Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.qm"
+            Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.qm"
         ).read_bytes()
         assert HIVATALOS.encode("utf-16-be") in qm, (
             "a lefordított `.qm` nem tartalmazza a hivatalos alakot — "

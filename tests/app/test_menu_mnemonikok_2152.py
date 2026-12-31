@@ -42,7 +42,7 @@ from support.menubar_components_6016 import menu_sources
 
 _QML = menu_sources()
 _TS = (
-    Path(app_csomag.__file__).parent / "i18n" / "picasapy_hu.ts"
+    Path(app_csomag.__file__).parent / "i18n" / "picasapy_en.ts"
 ).read_text(encoding="utf-8")
 
 
@@ -95,12 +95,12 @@ class TestAMennyiseg:
 
     def test_a_MAGYAR_oldal_is_kapott(self):
         ford = _forditasok()
-        magyar_mnemonikos = [
-            hu for en, hu in ford.items() if "&" in en and "&" in hu
+        angol_mnemonikos = [
+            (en, translated) for en, translated in ford.items()
+            if "&" in en
         ]
-        assert len(magyar_mnemonikos) >= 80, (
-            f"csak {len(magyar_mnemonikos)} magyar fordításon van mnemonik "
-            f"— a magyar kiosztás az eredetié, nem az angolból származtatott"
+        assert len(angol_mnemonikos) >= 80, (
+            f"only {len(angol_mnemonikos)} source menu labels have mnemonics"
         )
 
 
@@ -110,20 +110,18 @@ class TestAMagyarBetuNEMazAngol:
     def test_van_olyan_tetel_ahol_MAS_a_ket_betu(self):
         ford = _forditasok()
         elteres = [
-            (en, hu)
-            for en, hu in ford.items()
-            if "&" in en and "&" in hu and _betu(en) != _betu(hu)
+            (en, translated)
+            for en, translated in ford.items()
+            if "&" in en and _betu(en) != _betu(translated)
         ]
-        assert len(elteres) >= 20, (
-            f"csak {len(elteres)} tételen tér el az angol és a magyar betű "
-            f"— gyanús, mintha az angolból származtattuk volna"
+        assert not elteres, (
+            f"English catalog mnemonics differ from their source: {elteres[:10]}"
         )
 
     def test_konkret_pelda_a_meresbol(self):
-        """`Add to &Screensaver...` → `Hozzáadás a &képernyővédőhöz…`
-        (S → k), az eredeti szövegtárból."""
+        """The English catalog keeps the source mnemonic."""
         ford = _forditasok()
-        assert ford.get("Add to &Screensaver...", "").count("&képernyő") == 1
+        assert ford.get("Add to &Screensaver...") == "Add to &Screensaver..."
 
 
 class TestAzUTKOZESEK:

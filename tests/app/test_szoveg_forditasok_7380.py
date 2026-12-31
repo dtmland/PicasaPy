@@ -28,7 +28,7 @@ def _uzenetek(ts: Path, kontextus: str) -> dict[str, ET.Element]:
 
 
 def test_mind_a_negyvenegy_nyelv_megvan() -> None:
-    assert len(_NYELVEK) == 41
+    assert len(_NYELVEK) == 40
 
 
 @pytest.mark.parametrize("ts", _NYELVEK, ids=lambda p: p.stem)
@@ -64,15 +64,15 @@ def test_a_regi_magyarazo_sor_kikerult_a_panel_szotarabol(ts: Path) -> None:
 
 
 def test_a_magyar_szovegek_az_eredeti_picasa_eroforrasabol_vannak() -> None:
-    ts = _I18N / "picasapy_hu.ts"
+    ts = _I18N / "picasapy_en.ts"
     panel = _uzenetek(ts, "EditorTextPanel")
     hint = _uzenetek(ts, "PhotoViewerTextInput")
-    assert panel["Clear All"].findtext("translation") == "Az összes törlése"
+    assert panel["Clear All"].findtext("translation") == "Clear All"
     assert (
         panel["Remove all existing text"].findtext("translation")
-        == "Az összes meglévő szöveg eltávolítása"
+        == "Remove all existing text"
     )
     assert (
         hint["Type anywhere to add text"].findtext("translation")
-        == "Szöveg elhelyezéséhez kezdjen el gépelni"
+        == "Type anywhere to add text"
     )

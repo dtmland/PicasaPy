@@ -54,18 +54,18 @@ class TestASugoMEGVAN:
 
 class TestAKereses:
     def test_megtalal_egy_letezo_szot(self):
-        talalatok = kereses("kollázs")
-        assert talalatok, "a „kollázs” szóra nincs találat"
+        talalatok = kereses("collage")
+        assert talalatok, "the word “collage” has no results"
         assert all("fejezet" in t and "reszlet" in t for t in talalatok)
 
     def test_a_talalat_a_FEJEZETRE_es_a_RESZLETRE_is_mutat(self):
-        talalatok = kereses("kollázs")
+        talalatok = kereses("collage")
         elso = talalatok[0]
         assert elso["fejezet"].endswith(".md")
-        assert "kollázs" in elso["reszlet"].casefold()
+        assert "collage" in elso["reszlet"].casefold()
 
     def test_kis_es_nagybetu_KOZOMBOS(self):
-        assert kereses("KOLLÁZS") and kereses("kollázs")
+        assert kereses("COLLAGE") and kereses("collage")
 
     def test_ures_keresesre_nincs_talalat(self):
         assert kereses("") == []

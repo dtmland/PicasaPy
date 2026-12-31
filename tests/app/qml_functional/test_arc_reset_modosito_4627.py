@@ -32,7 +32,7 @@ def qml_app_hu(qml_app, qt_app):
     from PySide6.QtCore import QTranslator
 
     translator = QTranslator(qt_app)
-    assert translator.load(str(app_module._APP_DIR / "i18n" / "picasapy_hu.qm"))
+    assert translator.load(str(app_module._APP_DIR / "i18n" / "picasapy_en.qm"))
     qt_app.installTranslator(translator)
     try:
         yield qml_app

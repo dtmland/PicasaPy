@@ -8,7 +8,7 @@ import re
 GYOKER = Path(__file__).resolve().parents[2] / "src" / "picasapy" / "app"
 TABBAR = GYOKER / "qml" / "PicasaPy" / "EditorTabBar.qml"
 LEGACY = GYOKER / "qml" / "PicasaPy" / "EditorLegacyTab.qml"
-TS = GYOKER / "i18n" / "picasapy_hu.ts"
+TS = GYOKER / "i18n" / "picasapy_en.ts"
 ANGOL = "Forgotten or deprecated effects brought back to life"
 MAGYAR = "Régi elfeledett vagy kivezetett effektek újraélesztve"
 

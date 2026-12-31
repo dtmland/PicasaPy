@@ -30,7 +30,7 @@ def magyar_forditas(qt_app):
     from picasapy.app import application
 
     fordito = QTranslator(qt_app)
-    qm = Path(application.__file__).parent / "i18n" / "picasapy_hu.qm"
+    qm = Path(application.__file__).parent / "i18n" / "picasapy_en.qm"
     assert fordito.load(str(qm)), f"a magyar fordítás nem tölthető be: {qm}"
     assert qt_app.installTranslator(fordito)
     yield
@@ -99,20 +99,18 @@ class TestPrintOptionsPanel:
 
         # Ezek a feliratok az éles magyar .qm-ből érkeznek, nem QML-be írt
         # magyar szövegből.
-        assert _child(panel, "printOptionCaptionLabel").property("text") == (
-            "Képfeliratok"
-        )
+        assert _child(panel, "printOptionCaptionLabel").property("text") == "Captions"
         assert QCoreApplication.translate("PrintOptionsFields", "Captions") == (
-            "Képfeliratok"
+            "Captions"
         )
         assert [
             _child(panel, f"printOptionSource{index}").property("text")
             for index in range(4)
-        ] == ["Nincs szöveg", "Képfelirat", "Fájlnév", "Exif-adatok"]
+        ] == ["No text", "Caption", "Filename", "Exif information"]
         assert [
             _child(panel, f"printOptionPlacement{index}").property("text")
             for index in range(3)
-        ] == ["A kép alatt", "A képen", "A szegélyen"]
+        ] == ["Below image", "On image", "On border"]
         assert _child(panel, "printOptionTextPickerPanel").property("visible") is False
 
     def test_a_felhasznaloi_ut_megnyitja_a_teljes_panelt(self, qml_app, qt_app):
@@ -159,7 +157,7 @@ class TestPrintOptionsPanel:
         assert panel.property("contactSheet") is True
         assert _child(panel, "printOptionsDisabledText").property("visible") is True
         assert _child(panel, "printOptionsDisabledText").property("text") == (
-            "Ezek a beállítások indexképek nyomtatásakor nem használhatók."
+            "Sorry, but these options cannot be used when printing contact sheets."
         )
         for object_name in (
             *(f"printOptionSource{index}" for index in range(4)),

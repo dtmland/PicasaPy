@@ -86,7 +86,7 @@ def _lassu_tervezes(monkeypatch, engedd: threading.Event) -> list[int]:
 def gazda(qt_app, tmp_path, monkeypatch):
     # a hivatalos magyar feliratokkal mérünk (`il_BurnPanel::calculating`)
     fordito = QTranslator()
-    assert fordito.load("picasapy_hu", str(_I18N))
+    assert fordito.load("picasapy_en", str(_I18N))
     QCoreApplication.installTranslator(fordito)
 
     monkeypatch.setattr(

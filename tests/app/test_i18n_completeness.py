@@ -1,5 +1,4 @@
-"""#319: a magyar fordítás legyen TELJES — minden `qsTr()`/`tr()` szöveghez
-tartozzon BEFEJEZETT bejegyzés a `picasapy_hu.ts`-ben.
+"""#319: the English catalog covers every current `qsTr()`/`tr()` source.
 
 A teszt a valódi `pyside6-lupdate` kinyerő-logikát futtatja (QML és Python
 forrásokon egyaránt — ld. `-extensions` alapértelmezés + explicit
@@ -34,7 +33,7 @@ import pytest
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 _APP_DIR = _REPO_ROOT / "src" / "picasapy" / "app"
 _I18N_DIR = _APP_DIR / "i18n"
-_TS_PATH = _I18N_DIR / "picasapy_hu.ts"
+_TS_PATH = _I18N_DIR / "picasapy_en.ts"
 
 # (lupdate által talált, TÉVES kontextus, forrásszöveg) -> a FUTÁSIDŐBEN
 # ténylegesen használt, helyes kontextus. Csak ide vehető fel új tétel, ha
@@ -162,7 +161,7 @@ def _extract_with_lupdate(tmp_path: Path) -> ET.Element:
     if lupdate is None:
         pytest.skip("pyside6-lupdate nincs telepítve — a PySide6-tal jön")
 
-    scratch_ts = tmp_path / "picasapy_hu.scratch.ts"
+    scratch_ts = tmp_path / "picasapy_en.scratch.ts"
     scratch_ts.write_text(_TS_PATH.read_text(encoding="utf-8"), encoding="utf-8")
 
     # A fájllista a parancssor helyett listafájlba megy: a Windows
@@ -270,9 +269,9 @@ class TestI18nCompleteness:
                 missing.append(f"[{context}] {source!r} ({_location_text(msg)})")
 
         assert not missing, (
-            f"{len(missing)} qsTr()/tr() szöveghez nincs befejezett magyar "
-            "fordítás a picasapy_hu.ts-ben (vagy a hozzá tartozó .qm nincs "
-            "frissítve):\n" + "\n".join(sorted(missing))
+            f"{len(missing)} qsTr()/tr() string is missing from the English "
+            "picasapy_en.ts catalog (or its .qm is stale):\n"
+            + "\n".join(sorted(missing))
         )
 
         # ha egy kivétel többé nem jelentkezik lupdate-nél (pl. a mixin
@@ -297,8 +296,8 @@ class TestI18nCompleteness:
 
         app = QCoreApplication.instance() or QCoreApplication([])
         translator = QTranslator()
-        loaded = translator.load("picasapy_hu", str(_I18N_DIR))
-        assert loaded, "a picasapy_hu.qm nem tölthető be"
+        loaded = translator.load("picasapy_en", str(_I18N_DIR))
+        assert loaded, "the picasapy_en.qm catalog could not be loaded"
         app.installTranslator(translator)
         try:
             from picasapy.app.collage_controller import CollageMixin
@@ -338,14 +337,12 @@ class TestI18nCompleteness:
                 if real_context not in probes:
                     probes[real_context] = type(real_context, (QObject,), {})()
                 if source == "Album %1":
-                    # A hivatalos magyar alak is „Album %1”, ezért a
-                    # szöveg-egyezés nem bizonyítja a kontextust. Lent külön,
-                    # csak erre a forrásra telepített próbafordító méri azt.
+                    # The English text equals the source, so text equality
+                    # alone does not prove the context. Verify it separately
+                    # with a translator scoped to this source.
                     continue
-                translated = probes[real_context].tr(source)
-                assert translated != source, (
-                    f"{source!r} angolul jelenik meg — a mixin self.tr() "
-                    "nem találta a fordítást"
+                assert translator.translate(real_context, source), (
+                    f"{source!r} is missing from the {real_context} context"
                 )
 
             class AlbumContextProbe(QTranslator):

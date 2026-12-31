@@ -1,312 +1,281 @@
-# Gyakori kérdések és hibaüzenetek
+# Frequently asked questions and error messages
 
-## Általános kérdések
+## General questions
 
-### Átírja a PicasaPy a képeimet?
+### Does PicasaPy modify my photos?
 
-Nem. A szerkesztéseket a képek melletti `.picasa.ini` fájlba menti, és
-minden megjelenítésnél újraszámolja őket. A képfájlba csak akkor ír, ha
-te magad kéred a **Fájl ▸ Mentés** paranccsal (és akkor is készít előbb
-biztonsági másolatot).
+No. It saves edits to the `.picasa.ini` file alongside your photos and
+reapplies them whenever an image is displayed. It writes to the image file
+only when you explicitly choose **File** ▸ **Save**; it makes a backup first.
 
-Egy kivétel van: a **képfeliratot** a JPEG-fájl IPTC-mezőjébe is beírja,
-hogy más programok is lássák.
+One exception is captions: PicasaPy also writes them to a JPEG's IPTC fields
+so other applications can read them.
 
-### Használhatom a régi Picasát is ugyanazokon a képeken?
+### Can I still use the old Picasa with the same photos?
 
-Igen. Mindkét program ugyanazt a `.picasa.ini` fájlt olvassa és írja, és
-a PicasaPy változatlanul visszaírja azt is, amit ő maga nem ért. Nem
-javasolt viszont **egyszerre**, ugyanabban a percben mindkettőben
-szerkeszteni ugyanazt a mappát.
+Yes. Both applications read and write the same `.picasa.ini` file, and
+PicasaPy preserves data it does not understand. It is best not to edit the
+same folder in both applications at the same time.
 
-Ha közben a régi Picasával készítesz **kollázst vagy filmet**, az néhány
-másodperc múlva a PicasaPy-ban is megjelenik — akkor is, ha a másik gépen
-készült, és a képek hálózati meghajtón vannak. A többi mappánál hálózati
-meghajtón előfordul, hogy a másik gép írásáról a program nem kap
-értesítést; ilyenkor a mappa helyi menüjének **Indexképek frissítése**
-parancsa azonnal beolvassa.
+If you create a collage or movie in the old Picasa, it appears in PicasaPy
+after a few seconds, even if it was made on another computer and the photos
+are on a network drive. On network drives, the application may not be
+notified when another computer changes other folders. In that case, use
+**Refresh Thumbnails** from the folder's context menu to scan it again.
 
-### Miért szürke a menü fele?
+### Why are so many menu items disabled?
 
-Mert a menük az eredeti Picasa teljes szerkezetét mutatják, de a
-funkciók egy része még nem készült el. A teljes lista:
-[Ami még nem érhető el](features/meg-nem-erheto-el.md).
+The menus show the full structure of the original Picasa, but some features
+are not implemented yet. See the full list in
+[Features not yet available](features/meg-nem-erheto-el.md).
 
-### Hol vannak a képeim, ha törlöm az adatbázist?
+### Where are my photos if I delete the database?
 
-A helyükön. Az adatbázis csak gyorsítás — minden fontos adat a képek
-mellett van. Töröld nyugodtan, és indítsd újra a programot; újra átnézi
-a figyelt mappákat.
+They stay where they are. The database is only used to speed things up;
+important data is stored alongside the photos. You can delete the database
+and restart the application. It will scan the watched folders again.
 
-### Hogyan váltok magyarról angolra?
+### Why is the interface in English on my Hungarian-language computer?
 
-**Eszközök ▸ Nyelv ▸ English (US)**, vagy a **Beállítások ▸ Általános**
-fülön a **Nyelv:** választóval. A program rákérdez, és a váltás **a
-következő indításnál** lép életbe — lásd
-[Beállítások, nyelv, megjelenés](features/beallitasok.md).
+Hungarian is not currently an available interface language. Choose a
+supported language in **Options** or use **System Default**; if your
+computer's language is not supported, PicasaPy uses English. See
+[Settings, language, and appearance](features/beallitasok.md).
 
-### Forrásból indítva angol a felület, pedig magyart választottam
+### Why are translations missing when I run from source?
 
-A forrásból indított program a fordításokat az első indításkor maga
-készíti el, ehhez a `pyside6-lrelease` eszközt keresi. Ha nem találja,
-a felület angol marad. Telepítsd a PySide6-ot `pip`-pel (az tartalmazza
-az eszközt), majd indítsd újra a programot. A telepítővel feltett
-programot ez nem érinti. Lásd [Első lépések](getting-started.md).
+When run from source, the application builds translations on first launch.
+It looks for `pyside6-lrelease`; if the tool is unavailable, the interface
+remains in English. Install PySide6 with `pip` (which includes the tool),
+then restart the application. This does not affect the installed version.
+See [Getting started](getting-started.md).
 
-## Hibaüzenetek
+## Error messages
 
-### Nem indul el: hiányzik a Qt 6 wayland-bővítménye
+### The application will not start: the Qt 6 Wayland plugin is missing
 
-Linuxon, wayland-asztalon a program a rendszer egy kiegészítő csomagja
-nélkül nem tud ablakot nyitni. Ilyenkor most már **megmondja, mi hiányzik
-és mit kell tenni**, ahelyett hogy angol Qt-hibaüzenettel megállna.
-A megoldás egyetlen parancs egy terminálban:
+On a Wayland desktop, the application needs an extra system package to open
+a window. It now tells you what is missing and how to fix it instead of
+stopping with a Qt error in English. Run this command in a terminal:
 
 ```bash
 sudo apt install qt6-wayland
 ```
 
-A gépen esetleg meglévő `qtwayland5` csomag a Qt 5-höz tartozik, ezt a
-program nem tudja használni.
+The `qtwayland5` package is for Qt 5 and cannot be used by PicasaPy.
 
-### „Még fut háttérmunka. Ha most kilép, az exportálás és a webes exportálás megszakad…"
+### “Background work is still running. If you exit now, export and web export stop...”
 
-Kilépéskor kapod, ha épp fut valamilyen háttérmunka, például egy
-exportálás, egy weboldal-exportálás vagy az arckeresés. A **Kilépés
-most** után az exportálás és a webes exportálás megszakad, és **nem
-folytatódik** a következő indításkor. Az arckeresés viszont nem vész
-el: a program a félbehagyott részt elmenti, és a következő indításkor
-a még át nem nézett képekkel folytatja. A **Folytatás** visszavisz a
-programba, hogy megvárd a munka végét.
+This appears when background work is still running as you exit, for example
+an export, a web export, or the face search. After **Exit Now**, export and
+web export stop and do not resume the next time you start the application.
+The face search is not lost: the program saves the part it has finished and,
+the next time you start it, continues with the pictures it has not checked
+yet. Choose the option to continue if you want to return and wait for the
+work to finish.
 
-Ez a kérdés akkor is előjön, ha az ablak „X" gombjával zárnád be a
-programot, és szándékosan nem lehet kikapcsolni: adat múlhat rajta.
+The same confirmation appears if you close the window with its X button.
+It cannot be disabled because work could otherwise be lost.
 
-A **Kilépés most** után a program néhány másodpercen belül biztosan
-bezárul, akkor is, ha egy háttérmunka nem áll le magától. A beállításaid
-ilyenkor is elmentődnek, a képeid adatai pedig nem sérülnek.
+After **Exit Now**, the application closes within a few seconds, even if
+some background work does not stop by itself. Your settings are still
+saved, and your photo data is not damaged.
 
-### „Ez a mappa jelenleg nem elérhető…"
+### “This folder is currently unavailable...”
 
-Egy külső lemez vagy hálózati megosztás nincs csatlakoztatva. A képek
-listája és a bélyegképek megmaradnak, de a fájlokat most nem lehet
-megnyitni vagy szerkeszteni. Csatlakoztasd a lemezt, és minden működik
-tovább — nem kell újra beolvasni semmit.
+An external drive or network share is disconnected. The photo list and
+thumbnails remain available, but you cannot open or edit the files right
+now. Reconnect the drive and continue; you do not need to scan it again.
 
-### „%1 kép nem található, ezért nem jelenik meg."
+### “%1 photo(s) could not be found and will not be displayed.”
 
-A fájlokat egy másik programmal elmozdították, átnevezték vagy törölték.
-Ha csak átköltöztek, vedd fel az új helyüket a
-[Mappakezelőben](features/mappakezelo.md), és a program megtalálja őket.
+Another application may have moved, renamed, or deleted the files. If they
+were moved, add their new location in [Folder Manager](features/mappakezelo.md)
+and PicasaPy will find them.
 
-### „Egy vagy több képet nem lehetett elforgatni a fájltípus miatt."
+### “One or more photos could not be rotated because of the file type.”
 
-Videót nem lehet forgatni, és néhány képformátumnál sem működik a
-nem-destruktív forgatás.
+Videos cannot be rotated, and non-destructive rotation is unavailable for
+some image formats.
 
-### „Ez a videó nem játszható le."
+### “This video cannot be played.”
 
-Vagy hiányzik a Qt Multimedia modul, vagy a videó formátumát nem ismeri
-a rendszer. Linuxon telepítsd a `qml6-module-qtmultimedia` és a
-`python3-pyside6.qtmultimedia` csomagot (és a `libpulse0`-t a hanghoz).
+The Qt Multimedia module may be missing, or the system may not recognize the
+video format. On Linux, install `qml6-module-qtmultimedia` and
+`python3-pyside6.qtmultimedia`; install `libpulse0` for audio as well.
 
-### „A térkép-komponens (QtLocation) nem érhető el."
+### “The map component (QtLocation) is unavailable.”
 
-A térkép megjelenítéséhez való Qt-modul hiányzik a rendszeredről. A
-geocímkék ettől még olvashatók és törölhetők, csak a térkép nem látszik.
+The Qt module used to display maps is missing. You can still read and delete
+geotags, but the map will not appear.
 
-### „A PicasaPy nem tudta inicializálni a Google Térképet. Ellenőrizze, hogy van-e internetkapcsolat."
+### “The map could not be loaded. Please make sure that you are connected to the Internet.”
 
-A Helyek panel térképe az internetről tölti le a térképet, és most nem
-érte el. Ellenőrizd a hálózati kapcsolatot. A geocímkék ettől függetlenül
-megvannak. Lásd
-[Helyek](features/helyek.md).
+The map in the Places panel is downloaded from the internet, and the
+application could not reach it. Check your connection. Your geotags are
+unaffected. See [Places](features/helyek.md).
 
-### „A nyomtatáshoz telepítsen nyomtatót."
+### “Install a printer to print.”
 
-A gépen nincs egyetlen nyomtató sem beállítva. PDF-be ilyenkor is
-nyomtathatsz; papírra nyomtatáshoz előbb állíts be nyomtatót a rendszer
-beállításaiban. Lásd [Nyomtatás](features/nyomtatas.md).
+No printer is configured on the computer. You can still print to PDF. To
+print on paper, set up a printer in your system settings. See
+[Printing](features/nyomtatas.md).
 
-### „A klip exportálása nem sikerült"
+### “Could not export the clip”
 
-A videó kivágott szakaszát a program nem tudta fájlba menteni. Az
-eredeti videó ilyenkor sem változik. Linuxon a klip exportálása nem
-támogatott. Lásd [Nézegetés](features/nezegetes.md).
+PicasaPy could not save the selected part of the video to a file. The
+original video is unchanged. Clip export is not supported on Linux. See
+[Viewing photos](features/nezegetes.md).
 
-### „Ezeken a képeken olyan szerkesztés van, amit a PicasaPy még nem tud megjeleníteni"
+### “These photos have edits that PicasaPy cannot display yet”
 
-Egy régebbi Picasa-változat effektjét találta meg a `.picasa.ini`-ben. A
-program megőrzi, de kirajzolni nem tudja. **Ha mentesz, ez a beállítás
-véglegesen elvész** — érdemes ilyenkor inkább nem menteni, hanem
-meghagyni a képet szerkesztetlenül. Lásd
-[Régi effektek](features/effektek.md).
+The `.picasa.ini` file contains an effect from an older version of Picasa.
+PicasaPy preserves the setting but cannot render it. If you save the photo,
+the setting will be lost permanently. It may be best to leave the photo
+unedited instead. See [Older effects](features/effektek.md).
 
-### „Fájlformázási hiba miatt a fájl nem menthető."
+### “The file could not be saved because of a file-format error.”
 
-A kép formátumát a program nem tudja kiírni. Próbáld a **Fájl ▸ Mentés
-másként…** paranccsal, JPEG vagy WebP formátumban.
+PicasaPy cannot write this image format. Try **File** ▸ **Save As...** and save
+it as JPEG or WebP.
 
-**Nyers (RAW) fájlnál ez a várt válasz**: nyers fájlt a PicasaPy nem ír
-vissza — az eredeti Picasa sem tette. A szerkesztésed nem vész el: a
-mappa `.picasa.ini` fájljában megmarad, és a képet bármikor
-exportálhatod belőle JPEG-ként.
+This is expected for a RAW file: PicasaPy cannot write RAW files, just as the
+original Picasa could not. Your edits are still saved in the folder's
+`.picasa.ini` file, and you can export the photo as a JPEG at any time.
 
-### „A fájl mentése nem lehetséges. Már van ilyen nevű fájl."
+### “The file cannot be saved. A file with that name already exists.”
 
-A választott néven már létezik fájl. Adj másik nevet.
+A file with the selected name already exists. Choose another name.
 
-### „A képet nem lehet kicserélni. Próbálja újra másik fájlnévvel."
+### “The photo cannot be replaced. Try another file name.”
 
-A cél fájl épp foglalt, vagy nincs rá írási jogod.
+The destination file is in use, or you do not have permission to write to
+it.
 
-### Mentés, visszaállítás vagy a mentés visszavonása után
+### After saving, restoring, or undoing a save
 
-A **Mentés**, a **Visszaállítás** és a **Mentés visszavonása** végén a
-nyitott kép azonnal a lemezen lévő állapotot mutatja. Ha a művelet nem
-sikerült, a program **hibaablakot** ad, és megnevezi az érintett fájlt —
-nincs olyan eset, hogy némán nem történik semmi.
+After **Save**, **Revert**, or **Undo Save**, the open photo immediately
+shows the state stored on disk. If the operation fails, PicasaPy opens an
+error dialog and identifies the affected file. It does not fail silently.
 
-### Mentés közben lemezhiba
+### Disk error while saving
 
-Ha a lemez megtelt vagy csak olvasható, a program megnevezi az érintett
-fájlt. Szabadíts fel helyet, vagy ellenőrizd a mappa jogosultságait.
+If the disk is full or read-only, PicasaPy identifies the affected file.
+Free some space or check the folder's permissions.
 
-### „Nincs beilleszthető fájl a vágólapon."
+### “There are no files on the clipboard to paste.”
 
-A **Szerkesztés ▸ Beillesztés** parancsot használtad, de a vágólapon
-nincs fájl. Előbb másolj vagy vágj ki képeket — akár a PicasaPy-ban,
-akár a fájlkezelőben.
+You chose **Edit** ▸ **Paste**, but there are no files on the clipboard. Copy
+or cut photos first, either in PicasaPy or in your file manager.
 
-### „Egyetlen képen sincs ez a címke."
+### “A Folder or Album must be selected to do this.”
 
-A **Címke megjelenítése albumként…** párbeszédbe olyan címkét írtál be,
-ami egyetlen képeden sem szerepel. A címke egészben számít, tehát a
-„nyár" nem találja meg a „nyaralás"-t.
+You chose **Edit** ▸ **Paste** while files are on the clipboard, but no
+folder is selected to receive them. Select a folder in the folder list and
+paste again. Nothing is copied or moved until a folder is selected.
 
-### „A keresési eredményeket nem sikerült albumként menteni."
+### “None of your photos have this tag.”
 
-A **Keresési eredmények mentése…** parancs nem tudott albumot készíteni
-— jellemzően azért, mert időközben kiléptél a keresésből, vagy nem
-maradt találat.
+You entered a tag in the dialog for displaying a tag as an album, but none
+of your photos has that tag. Tags must match exactly: searching for “summer”
+will not find “vacation.”
 
-### „Arcadat kiírva … fájlba; … kihagyva."
+### The wallpaper image was created, but the desktop background was not set
 
-Az **Arcinformációk írása XMP-adatokba…** összegzése. A kihagyott képek
-vagy nem tartalmaznak elnevezett arcot, vagy nem sikerült melléjük írni;
-ez utóbbinál a program megnevezi az első hibát. A leggyakoribb ok az
-írásvédett mappa.
+The image was created, but PicasaPy could not access the desktop settings.
+This can happen on some Linux desktops. On Windows, the operating system
+sets the background. The message tells you where the image was saved; choose
+it manually in your system settings. See
+[Desktop wallpaper](features/hatterkep.md).
 
-### „Az arcadatot nem sikerült XMP-be írni: …"
+### No printable photo / Some photos could not be printed
 
-Egy arc elnevezése után a program a kép mellé írná az arc helyét és
-nevét, de a fájlt nem tudta megírni. **A névadás ettől érvényben marad**
-— csak a kísérőfájl hiányzik. Oldd fel a mappa írásvédettségét, és a
-mappa összes képére egyszerre pótolhatod az **Eszközök ▸ Kísérleti ▸
-Arcinformációk írása XMP-adatokba…** paranccsal.
+The first message means that no photo is selected. The second means that the
+listed files could not be read; check that they still exist.
 
-### „A kép elkészült itt: … — az asztali háttérképet viszont nem sikerült magától beállítani."
+### No face found / More than one face appears in the photo
 
-A háttérképnek szánt kép elkészült, de a program nem érte el az asztali
-környezet beállítását. Ez linuxos asztalokon fordulhat elő; Windowson a
-beállítást maga a rendszer végzi. Az üzenet megmondja, hova tette a
-képet; állítsd be kézzel a rendszer saját beállításaiban. Lásd
-[Asztali háttérkép](features/hatterkep.md).
+These messages appear in **Passport photo**, together with the question
+**Try another picture?**. A passport photo must contain exactly one face.
+Choose a photo with a single, clearly visible face. See
+[Passport photo](features/utlevelkep.md).
 
-### „Nincs nyomtatható kép." / „Ezeket a képeket nem lehetett kinyomtatni"
+### The photo could not be read / The cropped photo could not be saved
 
-Az elsőnél nincs kijelölve semmi. A másodiknál a felsorolt fájlok nem
-olvashatók — nézd meg, léteznek-e még.
+These messages are also from **Passport photo**. The first means that the
+image file could not be opened; check that it still exists and can be read.
+The second means that the crop could not be written to a temporary file,
+usually because the disk is full.
 
-### „Nem találhatók arcok" / „Úgy tűnik, több arc van a képen."
+### Select photos in the library or add them to the Photo Tray first
 
-Az **Útlevélkép** parancs üzenetei, a **Megpróbálkozik egy másik
-képpel?** kérdés alatt: a program vagy egyetlen arcot sem talált a képen,
-vagy egynél többet. Útlevélképhez pontosan egy arc kell — válassz olyan
-képet, amin egy, jól látható arc van. Részletek:
-[Útlevélkép](features/utlevelkep.md).
+You need at least one photo to create a collage or movie.
 
-### „A kép nem olvasható be." / „A kivágott kép nem menthető."
+### The collage or movie could not be created
 
-Szintén az **Útlevélkép** parancsé, **Útlevélkép** címmel. Az első azt
-jelenti, hogy a képfájlt nem sikerült megnyitni (nézd meg, létezik-e még,
-és olvasható-e). A második azt, hogy a kivágást nem sikerült ideiglenes
-fájlba kiírni — általában akkor, ha tele a lemez.
+The most common causes are that you do not have write permission for the
+destination folder or that one of the source files has disappeared. Choose
+another destination and try again.
 
-### „Előbb jelölj ki képeket a könyvtárban, vagy tedd őket a képtálcára."
+### No geotagged photos are available to export
 
-Kollázs vagy film készítéséhez legalább egy kép kell.
+None of the selected photos has a location. Use the globe filter to see
+whether any of your photos have geotags.
 
-### „A kollázs nem készült el." / „A mozgófilm nem készült el."
+### Automatic red-eye correction did not find red eyes
 
-A leggyakoribb ok, hogy a célmappába nincs írási jogod, vagy időközben
-eltűntek a felhasznált fájlok. Válassz másik célt, és próbáld újra.
+PicasaPy did not find red eyes in the photo. Select the eyes manually by
+dragging a rectangle around them in the red-eye panel.
 
-### „Nincsenek exportálható geocímkézett képek"
+### Face search or grouping failed
 
-A kijelölésben egyetlen képnek sincs helye. A földgömb-szűrővel
-megnézheted, van-e egyáltalán ilyen képed.
+The face-search dialog reports why a search or grouping operation stopped.
+The face-recognition model is installed with the application, so it is
+rarely missing. If it is missing, the dialog offers a way to download it.
+If the model file exists but PicasaPy cannot load it, the dialog reports
+that too. Details are available in the application log. If automatic face
+search cannot start in the background, the reason is written to the log as
+well.
 
-### „Az automatika nem talált vörös szemet."
+### “Syncing *N* folder(s) will continue later.”
 
-A program nem talált vörös szemet a képen. Jelöld ki kézzel: húzz keretet
-a szem köré a Vörösszem panelben.
+This is not an error. If PicasaPy is doing a lot of work with the database,
+for example searching for faces during an import, it briefly queues a
+folder refresh and retries automatically. You do not need to do anything.
+A folder refresh running in the background also waits for its turn instead
+of stopping with an error. The old `database is locked` error no longer appears.
 
-### „A keresés nem sikerült" / „A csoportosítás nem sikerült" (arcok)
+### A search failed while importing settings from Picasa
 
-Az **Eszközök ▸ Arcok keresése…** ablak írja ki, ha a keresés vagy a
-csoportosítás megállt, és megmondja az okát. Az arcfelismerő a
-programmal együtt települ, ezért ritkán hiányzik. Ha mégis, az ablakban
-megjelenik a **Modell letöltése** gomb; ha a fájl megvan, de a program
-nem tudja betölteni, ezt látod: „A modellfájl megvan, de a PicasaPy nem
-tudta betölteni." Ilyenkor a részletek a hibanaplóban vannak
-(lásd a lap alján). Ha a háttérben futó automatikus arckeresés nem tud
-elindulni, az okát szintén a hibanaplóba írja a program.
+This appears if there is a problem while PicasaPy searches for an older
+Picasa installation. The message includes the type and details of the
+error. You can still choose a folder manually to show PicasaPy where to
+look.
 
-### „… mappa szinkronizálása később folytatódik."
+### The folder is read-only or the disk is full
 
-Ez nem hiba. Ha a program egyszerre sok mindent csinál az adatbázissal —
-például importálás közben arcot keres —, egy mappa frissítése rövid időre
-várólistára kerül, és a program magától újra megpróbálja. Nincs teendőd.
-A háttérben futó mappafrissítés is kivárja a sorát, ahelyett hogy hibával
-leállna. A korábbi **database is locked** hibaüzenet ma már nem jelenik meg.
+If PicasaPy cannot write to the `.picasa.ini` file beside your photos, it
+reports the error and its cause. This can happen when changing a folder
+description or date, editing keywords, or pasting all effects.
 
-### „A keresés nem sikerült: …" (Átvétel a Picasából)
+If you see this message, the change was not written to disk. Make the folder
+writable or free some disk space, then try again.
 
-Az **Átvétel a Picasából** ablakban, a korábbi Picasa-telepítés
-keresésekor jelenik meg, ha a keresés közben hiba történt; az üzenet
-a hiba fajtáját és szövegét is kiírja. A **Kézi tallózás…** gombbal ilyenkor
-is megmutathatod a mappákat.
+### “No EXIF data is available.”
 
-### A mappa írásvédett, vagy tele a lemez
+The image file does not contain camera information. This is not an error;
+it is common with edited or downloaded photos.
 
-Ha a képek melletti `.picasa.ini` fájlba nem sikerül írni — mert a mappa
-csak olvasható, vagy nincs több hely a lemezen —, a program **kiírja a
-hibát**, és megnevezi az okát. Ez a mappa leírásánál, a mappa dátumánál,
-a kulcsszavaknál és a **Minden effekt beillesztése** parancsnál is így
-van.
+## If something still goes wrong
 
-Ha ilyen üzenetet kapsz, a változtatás **nem került ki a lemezre**:
-oldd fel a mappa írásvédettségét vagy szabadíts fel helyet, és próbáld
-újra.
+If the application does not start, check its `errorlog.txt` file. PicasaPy
+records each startup step there, so you can see how far it got. On Linux the
+file is in `~/.local/share/picasapy/`; on Windows it is in
+`%LOCALAPPDATA%\PicasaPy\`. If you moved the database, the log is in that
+location. It also records the PySide6 and Qt versions. PicasaPy does not
+yet support PySide6 6.12 or newer and displays a warning if it detects one.
 
-### „Nincs elérhető EXIF-adat."
-
-A képfájl nem tartalmaz fényképezőgép-adatokat. Ez nem hiba — sok
-szerkesztett vagy letöltött képnél előfordul.
-
-## Ha valami mégis elromlik
-
-Ha a program el sem indul, nézd meg a **hibanaplót**: az `errorlog.txt`
-fájlba a program az indulás minden lépését beírja, így látszik, meddig
-jutott. Linuxon a `~/.local/share/picasapy/` mappában, Windowson a
-`%LOCALAPPDATA%\PicasaPy\` mappában van (ha az adatbázist áthelyezted,
-akkor ott). A napló azt is kiírja, melyik PySide6- és Qt-változattal fut
-a program; a PySide6 6.12-es és újabb változatát a program még nem
-támogatja, erre külön figyelmeztet.
-
-A **Súgó ▸ Teljesítmény-monitor** panelen a **Diagnosztika mentése…**
-gombbal fájlba mentheted, mi történik a programban. Lassú indulásnál
-kapcsold be a **Súgó ▸ Tesztüzem (a következő indulást naplózza)**
-pontot, indítsd újra a programot, majd a **Napló elküldése…** paranccsal
-add tovább a naplót.
+PicasaPy also includes diagnostic and test-mode controls that can save or
+collect details about what the application is doing. If startup is slow,
+enable the option that logs the next launch, restart the application, and
+then use the log-sharing command to send the log.

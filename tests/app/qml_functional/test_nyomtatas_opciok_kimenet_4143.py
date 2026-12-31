@@ -17,7 +17,7 @@ def magyar_forditas(qt_app):
     from picasapy.app import application
 
     fordito = QTranslator(qt_app)
-    qm = Path(application.__file__).parent / "i18n" / "picasapy_hu.qm"
+    qm = Path(application.__file__).parent / "i18n" / "picasapy_en.qm"
     assert fordito.load(str(qm)), f"a magyar fordítás nem tölthető be: {qm}"
     assert qt_app.installTranslator(fordito)
     yield
@@ -161,7 +161,7 @@ class TestNyomtatasOpcioKimenet:
         assert panel.property("visible") is True
 
         felirat = _child(panel, "printOptionCaptionLabel")
-        assert felirat.property("text") == "Képfeliratok"
+        assert felirat.property("text") == "Captions"
         szinvalaszto = _child(panel, "printOptionTextPickerPanel")
         assert szinvalaszto.property("visible") is False
 

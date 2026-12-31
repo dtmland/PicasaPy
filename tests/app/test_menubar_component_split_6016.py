@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 _QML = Path(__file__).resolve().parents[2] / "src/picasapy/app/qml/PicasaPy"
-_TS = Path(__file__).resolve().parents[2] / "src/picasapy/app/i18n/picasapy_hu.ts"
+_TS = Path(__file__).resolve().parents[2] / "src/picasapy/app/i18n/picasapy_en.ts"
 _MENU_COMPONENTS = (
     "PicasaFileMenu",
     "PicasaEditMenu",

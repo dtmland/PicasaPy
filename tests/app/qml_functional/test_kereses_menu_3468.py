@@ -21,7 +21,7 @@ from PySide6.QtCore import Q_ARG, QMetaObject, QObject, Qt, QTranslator
 
 _QM = (
     Path(__file__).resolve().parents[3]
-    / "src" / "picasapy" / "app" / "i18n" / "picasapy_hu.qm"
+    / "src" / "picasapy" / "app" / "i18n" / "picasapy_en.qm"
 )
 
 

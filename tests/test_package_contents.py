@@ -160,7 +160,7 @@ class TestStaleBuildArtifacts:
 
 class TestIntentionalExclusions:
     def test_the_translation_source_is_excluded_with_a_reason(self):
-        reason = is_intentionally_excluded("picasapy/app/i18n/picasapy_hu.ts")
+        reason = is_intentionally_excluded("picasapy/app/i18n/picasapy_en.ts")
 
         assert reason, "a .ts fordítási forrás kivétele indoklás nélkül maradt"
 

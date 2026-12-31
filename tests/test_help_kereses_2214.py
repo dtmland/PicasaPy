@@ -1,9 +1,6 @@
-"""#2214 — a súgó keresője fejezetenként EGY sort adjon.
+"""#2214 — the help search returns one result per chapter.
 
-A felhasználó képernyőképe: az „effekt" keresésre a lista háromszor
-„PicasaPy súgó", háromszor „Mi változott?", ötször „Csoportos szerkesztés
-és az effektus-vágól…", négyszer „Effektek listája". A sorok
-megkülönböztethetetlenek voltak, mert:
+The result rows used to be indistinguishable because:
 
 * a `kereses()` fejezetenként MINDEN előfordulásra külön találatot adott,
 * de a `cim` mindegyiknél ugyanaz — a fejezet első `#` címsora,
@@ -29,7 +26,7 @@ class TestEgyFejezetEgySor:
 
     def test_a_cimek_sem_ismetlodnek(self):
         """A felhasználó a CÍMET látja — az sem lehet duplán."""
-        talalatok = kereses("kép")
+        talalatok = kereses("photo")
         cimek = [t["cim"] for t in talalatok]
         assert len(cimek) == len(set(cimek))
 
@@ -61,8 +58,8 @@ class TestARekeszLatszik:
             assert t["reszlet"].strip(), "üres részlet"
 
     def test_a_reszlet_TARTALMAZZA_a_keresett_szot(self):
-        for t in kereses("effekt"):
-            assert "effekt" in t["reszlet"].casefold()
+        for t in kereses("effect"):
+            assert "effect" in t["reszlet"].casefold()
 
 
 class TestAKorlatAFejezeteketSzamolja:

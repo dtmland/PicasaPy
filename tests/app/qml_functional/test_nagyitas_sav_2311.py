@@ -47,7 +47,7 @@ _NEZO = (
     Path(app_csomag.__file__).parent / "qml" / "PicasaPy" / "PhotoViewer.qml"
 ).read_text(encoding="utf-8")
 _TS = (
-    Path(app_csomag.__file__).parent / "i18n" / "picasapy_hu.ts"
+    Path(app_csomag.__file__).parent / "i18n" / "picasapy_en.ts"
 ).read_text(encoding="utf-8")
 
 GOMB_SZELES = 37

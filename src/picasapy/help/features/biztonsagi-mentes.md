@@ -1,266 +1,253 @@
-# Képek biztonsági mentése
+# Backing up photos
 
-A PicasaPy át tudja másolni a fotóidat egy másik meghajtóra vagy egy
-hálózati megosztásra. A másolás **nem mozdítja el** az eredetiket, és nem
-is módosítja őket.
+PicasaPy can copy your photos to another drive or a network share. It does
+not move or change the originals.
 
-Indítás: **Eszközök ▸ Képek biztonsági mentése…**
+Start with **Tools** ▸ **Back Up Pictures...**.
 
-A mentés **nem külön ablakban** nyílik, hanem a **könyvtár alján**
-kicsúszó panelen — ugyanott, ahol az [Ajándék CD](ajandek-cd.md) is
-dolgozik. A kettő **egyszerre nem lehet nyitva**: ha az egyiket
-megnyitod, a másik becsukódik. A panel nyitva tartása mellett a könyvtár
-használható marad.
+The backup does not open in a separate window. It appears in a panel that
+slides up from the bottom of the library, in the same place as
+[Create a Gift CD](ajandek-cd.md). The two panels cannot be open at the
+same time; opening one closes the other. You can continue using the library
+while the panel is open.
 
-Amíg a mentés vagy az Ajándék CD panelje nyitva van, illetve amíg a
-másolás fut, az **Eszközök ▸ Képek biztonsági mentése…** menüpont
-szürke.
+While the backup or Gift CD panel is open, or while a copy is running,
+the **Back Up Pictures...** menu item is greyed out.
 
-## Mit ment el
+## What is included
 
-A mentés a **figyelt mappáid** teljes tartalmát veszi alapul — ugyanazokat
-a mappákat, amiket a [Mappakezelőben](mappakezelo.md) állítottál be. Nem
-a kijelölésed és nem az éppen látott mappa számít. Hogy ezekből mi kerül
-át, azt a készlet fájlszűrője, illetve a mappák pipája dönti el — lásd
-lentebb.
+The backup starts with the full contents of your watched folders - the
+folders configured in [Folder Manager](mappakezelo.md). It does not depend
+on your selection or the folder currently displayed. The set's file filter
+and the folder checkboxes decide what is copied; see below.
 
-## A mentés-készlet
+## Backup sets
 
-A mentés egy **készlethez** tartozik. A készlet megjegyzi, hova mentett és
-mit mentett már el, így a következő futás **csak az újat és a
-megváltozottat** másolja át. Egy nagy fotótár első mentése így hosszú, a
-másodiktól kezdve viszont gyors. Megváltozottnak számít az a kép is,
-amelynek a legutóbbi mentés óta a feliratát, a csillagát vagy más
-adatát szerkesztetted: ezt a következő mentés újra elviszi.
+Each backup belongs to a set. The set remembers where it saved files and
+which files were already copied, so the next run copies only new or changed
+files. The first backup of a large library can take a while; later runs are
+faster. A photo also counts as changed when you edited its caption,
+star, or other information since the last backup; the next backup copies
+it again.
 
-Több készletet is létrehozhatsz — például egy teljeset a külső
-merevlemezre, és egy szűkebbet egy hálózati mappába.
+You can create several sets, for example, a full backup to an external hard
+drive and a smaller one to a network folder.
 
-A panel **két lépésre** oszlik. A bal oldali, **Készlet létrehozása vagy
-egy meglévő használata** keretben választod ki a készletet, a jobb
-oldali, **Mappák és albumok kijelölése biztonsági másolat készítéséhez**
-keretben pedig azt, mi menjen át.
+The panel has two steps. In **Create a Set or use an existing one** on the
+left, choose a set. In **Choose folders & albums to back up** on the right,
+choose what to include.
 
-Amikor a mentést **először** nyitod meg, a program magától létrehoz egy
-**Saját mentési készlet** nevű, CD-re vagy DVD-re mentő készletet, és ki
-is választja. Később a panel mindig az utoljára használt készlettel
-nyílik meg.
+The first time you open the backup, PicasaPy creates a CD or DVD set
+named **My Backup Set** and selects it. Later, the panel opens with the
+set you used last.
 
-A készletet **legördülő listából** választod; alatta az **Új készlet…**,
-a **Készlet módosítása…** és a **Készlet törlése** gomb áll. A
-legördülő nem látszik, amíg egyetlen készlet sincs, a **Készlet törlése**
-pedig addig nem, amíg csak egy van — az utolsó készletet nem lehet
-törölni, csak módosítani.
+Choose a set from the dropdown. Below it are **New Set...**, **Edit Set...**,
+and **Delete Set**. The dropdown is hidden until you have at least one set.
+**Delete Set** is hidden when only one set remains; you cannot delete the
+last set, but you can edit it.
 
-A panel alján egy sor mutatja, **hova** ment a kiválasztott készlet, és
-**mikor futott utoljára** — ha még nem futott, a célhely után „még nem
-futott" áll. Másolás közben ugyanitt jelenik meg a haladás.
+At the bottom of the panel, a line shows where the selected set was saved
+and when it last ran. If it has not run yet, the status says so after the
+destination. Progress appears in the same place while files are being
+copied.
 
-## Új készlet
+## Creating a set
 
-Az **Új készlet…** gombbal négy dolgot adsz meg:
+Choose **New Set...** and enter four values:
 
-- **Név:** - a készlet neve, amit a listában látsz majd. A mező üresen
-  indul.
-- **Mentés típusa:** - ez dönti el, **milyen** a mentés kimenete:
-  - **Mentés CD-re vagy DVD-re** - a képek **lemezkép-fájlba** kerülnek.
-    Ez az alapértelmezés;
-  - **Lemezről lemezre mentés (külső és hálózati meghajtókhoz)** - a
-    képek egy **mappába** másolódnak.
-- **Mentés ide:** - a célmappa, amelyet a **Kiválasztás...** gombbal
-  választasz ki. Ez csak a lemezről lemezre mentésnél állítható: a
-  CD/DVD-típusnál a program adja a helyet, és mutatja is a mezőben (a
-  Képek mappádon belül a *Picasa biztonsági másolat ▸ ISO-k* mappa).
-- **Fájlok:** - mi kerüljön át:
-  - **Minden fájltípus** - fotók, RAW-fájlok és videók;
-  - **Minden kép (videók nélkül)**;
-  - **Csak JPEG-ek fényképezőgép-adatokkal** - azok a JPEG-ek, amikben
-    benne van a fényképezőgép neve. Ezzel a képernyőképek és a letöltött
-    képek kimaradnak a mentésből.
+- **Name:** the name shown in the list. The field starts empty.
+- **Backup type:** determines the output:
+  - **CD or DVD backup** creates disc-image files. This is the default.
+  - **Disk-to-disk backup (for external and network drives)** copies the
+    photos into a folder.
+- **Save to:** the destination folder. Use **Choose...** to select it.
+  This field can be changed only for disk-to-disk backups. For CD or DVD
+  backups, PicasaPy chooses the location and shows it in the field: the
+  `Picasa Backup\ISOs` folder inside your Pictures folder.
+- **Files:** selects what to include:
+  - **All file types** - photos, RAW files, and videos.
+  - **All pictures (no movies)**.
+  - **Only JPEGs with camera data** - JPEG files that contain the camera's
+    name. Screenshots and downloaded pictures are left out.
 
-A készlet-űrlap **külön felugró ablakban** nyílik, **Új mentési
-készlet** címmel; a **Létrehozás** gomb zárja le, a **Mégse** elveti. A
-**Létrehozás** gomb szürke, amíg a név üres, vagy ha már van ilyen nevű
-készlet. CD/DVD-típusnál tehát elég beírni a nevet; lemezről lemezre
-mentésnél a célmappát is meg kell adnod. Ha a program nem fogadja el a
-készletet, az űrlap **nyitva marad**, a beírt adatok megmaradnak, és a
-hiba oka ott olvasható.
+The set form opens in a separate window titled **New Backup Set**.
+Choose **Create** to save it or **Cancel** to discard it. **Create** is
+disabled while the name is empty or when a set with that name already
+exists. For a CD or DVD set, entering a name is enough; for a
+disk-to-disk set, you also need a destination folder. If PicasaPy cannot
+accept the set, the form stays open, keeps your entries, and displays
+the reason.
 
-A **Készlet módosítása…** ugyanezeket a mezőket nyitja meg egy meglévő
-készleten. Ilyenkor az ablak címe **Mentési készlet szerkesztése**, a
-záró gomb pedig **Módosítás**. A mentés típusa szerkesztéskor nem
-változtatható, a gombjai szürkék.
+**Edit Set...** opens the same fields for an existing set. The window is
+titled **Edit Backup Set**, and its closing button is **Change**. The
+backup type cannot be changed while editing; its options are greyed out.
 
-A **Készlet törlése** rákérdez, és a kérdésben **a készlet nevét is
-kiírja**; **a már elmentett fájlokat nem bántja**, csak a nyilvántartást
-szünteti meg.
+**Delete Set** asks for confirmation and includes the set's name. It does
+not delete files already saved; it removes only the set's record.
 
-## Melyik mappa menjen át
+## Choosing folders to include
 
-Amíg a mentés-panel nyitva van, **az egész könyvtár átáll mentés-módba**,
-és csak azt mutatja, ami még nincs elmentve:
+While the backup panel is open, the whole library switches to backup mode
+and shows only files that have not been backed up yet:
 
-- a **bal hasáb** azokra a mappákra szűkül, amelyekből még nem mentetted
-  el mindent — a már teljesen elmentett mappa nem látszik. Ez a lapos
-  mappalistára és a fanézetre egyaránt áll; a fán a mentetlen mappák a
-  **szülőmappáikkal együtt**, kinyitva jelennek meg, hogy lásd, hol
-  vannak. A panel bezárása után a fa ugyanúgy áll, ahogy előtte;
-- a **képrács** is csak a **még el nem mentett fájlokat** mutatja. Egy
-  félig elmentett mappából tehát csak az újak és a megváltozottak
-  látszanak. A panel bezárásakor a rács visszaáll, oda is, ahol előtte
-  álltál.
+- The left pane is limited to folders that still contain files to copy.
+  A folder that is fully backed up is hidden. This works in both flat and
+  tree views. In tree view, unbacked folders appear expanded together with
+  their parent folders so you can see where they are. Closing the panel
+  restores the previous tree state.
+- The photo grid also shows only files that have not been backed up yet.
+  In a partially backed-up folder, only new and changed files appear.
+  Closing the panel restores the previous grid and scroll position.
 
-A panel maga is kiírja, mi történik: „A PicasaPy most azokat a fájlokat
-jeleníti meg, amelyekről korábban nem készült biztonsági másolat."
+The panel explains that PicasaPy is showing files that have not previously
+been backed up.
 
-A bal hasábon minden megjelenő mappa előtt **pipa** áll. **Alapból egy
-sincs bepipálva** — neked kell megjelölni, mi menjen át:
+Each folder shown in the left pane has a checkbox. None are checked by
+default, so choose what to include:
 
-- kattints a mappák pipájára egyenként, vagy
-- a panel **Az összes kijelölése** gombjával jelöld be mindet — az **Az
-  összes kijelölés megszüntetése** pedig mindet leveszi.
+- check folders one at a time, or
+- choose **Select All** to check every folder. **Select None** clears all
+  the checkboxes.
 
-Amíg egy pipa sincs, a **Biztonsági mentés**/**Írás** gomb szürke.
+Until at least one folder is checked, the **Backup** or **Burn** button is
+disabled.
 
-A lista **a háttérben készül el**, mert a program végigolvassa a
-gyűjteményt; amíg számol, **Számítás…** áll a helyén. Készletváltáskor
-egyszer újraszámol. Nagy gyűjteménynél ez eltarthat egy ideig, de a
-program közben használható marad.
+The list is prepared in the background while PicasaPy reads the library.
+Until it is ready, **Calculating…** appears in its place. Changing sets
+starts a new calculation. Large libraries can take a while to process, but
+you can keep using the application.
 
-Két eset, amikor a hasábon a mappák helyén egy mondat áll:
+Two messages can appear in place of the folder list:
 
-- **Készlet létrehozása vagy egy meglévő használata** — még nem
-  választottál készletet, tehát nincs mihez hasonlítani;
-- **A készlet valamennyi fájljáról készült biztonsági másolat** — ebben a
-  készletben már minden el van mentve, nincs mit átvinni. Ugyanez a
-  mondat a képrács helyén is megjelenik.
+- **Create a Set or use an existing one** - no set is selected yet, so
+  PicasaPy has nothing to compare against.
+- **All Files are backed up in this set** - every file in the set is already
+  backed up, so there is nothing to copy. The same message appears in the
+  photo grid.
 
-## A mentés futtatása
+## Running a backup
 
-Válaszd ki a készletet, pipáld be a mappákat, majd kattints a gombra.
+Choose a set, check the folders, and then choose the button.
 
-A gomb felirata **Biztonsági mentés**, ha van kiválasztott készlet;
-mappába mentésnél is ez indítja a másolást.
+The button says **Backup** when a set is selected. It starts the copy even
+for a folder-based backup.
 
-A program először **megszámolja**, hány fájl menne át, és ezt kiírja.
-Másolás előtt azt is ellenőrzi, van-e elég szabad hely a célon. Ha nem
-fér el, bele sem kezd a másolásba, hanem szól.
-Mappába mentésnél azt is odaírja, **hány CD-re vagy DVD-re férne** ennyi
-adat; lemezkép-mentésnél a „*N* fájl írása lemezképbe…" üzenet jön.
+PicasaPy first counts how many files will be copied and displays the total.
+Before copying, it also checks that the destination has enough free
+space. If the files do not fit, it does not start copying and tells you
+instead.
+For folder backups, it also estimates how many CDs or DVDs the data would
+fill. For disc-image backups, it displays a message that files are being
+written to an image.
 
-Másolás közben a panelen **haladásjelző csík** fut, az üzenetben pedig a
-„Másolás (12/340) fájl" alakú számláló mutatja, hol tart. A program
-közben **használható marad**: a másolás a háttérben megy. A végén
-megmondja, hány fájl ment át. A záró üzenet mindig ugyanaz — **A mentés
-elkészült** —, akkor is, ha nem volt mit átmásolni.
+During the copy, a progress bar appears in the panel, and a counter such as
+“Copying (12/340) files” shows how far it has got. PicasaPy remains usable;
+the copy runs in the background. When it finishes, the application reports
+how many files were copied. The final message is **Backup Complete**, even
+if there was nothing to copy.
 
-Ha egy fájl korábbi mentett példánya írásvédett, a program azt is
-felülírja a módosult képpel, ahogy az eredeti Picasa. Ha egy fájl
-mentése mégsem sikerül, az a naplóba kerül, és a mentés a többi fájllal
-folytatódik.
+If an earlier backed-up copy of a file is read-only, PicasaPy still
+replaces it with the changed photo, as the original Picasa does. If
+saving a file fails, the failure is written to the log and the backup
+continues with the other files.
 
-### Megszakítás
+### Stopping a backup
 
-Amíg a másolás tart, a panel jobb szélén megjelenik a **Megszakítás**
-gomb (az indító gomb ilyenkor szürke). Erre kattintva a program az éppen
-futó fájl után abbahagyja.
+While a copy is running, a **Stop** button appears at the right edge of the
+panel and the start button is disabled. If you choose **Stop**, PicasaPy
+finishes the current file and then stops.
 
-**A megszakítás nem veszít el munkát:** a már átmásolt fájlok bekerülnek
-a nyilvántartásba, tehát a következő futás pontosan a hiányzókkal
-folytatja.
+Stopping does not lose work. Files already copied are recorded, so the next
+run continues with the ones that are still missing.
 
-Csak a **sikeresen** átmásolt fájl kerül a nyilvántartásba. Ha a mentés
-magától szakad félbe — például megtelik a cél, vagy megszűnik a hálózati
-kapcsolat —, a következő futás ugyanígy pótolja a hiányzót.
+Only successfully copied files are recorded. If the backup stops on its
+own - for example, because the destination is full or the network
+connection is lost - the next run will copy the missing files.
 
-## Mappába vagy lemezképbe
+## Folder or disc image
 
-Hogy mappa vagy lemezkép lesz a kimenet, **a készlet típusa** dönti el:
+The backup set's type determines the output:
 
-- **lemezről lemezre** típusnál a képek a megadott célmappába
-  másolódnak: külső meghajtó, pendrive vagy hálózati megosztás;
-- **CD/DVD**-típusnál lemezkép-fájlok készülnek. Ilyenkor a **Lemezre
-  írás** gomb mellett megjelenik egy választó, amiben az dönthető el,
-  hogy **CD-lemezképbe (ISO)** vagy **DVD-lemezképbe (ISO)** menjen a
-  mentés — ez a darabok méretét szabja meg. A választó csak ennél a
-  típusnál látszik.
+- A disk-to-disk set copies photos to the destination folder, which can be
+  on an external drive, USB drive, or network share.
+- A CD or DVD set creates disc-image files. A selector appears beside
+  **Burn Disc**, letting you choose **To CD image (ISO)** or
+  **To DVD image (ISO)**. This determines the size of each image. The
+  selector appears only for this type of set.
 
-Ha a gyűjtemény nem fér el egy lemezen, **több, sorszámozott lemezkép**
-készül (`picasapy-mentes-01.iso`, `-02.iso` és így tovább), pontosan
-akkora darabokban, amekkora egy valódi lemezre ráfér. Minden lemezképen
-ott vannak a képek a saját mappaszerkezetükben, mellettük a
-`.picasa.ini` fájlok, a gyökérben pedig a `files.txt` lista — a mentés
-tehát a PicasaPy nélkül is olvasható.
+If the library does not fit on one disc, PicasaPy creates several numbered
+images, such as `picasapy-backup-01.iso`, `-02.iso`, and so on. Each image
+is sized to fit on a physical disc. It contains photos in their original
+folder structure, their `.picasa.ini` files, and a `files.txt` list in the
+root, so you can browse the backup without PicasaPy.
 
-A lemezkép **felcsatolható**, és bármelyik lemezíró programmal lemezre
-írható. **A PicasaPy maga nem ír lemezt.**
+You can mount an image or burn it with any disc-writing application.
+PicasaPy does not burn discs itself.
 
-A végén ezt írja ki: „Kész: *N* fájl, *M* lemezképen."
+At the end, PicasaPy reports how many files were saved and how many disc
+images were created.
 
-## Visszaállítás a mentésből
+## Restoring a backup
 
-A mentésből a képeket a programon belül is visszaállíthatod — például egy
-új gépen, vagy ha az eredetik elvesztek. A mentés-panel jobb szélén, a
-**Mégse** gomb mellett áll a **Visszaállítás...** gomb. Másolás közben nem
-látszik, a készlet kiválasztásától pedig nem függ.
+You can restore photos from a backup inside PicasaPy, for example, on a new
+computer or after losing the originals. The **Restore...** button appears
+at the right of the backup panel, beside **Cancel**. It is hidden while a
+copy is running and is available whether or not a set is selected.
 
-A gomb a **Mentés visszaállítása** ablakot nyitja meg:
+The button opens **Restore Backup**:
 
-1. Az első mezőbe írd be a mentés helyét, vagy válaszd ki:
-   - a **Mappa...** gombbal egy mentési mappát (amilyet a lemezről lemezre
-     mentés készít);
-   - a **Lemezkép...** gombbal a lemezkép-készlet **első** fájlját
-     (`.iso`). Ha a készlet több sorszámozott lemezképből áll
-     (`picasapy-mentes-01.iso`, `-02.iso` és így tovább), a program az
-     azonos nevű, sorszámozott társakat is megnyitja, és az összesből
-     visszaállít.
-2. A **Visszaállítás ide:** mezőbe írd be a célmappát, vagy a **Kiválasztás...**
-   gombbal válaszd ki. Ha a mappa még nincs meg, a program létrehozza.
-3. Kattints a **Visszaállítás** gombra. A **Mégse** bezárja az ablakot;
-   amíg a visszaállítás fut, mindkét gomb szürke.
+1. Enter or select the backup location in the first field:
+   - **Folder...** selects a backup folder, as created by a disk-to-disk
+     backup.
+   - **Disc image...** selects the first `.iso` file in a disc-image set.
+     If the set contains numbered images such as
+     `picasapy-backup-01.iso`, `-02.iso`, and so on, PicasaPy finds the
+     matching files and restores from all of them.
+2. Enter the destination folder in **Restore to:**, or choose **Choose...**
+   to browse for it. PicasaPy creates the folder if it does not exist.
+3. Choose **Restore**. **Cancel** closes the window. Both buttons are
+   disabled while the restore is running.
 
-A program csak a **fényképeket és a RAW-fájlokat** állítja vissza, és
-mindegyik mellé viszi a mappája `.picasa.ini` fájlját is, így a címkék,
-a csillagok és a szerkesztések is megmaradnak. A videókat nem. A képek az
-**eredeti mappaszerkezetükben** kerülnek a célmappába.
+PicasaPy restores photos and RAW files, not videos. It also restores each
+folder's `.picasa.ini` file, preserving tags, stars, and edits. Files are
+placed in their original folder structure.
 
-**Meglévő fájlt nem ír felül.** Ha a célmappában már van egy ugyanolyan
-nevű fájl a helyén, azt kihagyja, és érintetlenül hagyja. Ezért nyugodtan
-visszaállíthatsz olyan mappába is, ahol már vannak képek: csak a hiányzók
-kerülnek oda. A képeket **csak a célmappába** másolja. Ha látni akarod őket a
-könyvtárban, vedd fel a célmappát figyelt mappának (lásd
-[Mappakezelő](mappakezelo.md)).
+PicasaPy does not overwrite an existing file. If the destination already
+contains a file with the same name, that file is skipped and left untouched.
+You can safely restore into a folder that already contains photos; only
+missing files are copied. Files are copied only to the destination folder.
+To see them in the library, add that folder to Folder Manager's watched
+folders; see [Folder Manager](mappakezelo.md).
 
-Ha a program végzett, az ablak bezárul, és a panelen ez áll: „Visszaállított
-fájlok: *N*; már létező fájlok kihagyva: *M*."
+When the restore finishes, the window closes and the panel reports how many
+files were restored and how many existing files were skipped.
 
-A visszaállítás a háttérben fut, a program közben használható marad.
+Restoring runs in the background, so you can keep using PicasaPy.
 
-Ha valami nem sikerül, a hiba **pirosan az ablakban** jelenik meg, az ablak
-pedig nyitva marad, hogy javíthass:
+If something goes wrong, the error appears in red and the window stays open
+so you can fix it:
 
-- „Válassza ki a mentés forrását és a visszaállítási mappát." — valamelyik
-  mező üres;
-- „A mentés nem állítható vissza: …" — a mondat végén az ok áll, például
-  hogy a kiválasztott mappa vagy lemezkép nem mentés, vagy hogy a mentésben
-  nem található visszaállítható kép.
+- “Select both a backup source and a restore folder.” - one of the fields
+  is empty.
+- “The backup could not be restored: ...” - the explanation identifies the
+  problem, such as the selected folder or disc image not being a backup, or
+  the backup containing no restorable photos.
 
-Az eredeti Picasa mentéseit is felismeri: az általa írt mappából vagy
-lemezképből ugyanígy visszaállíthatsz.
+PicasaPy also recognizes backups made by the original Picasa. You can
+restore from its folders or disc images in the same way.
 
-## Mi kerül a célmappába
+## What goes into the destination
 
-- A képek, az eredeti **mappaszerkezetet megtartva**.
-- A képek mellé a `.picasa.ini` fájlok is. Így a mentés önmagában teljes
-  értékű archívum: a címkék, a csillagok és a szerkesztések a képekkel
-  együtt maradnak meg.
-- A cél gyökerében egy `files.txt` nevű lista arról, mi került át:
-  soronként az útvonal, a méret és a módosítás ideje. Ezt bármilyen
-  szövegszerkesztővel meg tudod nézni, a PicasaPy nélkül is.
+- Photos in their original folder structure.
+- A `.picasa.ini` file beside each folder's photos, preserving tags, stars,
+  and edits. The backup is a complete archive on its own.
+- A `files.txt` list in the destination root, with one line per copied
+  file showing its path, size, and modification time. You can read it in
+  any text editor without PicasaPy.
 
-## Ami nincs benne
+## What is not included
 
-Az eredeti Picasa maga írta meg a CD-t vagy a DVD-t. A PicasaPy **nem ír
-lemezt**: a kimenete mappa vagy lemezkép-fájl. A lemezt ebből egy
-tetszőleges lemezíró programmal készíted el. A mentésből a képeket viszont
-a PicasaPy vissza is tudja állítani — lásd fentebb.
+The original Picasa could burn CDs and DVDs. PicasaPy does not burn discs;
+it creates a folder or disc-image file, which you can burn with any disc
+writing application. PicasaPy can restore photos from the backup; see
+above.

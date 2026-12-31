@@ -44,11 +44,11 @@ PENDING_LANGUAGE_KEY = "general/language_pending"
 #: Az alapértelmezett nyelv. A felhasználó kifejezett kérése (#333).
 DEFAULT_LANGUAGE = "en"
 
-#: A 41 választható nyelv a Picasa langnames.xml sorrendjében. Az en a
+#: A 40 választható nyelv a Picasa langnames.xml sorrendjében. Az en a
 #: Lang::enUS, az enUK pedig a Lang::enUK kódot jelöli.
 SUPPORTED_LANGUAGES: tuple[str, ...] = (
     "ar", "fa", "iw", "id", "ca", "da", "de", "enUK", "en", "es", "fr",
-    "hr", "it", "lv", "lt", "hu", "nl", "no", "pl", "pt", "pt-BR", "ro",
+    "hr", "it", "lv", "lt", "nl", "no", "pl", "pt", "pt-BR", "ro",
     "sk", "sl", "fi", "sv", "fil", "vi", "tr", "cs", "el", "ru", "sr",
     "uk", "bg", "hi", "th", "zh-CN", "zh-TW", "ja", "ko",
 )
@@ -73,7 +73,6 @@ OWN_LANGUAGE_NAMES: dict[str, str] = {
     "it": "Italiano",
     "lv": "Latviešu",
     "lt": "Lietuvių",
-    "hu": "Magyar",
     "nl": "Nederlands",
     "no": "Norsk",
     "pl": "Polski",
@@ -109,7 +108,7 @@ def coerce_language(value) -> str:
     """A mentett/kapott érték nyelvkóddá alakítása, ismeretlennél az
     alapértelmezéssel.
 
-    A nyelvi VÁLTOZATOKAT felismeri (`hu_HU` → `hu`), mert a `QLocale.name()`
+    A nyelvi VÁLTOZATOKAT felismeri (`pt_BR` → `pt-BR`), mert a `QLocale.name()`
     ilyen alakot ad — így a korábbi, rendszer-nyelvből mentett érték is
     értelmes marad.
     """

@@ -1,244 +1,208 @@
-# Mozgófilm
+# Movies
 
-A mozgófilm a kijelölt képekből készít videót: a képek egymás után,
-megadott ideig látszanak.
+A movie is a video made from selected photos. Each photo appears in
+sequence for a set amount of time.
 
-## Indítás
+## Start a movie
 
-Jelöld ki a képeket, majd:
+Select photos, then choose **Create** ▸ **Movie** ▸ **From
+Selection...** or use the **Movie** button in the photo tray.
 
-- **Létrehozás ▸ Mozgófilm ▸ Kijelölésből...**, vagy
-- a képtálca **Mozgófilm** gombja, vagy
-- a képrács mappafejlécében a kollázs-gomb mellett álló filmgomb
-  (*Mozgófilmes prezentáció létrehozása*). Ha a fejléc mappájában
-  legalább két kép ki van jelölve, csak a kijelöltekkel nyitja meg a
-  Mozgófilmkészítés lapot; ha egy vagy egy sem, **a mappa összes
-  képével**. A személyalbum fejlécében nincs ilyen gomb, ott a
-  saját filmgombok állnak.
+A movie-presentation command beside the collage control in a folder
+header opens Movie Maker with only the selected photos when at least
+two photos in that folder are selected; with one or none selected, it
+uses every photo from the folder. It is not shown in a People album, which has its own
+movie controls.
 
-A **Létrehozás ▸ Mozgófilm ▸ A kijelölésben lévő arcokból…**, az
-**Az Emberek albumból…** (ehhez nem kell kijelölés) és a személyalbum
-fejlécének filmgombjai szintén ezt nyitják - lásd
-[Emberek](emberek.md).
+Commands to create a movie from faces in the selection or from People
+albums, and the movie buttons in a People album header, also open the
+movie editor. See [People and faces](emberek.md).
 
-## A Mozgófilmkészítés lap
+## Movie Maker
 
-A filmkészítő nem külön ablakban, hanem a főablakban, a **Könyvtár**
-melletti saját lapon nyílik meg (**Mozgófilmkészítés**), ahogy a
-kollázs is. A lapok között a fülekkel váltasz, a lapot a fülén lévő
-**×** zárja be.
+Movie Maker opens on its own tab in the main window, beside the
+library, like the collage editor. Use the tabs to switch views; click
+the `×` on a tab to close it.
 
-- **Bal oldalt** a beállítások hasábja áll, három füllel: **Mozgófilm**,
-  **Dia** és **Klipek (N)** (a zárójelben a film képeinek száma). A hasáb
-  alján a **Bezárás** és a **Mozgófilm létrehozása** gomb áll.
-- **Jobbra** az előnézet: sötétszürke mezőben a fekete filmkocka.
-- **Alul**, a lap teljes szélességében a lejátszósor, alatta a
-  filmcsík a film képeivel.
+- The left settings column has tabs for **Movie**, **Slide**, and a
+  clips view that shows the number of items in the movie. At the bottom
+  are **Close** and **Create Movie**.
+- The preview is on the right, with a black film frame on a dark gray
+  background.
+- A playback bar runs along the bottom, above the filmstrip.
 
-## A Mozgófilm fül
+## Movie settings
 
-A fül tetején az áll, hány kép van kijelölve („N kép kijelölve."). Alatta:
+The top of the tab shows how many photos are selected.
 
-- **Méretek** — a film felbontása: 320 × 240, 640 × 480, 800 × 600,
-  1024 × 768, 1600 × 1200, 1280 × 720 (720p) vagy 1920 × 1080 (1080p).
-  Alapból 640 × 480; amit választasz, a következő filmnél is az marad.
-  (Az arcokból készülő filmnél az alap 1024 × 768, és ezt a program nem
-  jegyzi meg.)
-- **Képváltási stílus** — az átmenet két kép között: **Kivágás** (éles
-  váltás), **Szétoszlás**, **Szétoszlás feketén át** / **fehéren át**,
-  **Törlés** (a kép beúszik: balra, jobbra, felülről, alulról és
-  átlósan), **Tolás**, **Kör**, **Pásztázás és nagyítás**, **Pásztázás
-  és nagyítás - arc**, **Gyorsítás** és **Négyszög**. Alapból a
-  **Szétoszlás** áll; amit választasz, azt a program megjegyzi a
-  következő filmre is.
-- **Átfedés** — mennyire csúsznak egymásba az átmenetnél a képek
-  (másodpercben); legfeljebb a dia idejének 90%-a.
-- **Dia időtartama:** mennyi ideig látszik egy kép. 1 és 300
-  másodperc között állítható, fél másodperces lépésekben; az
-  alapértelmezés 4,0 másodperc, ahogy az eredeti Picasában. Amit
-  beállítasz, azt a program megjegyzi a következő filmre is.
-- **Célfájl:** — **nem kötelező**. Ha üresen hagyod, a program maga
-  dönti el, hova és milyen néven mentse (lásd lentebb). A **Tallózás…**
-  gombbal viszont te is megadhatod a helyét. A kimenet MP4-videó.
-- **Hangsáv:** — a film zenéje. Amíg nincs, **Nincs** áll mellette. A
-  **Betöltés…** gombbal választasz hangfájlt, a **Törlés** leveszi. Ha a képek egy mappából jönnek, és a
-  mappához zenét adtál meg (lásd [Mappakezelő](mappakezelo.md)), az lesz
-  alapból a hangsáv. Ugyanígy, ha egy albumból készítesz filmet, és az
-  albumhoz be van állítva zene (az **Album tulajdonságai** ablak **Zene:** mezőjében), az album
-  zenéje lesz az alap, feltéve hogy a fájl megvan. A **Törlés** ezt is
-  leveszi. A **Beállítások**
-  listából dönthetsz, mi legyen, ha a zene és a képek hossza nem
-  egyezik: **Hangfájl csonkolása**, **Fotók hozzáillesztése a hanghoz**
-  vagy **Fotók ismétlése a zene végéig**. Hangsáv nélkül a **Törlés** és
-  ez a lista szürke.
-- Jelölők: **Képfeliratok megjelenítése** és **Dátumok megjelenítése**
-  (a kép alján látszik a felirat, illetve a felvétel dátuma — feliratnak a
-  képhez a PicasaPy-ban írt képfelirat kerül, és csak ha az üres, akkor a
-  fájlba más program által írt leírás),
-  **Teljes képkockás fotó körbevágása** (a kép kitölti a kockát, a széle
-  levágódik, ahelyett hogy fekete sáv maradna) és **Kis felbontású arcok
-  eltávolítása**. Ez utóbbi jelölő csak az **arcokból készülő** filmre
-  hat: kihagyja belőle a túl kicsi arcokat (lásd
-  [Emberek](emberek.md)). Más filmnél csak a film projektfájljába kerül.
-- **Diák rendezése:** **A legjobb átmenetek** (új filmnél ez az
-  alapérték), **Album szerint** vagy **Időrend**. A **legjobb
-  átmenetek** sorrendben a program a képeket a **felvételük ideje
-  szerint** teszi egymás után, ahogy az eredeti Picasa; az ismeretlen
-  idejű képek a végére kerülnek. Ha a **Klipek** fülön az időszűrő
-  csúszkája nem nullán áll, az adott időn belül készült képeket (például
-  egy sorozatfelvétel kockáit) egy csoportnak veszi, és a csoporton belül
-  az egymáshoz leginkább hasonló képeket teszi egymás mellé.
+- **Dimensions** sets the video resolution: 320 × 240, 640 × 480,
+  800 × 600, 1024 × 768, 1600 × 1200, 1280 × 720 (720p), or 1920 ×
+  1080 (1080p). The default is 640 × 480 and your choice is remembered
+  for the next movie. A movie made from faces starts at 1024 × 768 and
+  does not save that choice.
+- **Transition style:** controls how one photo changes to the next:
+  **Cut**, **Dissolve**, **Dissolve through black**, **Dissolve through
+  white**, **Wipe** (from the left, right, top, bottom, or diagonally),
+  **Push**, **Circle**, **Pan and Zoom**, **Pan and Zoom - face**,
+  **Time Lapse**, and **Rectangle**. **Dissolve** is the default, and
+  PicasaPy remembers your choice.
+- **Overlap** sets the length of the transition in seconds, up to 90%
+  of the slide duration.
+- **Slide Duration:** sets how long each photo appears, from 1 to 300
+  seconds in half-second steps. The default is 4.0 seconds, as in the
+  original Picasa. PicasaPy remembers your choice.
+- **Target file:** is optional. If left empty, PicasaPy chooses the
+  destination and name. Use **Browse...** to choose them yourself. The
+  output is an MP4 video.
+- **Audio Track:** sets the movie music. Choose **Load…** to select
+  an audio file or use **Delete** to remove it. Music assigned to the
+  source folder is used by default (see [Folder Manager](mappakezelo.md)).
+  For an album, PicasaPy uses music
+  from its **Album Properties** if that file exists. The **Options**
+  list controls what happens when the audio and photo durations differ:
+  truncate the audio, fit photos to the audio, or repeat photos until
+  the music ends. These controls are disabled when no audio track is
+  set.
+- Checkboxes can show captions and dates, crop photos to fill the full
+  frame, or remove low-resolution faces. The last option affects only
+  movies made from faces; it skips faces that are too small. In other
+  movies, the setting is saved only in the project file. See
+  [People and faces](emberek.md).
+- **Ordering of Slides:** chooses **Best Transitions** (the default
+  for a new movie), **Album Order**, or **Chronological**. Best
+  Transitions sorts by capture time, as in the original Picasa; photos
+  with unknown dates go last. If the time filter on the clips view is
+  set, photos taken within that interval are grouped, such as frames
+  from a burst. Within a group, the most similar photos are placed
+  together.
 
-Az **OK** helyett a **Mozgófilm létrehozása** gomb indítja a munkát;
-célfájl nélkül is nyomható.
+Choose **Create Movie** to begin; you do not have to enter a target
+file.
 
-## A Dia fül: szöveges dia
+## Slide tab: text slides
 
-A filmbe **szöveges dia** is tehető (például cím vagy stáblista). A **Dia**
-fülön a **Szöveg** mezőbe írod a szöveget, majd:
+You can add a text slide, such as a title or credits. Enter text on the
+**Slide** tab, then set its font, size, and style. Styles include
+**Centered**, **I'm Feeling Lucky**, **Caption**, **Caption - Classic**,
+black or white gradient and transparent styles, **Scrolling Credits**,
+left- or right-moving music-video text, and **Caption - Typewriter**.
+You can also set bold or italic text, automatic outline, text color,
+and background color.
 
-- **Betűtípus:**, **Méret:** és **Stílus:** — a stílus lehet
-  **Középre igazított**, **Jó napom van**, **Képfelirat**,
-  **Képfelirat - Klasszikus**, **Színátmenet - fekete / Fehér**,
-  **Átlátszó - fekete / fehér**, **Gördülő stáblista**, **Zenei videoklip
-  - bal / jobb** vagy **Képfelirat - Írógép**;
-- **Félkövér**, **Dőlt**, **Automatikus körvonal**, valamint a
-  **Szöveg színe** és a **Háttér színe** gomb;
-- **Új szöveges dia hozzáadása** — megnyitja a címdia-szerkesztőt: ott
-  beírod a szöveget, kiválasztod a betűtípust, a méretet és a stílust
-  (a betűtípus **Normál**, **Félkövér**, **Dőlt** vagy **Félkövér dőlt**
-  lehet), látod az előnézetet, és a **Hozzáadás** gombbal a filmbe
-  teszed; a **Mégse** elveti;
-- **A kijelölt dia eltávolítása**.
+Use **Insert Text Slide** to open the title-slide editor. Enter text,
+choose the font, size, and style, review the preview, then choose
+**Add**. Choose **Cancel** to discard it. The font style can be normal,
+bold, italic, or bold italic. Use **Remove Selected Slide** to remove a
+slide.
 
-Három stílus a kész filmben **mozog** is:
+Three styles animate in the finished movie: **I'm Feeling Lucky**
+slides and fades in from the side, **Scrolling Credits** rise from the
+bottom toward the center, and **Caption - Typewriter** appears one
+character at a time.
 
-- **Jó napom van** - a szöveg oldalra csúszva, áttűnve jelenik meg;
-- **Gördülő stáblista** - a szöveg a kép aljáról gördül fel a közepéig;
-- **Képfelirat - Írógép** - a szöveg betűnként íródik ki, mint egy
-  írógépen.
+Text slides appear in the filmstrip by name. The list at the bottom of
+the Slide tab lets you double-click to edit a slide, drag slides to
+reorder them, or drag one outside the list to remove it.
 
-A dia a **Szöveges dia** névvel kerül a filmszalagra. A **Dia** fül
-alján a hozzáadott szöveges diák listája áll: duplán kattintva
-szerkeszthető a dia, húzással sorrendbe teheted őket, és ha a listán
-kívülre húzol egyet, az eltávolítódik.
+## Clips tab: the filmstrip
 
-## A Klipek fül: a filmszalag
+The clips tab shows photos and text slides in movie order:
 
-A **Klipek** fülön a film képeit és szöveges diáit látod sorban, a
-filmszalagon:
+- **Get More...** returns to the library to select more photos while
+  leaving Movie Maker open. Use **Back to Movie Maker** in the bar
+  above the tray to return, then choose **Add selected clips** to append
+  them to the movie.
+- **Total Photos** controls how much of the selected set is used. A
+  counter shows how many are currently included.
+- The time filter does not yet remove photos from the movie. With
+  **Best Transitions**, it controls which photos are grouped together
+  and is saved in the movie project.
+- **Recompute** rebuilds the filmstrip and switches to the Movie tab.
+  Before it does so, PicasaPy always asks whether to remove all added
+  text slides. If you check the do-not-ask-again option, it is saved
+  only if you choose **Yes**; **No** or **Cancel** leaves the prompt
+  enabled next time.
+- **Add selected clips** appends photos selected in the library.
+- **Remove selected clip** removes the selected photo or slide.
+- **Play selected clip only** previews and renders only the selected
+  photo.
 
-- **Továbbiak...** - visszavisz a **Könyvtár** lapra, hogy további
-  képeket jelölj ki. A Mozgófilmkészítés lap közben nyitva marad. A tálca
-  fölötti sáv **Vissza a Mozgófilmkészítés párbeszédpanelhez** gombja
-  visz vissza a filmhez; ott a **Kijelölt klipek hozzáadása** gombbal
-  fűzöd a filmhez az új képeket;
-- **Összes fénykép** — csúszka: a kijelölt képek hányadrészét használja
-  fel a film; mellette az éppen felhasznált képek száma áll;
-- **Ne legyen szűrés a készítés ideje alapján** / **Az utolsó időszak
-  képeinek eltávolítása: N** — az időszűrő csúszkája. Ma még **nem
-  hagy ki** képet a filmből; **A legjobb átmenetek** rendezésnél
-  viszont ettől függ, mely képeket kezel egy csoportként (lásd a
-  **Mozgófilm** fület), és az értéke a film projektfájljába is bekerül;
-- **Újraszámolás** — újraépíti a filmszalagot, és a **Mozgófilm** fülre
-  lép. Előtte a program **mindig** rákérdez: „Az új film létrehozásakor
-  minden hozzáadott szöveges dia törlődik. Biztosan folytatja?", akkor
-  is, ha még nincs szöveges diád. Ha a kérdésnél bekapcsolod a **Ne
-  kérdezze meg újra** jelölőt, a program csak akkor jegyzi meg, ha az
-  **Igen** gombot nyomod; a **Nem** vagy a **Mégse** mellett legközelebb
-  újra kérdez;
-- **Kijelölt klipek hozzáadása** — a könyvtárban kijelölt képeket a film
-  végére fűzi;
-- **Kijelölt klip eltávolítása** — kiveszi a kijelölt képet (vagy diát)
-  a filmből;
-- **Csak a kijelölt klip lejátszása** — az előnézet és a film is csak a
-  kijelölt képet használja.
+An information line below the preview shows the selected photo or
+slide's name, dimensions, and position in the movie, for example
+`Text Slide 1024x768 pixels (3 / 12)`.
 
-Az előnézet alatt egy infósor mutatja a kijelölt kép vagy dia nevét,
-méretét és helyét a filmben: például „Szöveges dia  1024x768 képpont
-(3 / 12)".
+## Preview
 
-## Az előnézet
+The preview is on the right with its playback controls below. The
+**Preview** button plays the movie and changes to **Pause** during
+playback. The preview behaves like the finished movie:
 
-Az előnézet a lap jobb oldalán áll, a lejátszósor alatta. A lejátszógomb
-(súgója **Előnézet**) lejátssza a filmet; lejátszás közben szünetgomb
-lesz belőle (**Szünet**). Lejátszáskor az előnézet a
-filmhez hasonlóan viselkedik:
+- Photos follow the slide duration. Text slides appear after the
+  photos with their saved text, font, and color.
+- The selected transition appears between photos for the chosen
+  **Overlap** time. Animated styles such as Push, Circle, and Pan and
+  Zoom move as they do in the finished movie. The preview uses the
+  movie resolution and the crop, caption, and date options.
+- Changes to a text slide's text, font, or color appear almost
+  immediately while typing.
+- If an audio track is set, it plays with the preview. **Pause** stops
+  it; closing the tab stops playback. Use the volume slider beside the
+  playback bar to adjust preview volume. PicasaPy remembers the value.
 
-- a képek a **Dia időtartama** szerint követik egymást, a **szöveges
-  diák** pedig a képek után, a saját szövegükkel, betűtípusukkal és
-  színükkel jelennek meg;
-- két kép között a kiválasztott **átmenet** látszik, a beállított
-  **Átfedés** ideje alatt: a mozgásos stílusok (például a tolás, a kör
-  vagy a pásztázás és nagyítás) is ugyanúgy mozognak, mint a kész
-  filmben. Az előnézet a film méretével, a **Teljes képkockás fotó
-  körbevágása**, a
-  feliratok és a dátumok beállításával készül, tehát azt látod, amit a
-  film is mutatni fog;
-- a **szöveges dia** szövegének, betűjének vagy színének változtatása
-  gépelés közben is szinte azonnal látszik az előnézetben;
-- ha van **hangsáv**, az az előnézettel együtt szól: a **Szünet** megállítja,
-  a lap bezárása leállítja. A lejátszósáv melletti hangerő-csúszkával
-  állítod az előnézet hangerejét; a program megjegyzi a beállítást.
- A **Mozgófilm** fül tetején a
-**Vissza a kijelölt diához** gomb a kijelölt képhez ugrik. A két kis
-gomb a **Mozgófilm tényleges méretének
-megjelenítése (nyújtás nélkül)** és a **Lejátszás teljes képernyőn**. Az
-első (1:1) alapból be van kapcsolva: az előnézet a film valódi méretében
-látszik. Ha kikapcsolod, a program ezt megjegyzi a következő filmhez is.
+On the Movie tab, **Back to selected slide** jumps to the selected
+photo. Two controls show the movie at actual size without stretching,
+or play it full-screen. Actual size (1:1) is on by default. PicasaPy
+remembers your choice for the next movie.
 
-## Hova kerül a film, ha nem adsz meg célfájlt
+## Default output location and name
 
-- A **mappa** a Képek mappád `Picasa` almappáján belüli filmek-mappa
-  (`Filmek`, `Mozgófilmek` vagy `Movies` — ha valamelyik már létezik, a
-  program abba ír). Ha ez a mappa nem hozható létre, a rendszer Videók
-  mappájába ment.
-- A **fájlnév** az eredeti Picasa alapneve a felület nyelvén: magyar
-  felületen `diavetites_jellegu_film`, angolon `slideshowmovie`. Nem
-  számít, melyik mappából jönnek a képek.
-- Ha a program futása alatt már készítettél filmet célfájl nélkül, a
-  következő ugyanazt a nevet és mappát kapja (sorszámmal, lásd
-  lent).
-- Ha ilyen nevű fájl már van ott, a program **sorszámot** tesz a név
-  végére.
-- Az így megnyitott mappa magától megjelenik a bal hasáb **Projektek**
-  csoportjában.
+If you do not choose a target file:
 
-## Készítés közben
+- PicasaPy saves in the movies folder under `Pictures/Picasa`. It uses
+  the existing `Movies`, `Videos`, or localized movie folder if one is
+  present. If it cannot create that folder, it uses the system Videos
+  folder.
+- The base file name follows the original Picasa name for the current
+  interface language: `slideshowmovie` in English.
+- If you already created a movie without a target file during this
+  session, the next one uses the same folder and base name with a
+  sequence number.
+- If a file with that name already exists, PicasaPy adds a number to
+  the end.
 
-Haladásjelző mutatja, hányadik képnél tart. Ha kész, a program kiírja,
-hova mentette („A mozgófilm elmentve: …"). Ha nem sikerült, azt is
-jelzi.
+The output folder appears automatically in the Projects section of the
+left pane.
 
-Az elkészült film a bal hasáb **Projektek** csoportjának filmek-mappájába
-kerül.
+## While the movie is being created
 
-Ha ugyanazon a lapon már készítettél egy filmet, és újra a
-**Mozgófilm létrehozása** gombra kattintasz, a program megkérdezi:
-**Lecseréli a meglévőt, vagy újat hoz létre?** A **Meglévő cseréje** az
-előző film helyére írja az újat, az **Új létrehozása** külön fájlba menti,
-a **Mégse** (vagy az Esc) pedig nem készít semmit.
+A progress indicator shows which photo is being processed. When the
+movie is ready, PicasaPy reports where it was saved. It also reports
+if creation failed. The movie appears in the movies folder under
+Projects.
 
-## A film újranyitása később
+If you create another movie on the same tab, PicasaPy asks whether to
+replace the existing file or create a new one. **Replace Existing**
+overwrites the previous movie; **Create New** saves a separate file.
+Choose **Cancel** or press `Esc` to stop without creating a movie.
 
-A kész videó mellé a program egy **projektfájlt** is ment (`.mxf`) —
-ugyanaz a formátum, amit az eredeti Picasa is használt, a kollázs
-`.cxf`-jének megfelelője. Ebben van a képek sorrendje, a diaidő és az
-átmenet hossza.
+## Reopen a movie for editing
 
-Ha egy korábban elkészített filmet megnyitsz a nézőben, megjelenik a
-**Mozgófilm szerkesztése** gomb: ezzel visszatérsz a film képeihez és
-beállításaihoz, ahogy a kollázsnál is megszokott. A felbontás ilyenkor
-az alapértelmezésről indul — ezt a párbeszéd ki is írja.
+Alongside the video, PicasaPy saves a project file (`.mxf`) in the same
+format used by the original Picasa, corresponding to the collage
+`.cxf` file. It stores photo order, slide duration, and transition
+length.
 
-## Ha egy kép hiányzik
+Open a finished video in the viewer and choose **Edit Movie** to return
+to its photos and settings. Its resolution starts at the default; the
+dialog explains this.
 
-Ha a kijelölésből időközben eltűnt néhány fájl (áthelyezted,
-átnevezted vagy törölted őket), a program szól, hány kép marad ki, és a
-többiből elkészíti a filmet.
+## If a photo is missing
 
-## Képkocka mentése videóból
+If some selected files were moved, renamed, or deleted before movie
+creation, PicasaPy reports how many will be skipped and creates the
+movie from the remaining photos.
 
-Ha nem filmet készítenél, hanem egyetlen képet emelnél ki egy videóból,
-azt a nézőben teheted meg — lásd
-[Nézegetés](nezegetes.md).
+## Save a frame from a video
+
+To extract one image from a video instead of making a movie, use the
+viewer. See [Viewing photos and videos](nezegetes.md).

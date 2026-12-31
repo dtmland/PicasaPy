@@ -45,17 +45,15 @@ _MAX_FEJEZET = 200
 _REJTETT_ELOTAG = "."
 
 
-def sugo_mappa(language: str = "hu") -> Path:
-    """A kiválasztott súgónyelv mappája a csomagon belül.
+def sugo_mappa(language: str = "en") -> Path:
+    """Az angol súgó gyökérmappája a csomagon belül.
 
-    A magyar felület a történeti gyökérfát használja. Minden más nyelv az
-    angol fákat választja; hiányzó angol lap esetén nincs magyar visszaesés.
+    A súgó egyetlen nyelve az angol, függetlenül a felület nyelvétől.
     """
-    root = Path(__file__).parent / "help"
-    return root if (language or "").casefold() == "hu" else root / "en"
+    return Path(__file__).parent / "help"
 
 
-def fejezetek(language: str = "hu") -> list[str]:
+def fejezetek(language: str = "en") -> list[str]:
     """A fejezetek a súgó mappájához képesti útvonalként, a FŐOLDALLAL elöl.
 
     A főoldal a tartalomjegyzék, ezért nem ábécérendben áll: az nyílik
@@ -68,10 +66,6 @@ def fejezetek(language: str = "hu") -> list[str]:
         ut.relative_to(mappa).as_posix()
         for ut in mappa.rglob("*.md")
         if not ut.name.startswith(_REJTETT_ELOTAG)
-        and not (
-            (language or "").casefold() == "hu"
-            and ut.relative_to(mappa).parts[0] == "en"
-        )
     )
     if FOOLDAL in nevek:
         nevek.remove(FOOLDAL)
@@ -79,7 +73,7 @@ def fejezetek(language: str = "hu") -> list[str]:
     return nevek
 
 
-def _feloldott(nev: str, language: str = "hu") -> Path | None:
+def _feloldott(nev: str, language: str = "en") -> Path | None:
     """A fejezetnév biztonságos feloldása a súgó mappáján BELÜL.
 
     A fejezetnév a felületről jön (`helpTopic` tulajdonság, keresési
@@ -104,7 +98,7 @@ _KULSO_SEMAK = ("http://", "https://", "mailto:", "ftp://", "file://")
 
 
 def hivatkozas_celja(
-    honnan: str, cel: str, language: str = "hu"
+    honnan: str, cel: str, language: str = "en"
 ) -> str | None:
     """Egy Markdown-hivatkozás célja fejezetnévként — vagy `None`.
 
@@ -143,7 +137,7 @@ def hivatkozas_celja(
     return viszonylagos.as_posix()
 
 
-def fejezet_szovege(nev: str, language: str = "hu") -> str | None:
+def fejezet_szovege(nev: str, language: str = "en") -> str | None:
     """Egy fejezet nyers Markdown-szövege; ismeretlen névre `None`."""
     ut = _feloldott(nev, language)
     if ut is None:
@@ -154,7 +148,7 @@ def fejezet_szovege(nev: str, language: str = "hu") -> str | None:
         return None
 
 
-def kereses(kifejezes: str, language: str = "hu") -> list[dict[str, str]]:
+def kereses(kifejezes: str, language: str = "en") -> list[dict[str, str]]:
     """Szöveges keresés a súgóban.
 
     Args:

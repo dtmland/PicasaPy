@@ -30,8 +30,8 @@ FORRAS = (
     "and name tags from excluded folders?"
 )
 
-#: `referencia/stringres-en-hu.tsv:315` — a Picasa saját magyar szövege.
-VART = "Biztosan eltávolítja az összes arcot és névcímkét a kihagyott mappákból?"
+#: The source language catalog is English.
+VART = FORRAS
 
 
 @pytest.fixture(scope="module")
@@ -40,8 +40,8 @@ def forditas():
 
     QCoreApplication.instance() or QCoreApplication([])
     translator = QTranslator()
-    assert translator.load("picasapy_hu", str(_I18N_DIR)), (
-        "a picasapy_hu.qm nem tölthető be — lefuttattad a pyside6-lrelease-t?"
+    assert translator.load("picasapy_en", str(_I18N_DIR)), (
+        "a picasapy_en.qm nem tölthető be — lefuttattad a pyside6-lrelease-t?"
     )
     return translator
 

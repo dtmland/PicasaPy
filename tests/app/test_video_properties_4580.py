@@ -83,14 +83,14 @@ def test_a_magyar_felirat_kepkockasebesseg_4855():
 
     import picasapy.app
 
-    ts = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.ts"
+    ts = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.ts"
     rows = [
         m
         for m in ET.parse(ts).getroot().iter("message")
         if m.findtext("source") == "Movie Rate"
     ]
     assert len(rows) == 1
-    assert rows[0].findtext("translation") == "Képkockasebesség"
+    assert rows[0].findtext("translation") == "Movie Rate"
     extra = rows[0].findtext("extracomment") or ""
     assert "CPropertiesDlg::movierate" in extra
     assert "szándékos eltérés" in extra

@@ -383,23 +383,11 @@ PicasaMenu {
                 })
             }
         }
-        MenuItem {
-            objectName: "menuLanguageHungarian"
-            text: controllerRef ? controllerRef.ownLanguageName("hu") : "Magyar"
-            checkable: true
-            checked: controllerRef ? controllerRef.pendingLanguage === "hu" : false
-            onTriggered: {
-                bar.requestLanguageChange("hu")
-                checked = Qt.binding(function () {
-                    return controllerRef ? controllerRef.pendingLanguage === "hu" : false
-                })
-            }
-        }
         Instantiator {
             objectName: "menuLanguageAdditionalChoices"
             model: controllerRef
                 ? controllerRef.availableLanguages.filter(
-                    function (code) { return code !== "en" && code !== "hu" })
+                    function (code) { return code !== "en" })
                 : []
             delegate: MenuItem {
                 property string languageCode: modelData

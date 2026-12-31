@@ -417,7 +417,7 @@ def test_a_docs_only_darabok_kimaradnak_es_a_kotelezo_orok_sikerkent_kezelik() -
 
 def test_forditasi_katalogus_valtozasnal_az_i18n_orok_futnak(repo: Path) -> None:
     dontes = tv.select_tests(
-        repo, ["src/picasapy/app/i18n/picasapy_hu.ts"]
+        repo, ["src/picasapy/app/i18n/picasapy_en.ts"]
     )
 
     assert not dontes.teljes

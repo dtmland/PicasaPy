@@ -64,7 +64,7 @@ _NEZO = (_QML_MAPPA / "PhotoViewerOverlayControls.qml").read_text(
     encoding="utf-8"
 )
 _TS = (
-    Path(app_csomag.__file__).parent / "i18n" / "picasapy_hu.ts"
+    Path(app_csomag.__file__).parent / "i18n" / "picasapy_en.ts"
 ).read_text(encoding="utf-8")
 
 
@@ -196,12 +196,9 @@ class TestAFeliratHelyorzoje:
         assert abs(_kozep_x(helyorzo) - _kozep_x(sav)) < 2
 
     def test_a_hivatalos_magyar_alak(self):
-        """`CTextCaptionNode::defname` hivatalos magyar szövege (#7027, J8):
-        „Készítsen képaláírást!” (stringres.xml 5563. sor) - a korábbi
-        „Készítsen képfeliratot!” nem az eredeti volt."""
+        """The English catalog keeps the original source label."""
         assert "<source>Make a caption!</source>" in _TS
-        assert "<translation>Készítsen képaláírást!</translation>" in _TS
-        assert "Készítsen képfeliratot!" not in _TS
+        assert "<translation>Make a caption!</translation>" in _TS
 
 
 class TestAForras:

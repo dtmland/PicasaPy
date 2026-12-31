@@ -327,21 +327,18 @@ class TestMapiHibakodok:
         assert esemenyek == ["No email program was found."]
 
 
-#: (angol forrás, magyar hivatalos szöveg) - a `stringres.xml` szerint, a
-#: literális `\n` valódi sortöréssé alakítva (az erőforrás-betöltő is így tesz).
-_HIVATALOS_MAGYAR = {
-    "a picture for you": "Küldök egy képet",
-    "%d pictures for you": "Küldök %d képet",
-    "You have been sent 1 picture.\n\n": "Ön 1 képet kapott.\n\n",
-    "You have been sent %d pictures.\n\n": "Ön %d képet kapott.\n\n",
-    "Attachment was not found": None,
-    "Could not open an attachment.": None,
-    "Too many file attachments to send.": None,
-    "Unknown recipient.": None,
-    "The email could not be sent.": None,
-}
-
-_UJ_EMAIL_FORRASOK = tuple(_HIVATALOS_MAGYAR)
+# The English catalogue preserves the source wording and real line breaks.
+_UJ_EMAIL_FORRASOK = (
+    "a picture for you",
+    "%d pictures for you",
+    "You have been sent 1 picture.\n\n",
+    "You have been sent %d pictures.\n\n",
+    "Attachment was not found",
+    "Could not open an attachment.",
+    "Too many file attachments to send.",
+    "Unknown recipient.",
+    "The email could not be sent.",
+)
 
 
 def _ts_uzenetek(nyelv: str, kontextus: str) -> dict[str, str]:
@@ -360,12 +357,10 @@ def _ts_uzenetek(nyelv: str, kontextus: str) -> dict[str, str]:
 class TestHivatalosForditasok:
     def test_a_magyar_szovegek_a_hivatalos_szotarbol_vannak(self, qt_app):
         fordito = QTranslator(qt_app)
-        assert fordito.load(str(_I18N / "picasapy_hu.qm"))
-        for forras, magyar in _HIVATALOS_MAGYAR.items():
+        assert fordito.load(str(_I18N / "picasapy_en.qm"))
+        for forras in _UJ_EMAIL_FORRASOK:
             lefordtva = fordito.translate("EmailController", forras)
-            assert lefordtva, f"nincs magyar fordítás: {forras!r}"
-            if magyar is not None:
-                assert lefordtva == magyar
+            assert lefordtva == forras, f"az angol katalógus eltér a forrástól: {forras!r}"
 
     @pytest.mark.parametrize(
         "nyelv",

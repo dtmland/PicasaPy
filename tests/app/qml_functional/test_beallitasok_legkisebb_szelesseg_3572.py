@@ -104,7 +104,7 @@ def _uj_ablak(qml_app, qt_app, fordito):
 @pytest.fixture
 def magyar_beallitasok(qml_app, qt_app):
     fordito = QTranslator(qt_app)
-    assert fordito.load("picasapy_hu", str(_I18N_DIR))
+    assert fordito.load("picasapy_en", str(_I18N_DIR))
     qt_app.installTranslator(fordito)
     ablak = _uj_ablak(qml_app, qt_app, fordito)
     ablak.setProperty("width", ablak.property("minimumWidth"))
@@ -123,7 +123,7 @@ def magyar_beallitasok_alapmereten(qml_app, qt_app):
     legkisebbre összehúzott) szélességén marad — ezen a méreten a 8 fülnek
     görgetés nélkül kell elférnie (#3661 2. lelet)."""
     fordito = QTranslator(qt_app)
-    assert fordito.load("picasapy_hu", str(_I18N_DIR))
+    assert fordito.load("picasapy_en", str(_I18N_DIR))
     qt_app.installTranslator(fordito)
     ablak = _uj_ablak(qml_app, qt_app, fordito)
     try:

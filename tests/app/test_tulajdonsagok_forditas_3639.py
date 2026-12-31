@@ -7,7 +7,7 @@ a vezérlő viszont a saját `self.tr`-jét adta át, ami `AppController`
 kontextusban keres. Így magyarul a teljes panel angol maradt.
 
 Ezért a teszt NEM saját `tr`-rel dolgozik: betölti a valódi
-`picasapy_hu.qm`-et, és a vezérlő `propertiesOf`-ját hívja.
+`picasapy_en.qm`-et, és a vezérlő `propertiesOf`-ját hívja.
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ def magyar(qt_app):
     from PySide6.QtCore import QCoreApplication, QTranslator
 
     translator = QTranslator()
-    assert translator.load("picasapy_hu", str(_I18N)), "a .qm nem tölthető be"
+    assert translator.load("picasapy_en", str(_I18N)), "a .qm nem tölthető be"
     QCoreApplication.installTranslator(translator)
     yield translator
     QCoreApplication.removeTranslator(translator)
@@ -86,26 +86,22 @@ def _sorok(controller, nev: str) -> dict:
 
 
 def test_alap_sorok_magyarul(controller, magyar):
-    """A panel első három sora és a dátum-sor a `.ts` magyar szövegével."""
+    """The panel's first rows and date label use the English catalog."""
     sorok = _sorok(controller, "IMG_0001.jpg")
-    for felirat in ("Fájl útvonala", "Fájlméret", "Méretek", "Fényképezőgép dátuma"):
+    for felirat in ("File Path", "File Size", "Dimensions", "Camera Date"):
         assert felirat in sorok, (felirat, list(sorok))
-    assert "File Path" not in sorok
-    # a Méretek ÉRTÉKE is fordított — a „%1x%2 pixels" sablonból
-    assert sorok["Méretek"].endswith("képpont")
+    assert sorok["Dimensions"].endswith("pixels")
 
 
 def test_fenykepezo_sorai_es_tomorites_magyarul(controller, magyar):
-    """A szomszéd sorok (fényképező, fehéregyensúly) és a #3535 tömörítés-
-    felirata is magyar — a sor NEVE és az ÉRTÉKE egyaránt."""
+    """Camera and compression properties use the English catalog."""
     sorok = _sorok(controller, "IMG_0002.jpg")
-    assert sorok["Fényképezőgép gyártmánya"] == "Canon"
-    assert sorok["Fényképezőgép típusa"] == "EOS 550D"
-    assert sorok["Fehéregyensúly"] == "Automatikus"
-    assert sorok["Tömörítés"] == "JPEG (régi típusú)"
-    # az átnézés lelete: ezek a felsorolt értékek angolul maradtak
-    assert "Normál" in sorok.values(), sorok
-    assert "Álló" in sorok.values(), sorok
+    assert sorok["Camera Make"] == "Canon"
+    assert sorok["Camera Model"] == "EOS 550D"
+    assert sorok["White Balance"] == "Auto"
+    assert sorok["Compression"] == "JPEG (old-style)"
+    assert "Normal" in sorok.values(), sorok
+    assert "Portrait" in sorok.values(), sorok
 
 
 def test_angolul_valtozatlan(controller):
@@ -118,4 +114,4 @@ def test_kor_szuro_felirata_magyarul(controller, magyar):
     """Ugyanaz a hibaosztály a szomszédban: a kor-szűrő felirata is a
     névtelen kontextusban van, a vezérlő mégis `self.tr`-rel kérte."""
     controller._age_filter_days = 3
-    assert controller.ageFilterText == "Legfeljebb 3 napos képek."
+    assert controller.ageFilterText == "Pictures up to 3 days old."

@@ -152,7 +152,7 @@ class TestGyorscimkeSugo4271:
     ):
         import picasapy.app
 
-        qm = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.qm"
+        qm = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.qm"
         translator = QTranslator()
         assert translator.load(str(qm)), f"nem tölthető be: {qm}"
         feliratok = {
@@ -189,7 +189,7 @@ class TestGyorscimkeSugo4271:
             "OK": "OK",
             "Cancel": "Mégse",
         }
-        for forras, magyar in feliratok.items():
+        for forras in feliratok:
             # A tömeges címkézés megerősítése a gombjaival együtt 2026-10-28
             # óta (#5955) a MainDialogs.qml-ben van, a qsTr-kontextusa ezért
             # MainDialogs (korábban Main).
@@ -199,7 +199,7 @@ class TestGyorscimkeSugo4271:
                 or forras in {"OK", "Cancel"}
                 else "TagsPanel"
             )
-            assert translator.translate(contextus, forras) == magyar, forras
+            assert translator.translate(contextus, forras) == forras, forras
 
     def test_uresslot_kattintasa_konfiguraciot_nyit_es_hoverre_buborekot_mutat(
         self, qml_app, qt_app

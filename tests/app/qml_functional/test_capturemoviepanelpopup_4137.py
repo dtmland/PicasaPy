@@ -80,7 +80,7 @@ def magyar_forditas(qt_app):
     import picasapy.app.application as app_module
 
     translator = QTranslator(qt_app)
-    assert translator.load("picasapy_hu", str(app_module._I18N_DIR))
+    assert translator.load("picasapy_en", str(app_module._I18N_DIR))
     qt_app.installTranslator(translator)
     yield translator
     qt_app.removeTranslator(translator)

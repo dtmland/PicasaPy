@@ -16,8 +16,8 @@ I18N = GYOKER / "src" / "picasapy" / "app" / "i18n"
 
 @pytest.fixture
 def ts(tmp_path):
-    forras = tmp_path / "picasapy_hu.ts"
-    forras.write_bytes((I18N / "picasapy_hu.ts").read_bytes())
+    forras = tmp_path / "picasapy_en.ts"
+    forras.write_bytes((I18N / "picasapy_en.ts").read_bytes())
     return forras
 
 

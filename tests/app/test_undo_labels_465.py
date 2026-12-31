@@ -188,21 +188,18 @@ class TestMagyarFelirat:
 
         app = QCoreApplication.instance() or QCoreApplication([])
         translator = QTranslator()
-        assert translator.load("picasapy_hu", str(_I18N_DIR)), (
-            "a picasapy_hu.qm nem tölthető be"
+        assert translator.load("picasapy_en", str(_I18N_DIR)), (
+            "a picasapy_en.qm nem tölthető be"
         )
         app.installTranslator(translator)
         yield
         app.removeTranslator(translator)
 
     def test_minden_nevnek_van_befejezett_forditasa(self):
-        """A `.ts`-ben minden (kontextus, felirat) párhoz BEFEJEZETT magyar
-        bejegyzés tartozik. Nem a lefordított szöveg ELTÉRÉSÉT nézzük: van
-        néhány felirat, ami magyarul is ugyanaz (Neon, Polaroid) — a
-        kérdés az, hogy a fordító végigment-e rajta."""
+        """The English catalog has a completed entry for every label."""
         import xml.etree.ElementTree as ET
 
-        root = ET.parse(_I18N_DIR / "picasapy_hu.ts").getroot()
+        root = ET.parse(_I18N_DIR / "picasapy_en.ts").getroot()
         finished: set[tuple[str, str]] = set()
         for ctx in root.findall("context"):
             name = ctx.find("name").text or ""
@@ -221,27 +218,26 @@ class TestMagyarFelirat:
             if (context, label) not in finished
         )
         assert not missing, (
-            "ezekhez a művelet-nevekhez nincs befejezett magyar fordítás a "
+            "these action labels have no completed English catalog entry: "
             f"megadott kontextusban: {missing}"
         )
 
     def test_a_felirat_ket_allapota(self, translated):
-        """Üres veremnél a puszta „Visszavonás"/„Újra", egyébként a
-        „Visszavonás: <lépés>" alak (`undoname` záró szóköze)."""
-        assert undo_label("") == "Visszavonás"
-        assert redo_label("") == "Újra"
-        assert undo_label("crop") == "Visszavonás: Vágás"
-        assert redo_label("sepia") == "Újra: Szépia"
+        """Empty history shows the English label; otherwise it names the step."""
+        assert undo_label("") == "Undo"
+        assert redo_label("") == "Redo"
+        assert undo_label("crop") == "Undo Crop"
+        assert redo_label("sepia") == "Redo Sepia"
 
     def test_a_teljes_effekt_kinalat_magyarul_nevezodik(self, translated):
         """Konkrét minta a korábban NÉVTELEN effektekből — ezek eddig a
         nyers ini-kulcsot mutatták a gombon („Visszavonás: crossprocess")."""
-        assert undo_label("crossprocess") == "Visszavonás: Áttűnés"
-        assert undo_label("museummatte") == "Visszavonás: Múzeumi matt"
-        assert undo_label("nightvision") == "Visszavonás: Éjjellátó"
+        assert undo_label("crossprocess") == "Undo Cross Process"
+        assert undo_label("museummatte") == "Undo Museum Matte"
+        assert undo_label("nightvision") == "Undo Night Vision"
         # #2240: a „(finom)" toldat a MI találmányunk volt — az eredeti
         # szövegtárban a `picnikgrain` felirata sima „Film Grain".
-        assert undo_label("picnikgrain") == "Visszavonás: Filmszemcse"
+        assert undo_label("picnikgrain") == "Undo Film Grain"
 
 
 class TestAngolFelirat:

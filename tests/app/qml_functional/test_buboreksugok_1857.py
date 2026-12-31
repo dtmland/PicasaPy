@@ -27,7 +27,7 @@ _NEZO = (_QML / "PhotoViewer.qml").read_text(encoding="utf-8")
 _FULSAV = (_QML / "EditorTabBar.qml").read_text(encoding="utf-8")
 _FULGOMB = (_QML / "EditTabButton.qml").read_text(encoding="utf-8")
 _TS = (
-    Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.ts"
+    Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.ts"
 ).read_text(encoding="utf-8")
 
 #: A jegy eredetileg kilenc gombja. #3663: a három összehasonlító

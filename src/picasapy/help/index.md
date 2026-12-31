@@ -1,64 +1,66 @@
-# PicasaPy súgó
+# PicasaPy Help
 
-Ez a PicasaPy felhasználói kézikönyve. Nem kell hozzá internet: minden
-fejezet ebben a mappában van.
+This is the PicasaPy user guide. It works offline: every chapter is included
+with the application.
 
-A PicasaPy a Google Picasa fotókezelő újraírása. Ha ismerted a Picasát,
-ismerősen fog kinézni — a menük, a bal oldali mappalista, a képtálca és a
-szerkesztő fülei ugyanott vannak.
+PicasaPy is a reimplementation of Google's Picasa photo organizer. If you
+know Picasa, much of the layout will feel familiar: the menus, folder list,
+Photo Tray, and editor tabs are in familiar places.
 
-> **A program korai fejlesztés alatt áll.** Több menüpont szürke: a helye
-> megvan, a funkció még nem. Ez a súgó **csak azt írja le, ami tényleg
-> működik**. Amit még nem tud a program, azt külön fejezet sorolja fel.
+The program is still in early development. Some menu items are disabled:
+their place is there, but the feature is not ready yet. This guide describes
+only what currently works. A separate chapter lists features that are not
+available yet.
 
-## Kezdés
+## Getting started
 
-- [Első lépések](getting-started.md) — telepítés, indítás, a főablak részei
+- [Getting started](getting-started.md) - installation, launching the
+  application, and the main window
 
-## A képek kezelése
+## Managing photos
 
-- [A könyvtár: mappák, albumok, gyűjtemények](features/konyvtar.md)
-- [Nézegetés: néző, diavetítés, videó](features/nezegetes.md)
-- [Keresés és szűrés](features/kereses.md)
-- [Csillagok, feliratok, címkék](features/csillag-felirat-cimke.md)
-- [Emberek és arcok](features/emberek.md)
-- [Helyek és geocímkék](features/helyek.md)
-- [Fájlműveletek: átnevezés, áthelyezés, törlés](features/fajlmuveletek.md)
-- [Duplikátumok keresése](features/duplikatumok.md)
+- [The library: folders, albums, and collections](features/konyvtar.md)
+- [Viewing photos: viewer, slideshow, and video](features/nezegetes.md)
+- [Search and filtering](features/kereses.md)
+- [Stars, captions, and tags](features/csillag-felirat-cimke.md)
+- [People and faces](features/emberek.md)
+- [Places and geotags](features/helyek.md)
+- [File operations: rename, move, and delete](features/fajlmuveletek.md)
+- [Finding duplicates](features/duplikatumok.md)
 
-## Szerkesztés
+## Editing
 
-- [A szerkesztő és a hat fül](features/szerkeszto.md)
-- [Effektek listája](features/effektek.md)
-- [Csoportos szerkesztés és az effektus-vágólap](features/csoportos-szerkesztes.md)
-- [Mentés, visszaállítás, visszavonás](features/mentes.md)
+- [The editor and its six tabs](features/szerkeszto.md)
+- [List of effects](features/effektek.md)
+- [Batch editing and the effects clipboard](features/csoportos-szerkesztes.md)
+- [Save, restore, and undo](features/mentes.md)
 
-## Ki- és bevitel
+## Import and export
 
-- [Importálás](features/importalas.md)
-- [Exportálás mappába, HTML-oldal, FTP, Google Earth](features/exportalas.md)
-- [Nyomtatás](features/nyomtatas.md)
-- [Útlevélkép](features/utlevelkep.md)
-- [Küldés e-mailben](features/email.md)
-- [Feltöltés a Google Fotókba](features/google-fotok.md)
-- [Kollázs](features/kollazs.md)
-- [Poszter](features/poszter.md)
-- [Ajándék CD](features/ajandek-cd.md)
-- [Mozgófilm](features/mozgofilm.md)
-- [Asztali háttérkép](features/hatterkep.md)
-- [Képernyővédő](features/kepernyovedo.md)
+- [Import](features/importalas.md)
+- [Export to a folder, web page, FTP, or Google Earth](features/exportalas.md)
+- [Printing](features/nyomtatas.md)
+- [Passport photo](features/utlevelkep.md)
+- [Email](features/email.md)
+- [Upload to Google Photos](features/google-fotok.md)
+- [Collage](features/kollazs.md)
+- [Poster](features/poszter.md)
+- [Gift CD](features/ajandek-cd.md)
+- [Movie](features/mozgofilm.md)
+- [Desktop wallpaper](features/hatterkep.md)
+- [Screensaver](features/kepernyovedo.md)
 
-## Beállítás és karbantartás
+## Settings and maintenance
 
-- [Mappakezelő és figyelt mappák](features/mappakezelo.md)
-- [Beállítások, nyelv, megjelenés](features/beallitasok.md)
-- [Az adatbázis: hol van, áthelyezés, tömörítés](features/adatbazis.md)
-- [Képek biztonsági mentése](features/biztonsagi-mentes.md)
-- [Billentyűparancsok](features/billentyuk.md)
+- [Folder Manager and watched folders](features/mappakezelo.md)
+- [Settings, language, and appearance](features/beallitasok.md)
+- [The database: location, moving, and compacting](features/adatbazis.md)
+- [Backing up photos](features/biztonsagi-mentes.md)
+- [Keyboard shortcuts](features/billentyuk.md)
 
-## Egyéb
+## Other topics
 
-- [A beépített súgó: keresés, mozgás, F1](features/sugo.md)
-- [Ami még nem érhető el](features/meg-nem-erheto-el.md)
-- [Gyakori kérdések és hibaüzenetek](faq.md)
-- [Mi változott? — felhasználói változásnapló](changelog-user.md)
+- [Built-in help: search, navigation, and F1](features/sugo.md)
+- [Features not yet available](features/meg-nem-erheto-el.md)
+- [Frequently asked questions and error messages](faq.md)
+- [What's new? - user-facing change log](changelog-user.md)

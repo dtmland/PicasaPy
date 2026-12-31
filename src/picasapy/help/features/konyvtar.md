@@ -1,927 +1,394 @@
-# A könyvtár: mappák, albumok, gyűjtemények
-
-A bal hasáb a könyvtárad térképe. Négy fajta bejegyzés lehet benne.
-
-Mindegyiknek **saját ikonja** van, hogy egy pillantásra lásd, mit
-nézel: a mappa **kék** mappaikon, a rendes album **narancs könyv**, a
-Csillagozott képek **zöld könyv csillaggal**, a program készítette
-projekt-mappák (Kollázsok, Mozgófilmek, Exportált képek) **lila könyv
-csillaggal**, a címke pedig **szürke címke**.
-
-A **Nézet ▸ Könyvtárnézet** pipa mutatja, hogy a főablak a könyvtárat
-mutatja. Ez a pipa mindig be van kapcsolva. A párja, a **Nézet ▸
-Szerkesztési nézet** (Ctrl+3) a kijelölt képet (többnél a rácsban elöl állót) megnyitja a nézőben, ahol
-szerkesztheted — lásd [Nézegetés](nezegetes.md). Ugyanezt teszi a
-**Kép ▸ Megjelenítés és szerkesztés** is. Mindkettő szürke, amíg nincs
-kijelölt kép. A **Nézet ▸ Szerkesztési vezérlők megjelenítése** kapcsoló
-a néző bal oldali szerkesztőpanelét mutatja vagy rejti — lásd [A
-szerkesztő](szerkeszto.md). Könyvtárnézetben ez a tétel szürke és pipa
-nélküli, ahogy az eredeti Picasában: csak megnyitott nézőben kapcsolható.
-
-## Mappák
-
-A **Mappák** csoport a lemezen lévő, tényleges mappákat mutatja. Ha
-átnevezel vagy áthelyezel itt valamit, az a lemezen is megtörténik.
-
-A hasáb háromféleképpen nézhet ki. A **Nézet ▸ Mappanézet** almenüben
-válthatsz köztük:
-
-- **Egyszerű mappanézet** — egyetlen lapos lista, mindegyik mappa egy sor.
-- **Fanézet** — a mappák a lemezen elfoglalt helyük szerint, egymásba
-  ágyazva.
-- **Egyszerűsített fanézet** — fanézet, de csak a **figyelt mappáid**
-  ágaival: ami azokon kívül esik, nem látszik. Az ágakon belül a
-  csak-továbbvezető, képet nem tartalmazó szintek össze is vonódnak, hogy
-  a hosszú útvonalak egyetlen sorba férjenek. Ez a kapcsoló az almenü
-  **legalján** áll, elválasztva a másik kettőtől.
-
-Az almenü sorrendje: a két nézet (**Egyszerű mappanézet**, **Fanézet**),
-utána a mappák öt rendezési tétele (lásd lentebb, „A mappák sorrendje"),
-majd a **Gyorsbillentyűk** almenü, végül az **Indexképek megjelenítése a
-könyvtárban** és az **Egyszerűsített fanézet** kapcsoló.
-
-Az első kettő között az eszköztár két kis nézetváltó gombjával is
-válthatsz. A két gomb mellett van egy **▾** gomb is
-(**Megjelenítési beállítások**): ez egy saját legördülő menüt nyit,
-a lentebb leírt tételekkel. A beállítások közösek, tehát amit itt
-átállítasz, az a menüsorban is úgy látszik. Keskeny ablakban a ▾ gomb elrejtőzik; a
-menüsorból ilyenkor is elérhető minden.
-
-Fanézetben a mappa sorára jobbgombbal kattintva a menü attól függ, milyen
-sor az: ha a mappában vannak saját képek (vagyis a könyvtár valódi
-mappája), a **teljes mappa-menü** nyílik, ugyanaz, mint a többi nézetben.
-A csak továbbvezető, saját kép nélküli köztes sorokon rövidebb menü jön elő.
-
-A hasáb üres részére a jobb egérgombbal kattintva **nem nyílik menü**, ahogy az
-eredeti Picasában sem. A hasáb saját menüjét az eszköztár ▾ gombja nyitja.
-Ebben a következők vannak, ebben a sorrendben:
-
-- a **rendezés** tételei: **Rendezés dátum alapján**, **Rendezés a
-  legutóbbi változtatások alapján**, **Rendezés méret alapján**,
-  **Rendezés név alapján** és **Rendezés megfordítása**,
-- az Emberek-lista három rendezése: **Személyek rendezése név alapján**,
-  **Személyek rendezése mennyiség alapján** és **Személyek rendezése a
-  toplista alapján**. A pipa mutatja, melyik van érvényben. A toplista
-  szerinti rendezés csak fanézetben választható, egyébként szürke,
-- a **Gyorsbillentyűk** almenü a négy ugróponttal: **Asztal**,
-  **Dokumentumok**, **Képek** és (elválasztva) **Sajátgép**, ugyanazok,
-  mint a **Nézet ▸ Mappanézet ▸ Gyorsbillentyűk** almenüben (lásd lentebb,
-  „Honnan induljon a fa"). A felirat az eredeti Picasa fordításából való;
-  billentyűkhöz nincs köze,
-- az **Indexképek megjelenítése a könyvtárban** kapcsoló — ugyanaz, mint a
-  **Nézet ▸ Mappanézet** almenüben; fanézetben szürke,
-- az **Egyszerűsített fanézet** kapcsoló.
-
-> Ha a program még nem tudja, melyek a figyelt mappáid, az
-> Egyszerűsített fanézet a **teljes fát** hagyja meg — inkább mutat
-> többet, mint hogy elrejtse a mappáidat. A figyelt mappákat a
-> [Mappakezelőben](mappakezelo.md) állítod be.
-
-**Mindhárom beállítás megmarad a következő indításig.**
-
-### Honnan induljon a fa
-
-A **Nézet ▸ Mappanézet ▸ Gyorsbillentyűk** almenüben (és a ▾ gomb
-menüjének azonos nevű almenüjében) négy ugrópont áll:
-
-- **Asztal**, **Dokumentumok**, **Képek**: a fa teljes lesz, de a
-  program odaugrik, és kijelöli az adott mappát;
-- **Sajátgép**: a teljes fa, minden mappával.
-
-Az **Asztal** és a **Képek** csak akkor választható, ha a könyvtárad
-valamelyik mappája az adott rendszermappán belül van; különben szürke. A
-**Dokumentumok** és a **Sajátgép** mindig választható.
-
-A pipa mutatja, melyik kezdőpont van érvényben.
-
-A **Mappák** felirat megmondja, hol állsz: „Alapértelmezett nézet" a
-lapos listában, „Sajátgép" a fanézetben, a három ugróponton pedig a
-mappa neve.
-
-Ha a választott mappa nincs meg a gépen, nem kapsz hibaüzenetet: a fa a
-Sajátgépre áll vissza. A választott kezdőpont megmarad — ahol
-kilépéskor jártál, ott indul a program legközelebb is.
-
-A hasáb szélessége az elválasztó vonal húzásával állítható, de egy alsó
-határnál keskenyebbre nem húzható; ez a határ az eredeti Picasáéval
-egyezik.
-
-### Melyik mappa melyik?
-
-Egy mappasor csak a mappa **nevét** mutatja, ezért két azonos nevű mappa
-egyformán néz ki. Ha rámutatsz egy sorra, buborékban megjelenik a mappa
-**teljes útvonala** — ebből látod, melyikről van szó. (Ilyen helyzet
-gyakran adódik: a duplikátum-kereső minden forrásmappában saját
-`Duplikátumok` alkönyvtárat hoz létre.)
-
-### Bélyegkép a mappaikon helyett
-
-A **Nézet ▸ Mappanézet ▸ Indexképek megjelenítése a könyvtárban**
-bekapcsolásával a hasáb sorain a kék mappaikon helyett a mappa egyik
-fotójának kis bélyegképe látszik. Ugyanaz a mappa mindig ugyanazt a képet
-kapja, futások között is. Alapból kikapcsolva indul, és a választásod
-megmarad. Induláskor ezek a kis képek gyorsan megjelennek, mert a program
-a már elkészült bélyegképeket használja. Ha egy mappában nincs fotó, a
-sorában a mappaikon marad.
-
-**A fanézetben ez mindig látszik**, a kapcsolótól függetlenül — ott ezért
-a menüpont szürke. A kapcsoló az egyszerű, egyszintű listára vonatkozik.
-
-A ▾ gomb menüjének **Indexképek megjelenítése a könyvtárban** tétele
-ugyanezt a kapcsolót állítja, tehát a két hely nem csúszhat szét.
-
-### A mappa dátuma
-
-A rácsban a mappa fejlécében ott áll a mappa dátuma. Ezt a benne lévő
-legkorábbi fénykép adja: elsősorban a felvétel ideje a fénykép
-EXIF-adatából, és ha az hiányzik — például képgenerátorból származó
-képeknél —, akkor a fájl ideje. Így felvételi idő nélküli képeknél sem
-marad üresen a fejléc, és a dátum szerinti rendezés is a helyére teszi
-az ilyen mappákat.
-
-A fájl idejét a program **az első beolvasáskor jegyzi fel, és utána nem
-frissíti**. Ez szándékos: a fájl módosítási idejét sok minden átírja
-(mentés, másolás, egy másik program), és enélkül ugyanaz a kép hol a
-rács elejére, hol a végére ugrott volna, a mappa fejléc-dátuma pedig
-elmozdult volna. Aminek van EXIF-felvételi ideje, arra ez nem hat.
-
-### A mappa fejlécének gombjai
-
-A mappa fejlécének jobb oldalán gombok állnak (hogy melyikek, azt az
-**Eszközök ▸ Gombok konfigurálása…** dönti el, lásd
-[Beállítások](beallitasok.md)):
-
-- Csillaggomb (súgója: **Csillagozott képek kijelölése**) - kijelöli a
-  mappa csillagozott képeit. Ha a mappában nincs csillagozott kép, a
-  gomb szürke.
-- **Mentés** - a kijelölt képek el nem mentett szerkesztéseit, illetve
-  forgatását írja a lemezre. Szürke, ha nincs mit menteni. Egy kép
-  elforgatása után azonnal használható.
-- Kollázsgomb - ha a mappában kijelöltél képeket, azokból nyit kollázst;
-  kijelölés nélkül a mappa összes képéből. Lásd [Kollázs](kollazs.md).
-- **Feltöltés** - a mappa összes képét feltölti a Google Fotókba, lásd
-  [Feltöltés a Google Fotókba](google-fotok.md). Mellette egy kis
-  nyílgomb (súgója: **Online opciók**) menüt nyit: a **Szinkronizálás
-  engedélyezése** tétel ugyanúgy a mappa feltöltését indítja, mint a
-  **Feltöltés** gomb. A menü többi tétele (láthatóság, méret, **Csak
-  csillagozott képek**, **Megtekintés online**, **Online állapot
-  frissítése**, **URL-cím másolása**, **Online album törlése**) szürke:
-  ezek a Picasa megszűnt online albumaihoz tartoztak, és nem működnek.
-
-### A mappa tulajdonságai
-
-A mappa sorára jobbgombbal kattintva a **Mappaleírás szerkesztése…**
-tétel, vagy a megnyitott mappára a **Mappa ▸ Leírás szerkesztése…**
-megnyitja a **Mappa tulajdonságai** ablakot. A mappalistában egy almappa
-nélküli mappa sorára **duplán kattintva** is ez az ablak nyílik meg (az
-almappás sor dupla kattintása továbbra is kinyitja vagy becsukja a
-sort). A mezői:
-
-- **Név:** — ide írva a mappát át is nevezheted. Az **OK** gomb átnevezi a
-  mappát a lemezen, a benne lévő képek, almappák és a `.picasa.ini` vele
-  együtt maradnak. Ha a név foglalt, érvénytelen, vagy a mappa egyik képe
-  épp szerkesztés alatt áll, **A mappa nem nevezhető át** címmel ablak
-  mondja meg az okot, és semmi nem változik. A beírt nevet a program
-  az eredeti Picasa szabálya szerint megtisztítja: a fájlnévben tiltott
-  jeleket (`< > : " / \ | ? *`) kihagyja, a tabulátort és a sortörést
-  szóközre cseréli, a név elejéről és végéről levágja a szóközt és a
-  pontot, a `con`, `prn`, `aux` és `nul` név végére pedig aláhúzást tesz.
-  A belső szóközöket nem vonja össze. Az **OK** a mappa nevét a mappa
-  `.picasa.ini` fájljába is beírja. Windowson a mező a mappa nevét
-  mutatja, nem a teljes útvonalát; ha pedig az átnevezést egy másik
-  program épp akadályozza, a program fél másodpercenként újrapróbálja,
-  legfeljebb öt másodpercig, és csak utána jelez hibát;
-- **Dátum:** — a mappa dátuma, a nyelvi beállításod szerinti alakban
-  (magyarul például `2026. 01. 01.`); a szabványos ÉÉÉÉ-HH-NN alakot is
-  elfogadja. A mező jobb szélén lévő naptár-ikonra (**Dátum
-  kiválasztása**) kattintva naptár nyílik a mező alatt: az **Előző hónap**
-  és a **Következő hónap** nyíllal lapozol, a napra kattintva a dátum a
-  mezőbe kerül. Menteni itt is az **OK** ment. Az **Automatikus dátum**
-  gomb törli a kézzel megadott értéket, és a mappa visszaáll a benne lévő
-  legkorábbi kép dátumára. Érvénytelen dátumnál az **OK** szürke, és egy
-  sor megmutatja, milyen alakban várja a program a dátumot;
-- **Zene:** — a **Zene használata diavetítéshez és mozgófilmes
-  prezentációhoz** jelölővel, és a **Tallózás…** gombbal választott hangfájllal
-  (Windowson `.mp3` vagy `.wma`, máshol `.mp3` vagy `.m4a`). Ez a zene szól
-  a mappa diavetítésénél és a mappából készített filmben. A fájlmező és a
-  gomb csak bejelölt jelölővel él;
-- **Leírás (opcionális):** — a mappa leírása.
-
-Az **OK** egyszerre menti a nevet, a dátumot, a zenét és a leírást, és
-bezárja az ablakot. A **Mégse** semmit nem ment.
-
-Az album tulajdonságai ugyanebben az ablakban nyílnak (lásd lentebb). A
-**Felvétel készítésének helye (opcionális):** mező meglévő mappánál is
-szerkeszthető: a beírt hely az **OK** gombra a mappa `.picasa.ini`
-fájljába kerül, és az ablak legközelebb már ezt mutatja. Ha a mentés nem
-sikerül (például írásvédett mappában), az ablak nyitva marad.
-
-### Mappa felosztása
-
-Ha egy mappában két esemény képei keveredtek - például egy kirándulás
-és utána egy születésnap -, a mappát kettévághatod. Jelöld ki azt a
-képet, amelyiktől kezdve a képek új mappába valók, kattints rá
-jobbgombbal, és válaszd a **Mappa felosztása itt...** tételt.
-
-Megnyílik a **Mappa tulajdonságai** ablak az új mappa adataival: a neve
-**Névtelen**, a dátuma a kijelölt kép dátuma. Ezeket átírhatod, és itt a
-helyet, a leírást és a zenét is megadhatod. Az **OK** után a program a
-mappa mellé, **ugyanabba a szülőmappába** új mappát hoz létre, és a
-kijelölt képtől a mappa végéig minden képet átköltöztet bele, majd
-átvált az új mappára. Ha a név már foglalt, a program számot tesz a
-végére (`_1`, `_2` …). A **Mégse** semmit nem változtat.
-
-A tétel csak mappában látszik - albumban és Emberek albumban nem.
-
-### A mappák sorrendje
-
-A **Nézet ▸ Mappanézet** almenü közepén, illetve az eszköztár ▾
-gombjának menüjében állítható:
-
-- **Rendezés létrehozási dátum alapján** (a ▾ gomb menüjében: **Rendezés
-  dátum alapján**)
-- **Rendezés a legutóbbi változtatások alapján**
-- **Rendezés méret alapján**
-- **Rendezés név alapján**
-- **Rendezés megfordítása** — mindegyikkel párosítható
-
-Ez a sorrend a bal hasábra **és** a rácsra is érvényes: a rácsban a
-mappák ugyanebben a sorrendben követik egymást, mint a hasábban.
-
-Dátum szerinti rendezésnél a hasábban évszámos fejlécek választják el az
-éveket. A legutóbbi változtatások szerinti rendezésnél hónaponként jön egy
-fejléc, például „Frissítve Március 2024": egy fejléc alá kerülnek azok a
-mappák, amelyek ugyanabban a hónapban változtak. Az első sor fölé egyik
-esetben sem kerül fejléc. Méret és név szerinti rendezésnél nincs
-fejléc.
-
-### Egy mappán belül a képek sorrendje
-
-A mappára jobbgombbal kattintva a **Mappa rendezésének alapja** almenüben:
-**Dátum**, **Név**, **Méret** vagy **Szín** szerint, illetve **Fordított
-sorrend**. A főmenü **Mappa ▸ Rendezés** almenüjének **Dátum**, **Név**,
-**Méret** és **Fordított sorrend** tétele ugyanezt teszi a kijelölt
-mappával.
-
-A rendezés **egyszeri**: a program a választott szempont szerint egyszer
-sorba rakja a mappa képeit, és ezt a sorrendet a mappa **kézi
-sorrendjeként** jegyzi meg (lásd lentebb). Csak az adott mappát érinti,
-a többi mappa sorrendje marad. A **Fordított sorrend** a mostani
-sorrendet fordítja meg. Utána a képeket húzással tovább igazíthatod.
-
-A **Név** szerinti rendezés a számokat számként kezeli: a `kep2.jpg` a
-`kep10.jpg` elé kerül, nem mögé. A kis- és nagybetű nem számít. A
-számmal kezdődő nevek jönnek elöl, utánuk az ékezetes (vagy más, nem
-angol ábécébeli) betűvel kezdődők, és csak ezek után az A-tól Z-ig
-tartó nevek: az `Ábel.jpg` tehát az `alma.jpg` elé kerül. Az eredeti
-Picasa is így rendez.
-
-> A **Mappa ▸ Rendezés ▸ Legutóbbi változtatások** tétel kivétel: ez nem
-> a képeket rendezi, hanem azt, hogy a **mappák** milyen sorrendben
-> kövessék egymást a rácsban, a legutóbb változott mappával kezdve. Ez a
-> tétel saját PicasaPy-funkció (kék felirat jelzi), az eredeti Picasában
-> nem volt meg. Ha ezt választod, pipa áll mellette, és a rács ezt a
-> sorrendet követi a hasáb rendezése helyett. Kikapcsolni úgy tudod, ha
-> újra rákattintasz, vagy ha a bal hasáb rendezését átállítod: ilyenkor a
-> rács ismét a hasáb sorrendjét követi.
-
-A **Szín** szerinti rendezés a képek uralkodó színe szerint sorakoztat: a
-színes képek jönnek elöl, a szivárvány sorrendjében, utánuk a
-színtelenek. A színeket a program a háttérben méri fel; ha egy mappát
-épp most olvasott be, és ez még nem készült el, a **Szín** szerinti
-rendezés nem változtat semmit. Várj egy kicsit, és válaszd újra.
-
-### Kézi sorrend: húzd oda, ahova való
-
-A képeket egérrel is átrendezheted: fogd meg a kijelölt képeket, és húzd
-őket arra a helyre, ahol állniuk kell. A rács mutatja, hova esnek majd.
-Ha csak egy kicsit mozdítod meg őket, és a saját helyükön engeded el, a
-sorrend nem változik.
-
-A kézi sorrend a mappa mellé, a `.picasa.ini` fájlba kerül. Megmarad a
-következő indításig, és a mappával együtt másik gépre is átvihető. A
-**Mappa rendezésének alapja ▸ Kézi sorrend** tétel a tárolt kézi sorrendet
-állítja vissza a rácson.
-
-Egy húzás mindig **egy mappán belül** marad: több mappa képeit egyszerre
-nem lehet egymás közé rendezni. (Ha egy kijelölést a bal hasábon egy
-**másik mappára** húzol, az nem átrendezés, hanem áthelyezés - lásd
-[Fájlműveletek](fajlmuveletek.md).)
-
-### Ugrás a következő mappára a görgetősávról
-
-A rács görgetősávjának tetején és alján egy-egy **kettős nyíl** ül:
-**Előző album** és **Következő album**. Ezekkel a rácsban a következő,
-illetve az előző **címsorra** ugrasz — vagyis a következő mappa vagy
-album elejére —, anélkül, hogy végiggörgetnéd a képeket. Nyomva tartva
-ismételnek.
-
-## Albumok
-
-Az album **nem mozgat fájlokat** — csak egy összeállítás. Ugyanaz a kép
-több albumban is szerepelhet.
-
-- A **Fájl ▸ Új album…** (Ctrl+N) parancs és az eszköztár **+** gombja,
-  ahogy az eredeti Picasában, mindig **üres** albumot készít, a kijelölt
-  képektől függetlenül, és kijelölés nélkül is elérhető. Megnyílik az
-  **Album tulajdonságai** ablak: a név mezőben **Névtelen**, a dátum
-  mezőben a mai nap áll. Az **OK** után létrejön az üres album, és rögtön
-  meg is nyílik; a **Mégse** után nem készül album, és a nézet meg a
-  kijelölés változatlan marad. Az üres albumot utólag töltöd fel
-  képekkel, például ráhúzással. Amíg az album üres, a PicasaPy csak a
-  saját adatbázisában tartja nyilván, a képmappák `.picasa.ini` fájljához
-  **nem nyúl**. Amikor az első képet hozzáadod, az album a nevével és
-  adataival együtt a kép mappájának `.picasa.ini` fájljába kerül, ahogy
-  bármelyik más album. Az üres album is átnevezhető, szerkeszthető és
-  törölhető.
-- A kijelölt képekből a képek helyi menüjének **Új album…** tételével
-  készítesz albumot. Ilyenkor is az **Album tulajdonságai** ablak nyílik
-  meg, és az **OK** után az album a kijelölt képekkel készül el.
-- Meglévő albumhoz a kép helyi menüjének **Hozzáadás az albumhoz**
-  almenüjén át adsz hozzá képet. Ugyanez elérhető a képtálca
-  album-gombjával: ez egy fölfelé nyíló menüt nyit, akkor is, ha még
-  nincs saját albumod. A menü sorai: **Képernyővédő** (a kijelölt képeket
-  a képernyővédőhöz adja, lásd [Képernyővédő](kepernyovedo.md)),
-  **Csillagozott képek** (a kijelölt képek csillagát kapcsolja), utána a
-  saját albumaid, végül az **Új album...**, ami az **Album
-  tulajdonságai** ablakot nyitja, és az **OK** után a kijelölt képekkel
-  készít új albumot a megnyitott mappában.
-- Kivenni a **Eltávolítás az albumból** paranccsal tudsz. A program
-  rákérdez — az ablak **Elemek eltávolítása**, a gomb **Kép
-  eltávolítása** (több képnél **Képek eltávolítása**) —, és a fájlhoz nem
-  nyúl, csak az összeállításból veszi ki. A kérdés a **Beállítások ▸
-  Általános** lapon kikapcsolható („Eltávolítás az albumból megerősítés
-  nélkül").
-- Képeket egy meglévő album sorára húzva azok **abba az albumba**
-  kerülnek. Amíg egyetlen albumod sincs, az **Albumok** csoport alatt ott
-  áll a „Képeket idehúzva új albumot hozhat létre." sor. Erre ejtve a
-  képeket megnyílik az **Album tulajdonságai** ablak (a név és a mai
-  dátum kitöltve); az **OK** után létrejön és megnyílik az új album a
-  képekkel, a **Mégse** után nem változik semmi.
-- Albumnézetben a **Beillesztés** (menüből vagy Ctrl+V-vel) a vágólapon
-  lévő képeket az albumhoz adja: fájlt nem másol, és nem kérdez. A már
-  az albumban lévő kép nem kerül be kétszer, és a **Kivágás** ilyenkor
-  sem töröl semmit a forrásból. Húzás közben a célsor kék hátteret
-  kap, hogy lásd, hova esnek majd a képek.
-
-A **Csillagozott képek** egy állandó album: minden csillaggal megjelölt
-képet mutatja.
-
-Fölötte áll a **Legutóbb frissítve** különleges album, a neve mellett
-zárójelben a képek számával. Azokat a képeket gyűjti össze, amelyeknek
-a dátuma az elmúlt hét napba esik, legfeljebb 250 darabot; a legutóbb
-felvett kép áll legelöl. A dátum a kézzel beállított dátum, ennek
-hiányában a fényképezőgép által rögzített felvételi dátum, és csak ha
-egyik sincs, a fájl utolsó módosításának ideje. Ha az album üres, a sora
-nem látszik a hasábon; amint kerül bele kép, megjelenik. Ezt az albumot nem te állítod össze,
-és nem is törölheted: a helyi menüjében az **Album törlése** szürke,
-ahogy a **Feltöltés a Google Fotókba...** is. A helyi menü **Az összes
-kép kijelölése**, **Kijelölés törlése** és **Kiválasztás megfordítása**
-tétele a rács kijelölését állítja, az **Exportálás HTML-oldalként...**
-pedig a weboldal-exportot nyitja meg.
-
-### Az album nevének és adatainak átírása
-
-Az album sorára jobbgombbal kattintva az **Albumleírás szerkesztése…**
-tétel megnyitja az **Album tulajdonságai** ablakot. Öt mezője van:
-**Név**, **Dátum**, **Zene**, **A felvétel helye** és **Leírás**. A mentés minden
-olyan mappa `.picasa.ini` fájljába átvezeti a változást, ahol az albumnak
-van tagja.
-
-Ugyanez az ablak nyílik meg a mappáknál is (**Mappaleírás
-szerkesztése…**) — az eredeti Picasa is egy ablakot használ a kettőre.
-Mappánál a mezők kicsit mások (lásd fent, **A mappa tulajdonságai**).
-
-### Album törlése
-
-Az album sorára jobbgombbal kattintva az **Album törlése** tétel előbb
-rákérdez: „Biztosan törli a(z) "*név*" albumot?" Az ablakban két gomb
-van, az **Album törlése** és a **Nem**. A fókusz a **Nem** gombon áll,
-tehát egy véletlen Enter megtartja az albumot. Az **Album törlése**
-gombbal jóváhagyva a program az albumot minden olyan mappa
-`.picasa.ini` fájljából kiveszi, ahol tagja volt. **A képek megmaradnak**
-a mappáikban, és a többi albumhoz sem nyúl — csak ez az egy összeállítás
-szűnik meg.
-
-### Az album képeinek sorrendje
-
-Az album sorára jobbgombbal kattintva az **Album rendezésének alapja...**
-almenüben egyszer sorba rakhatod az album képeit **Dátum**, **Név** vagy
-**Méret** szerint; ha közben a **Shift** billentyűt nyomva tartod, a
-sorrend csökkenő lesz. A **Fordított sorrend** a mostani sorrendet
-fordítja meg.
-
-Az album képeit **húzással** is átrendezheted, ugyanúgy, mint a mappáét.
-
-Az album sorrendje a képek mellé, a `.picasa.ini` fájlba kerül, ezért
-újraindítás után is megmarad. Csak az adott albumot érinti: a képek
-mappájában és a többi albumban a sorrend marad.
-
-### Az Album menü albumnézetben
-
-A **Mappa** menü parancsai a **megnyitott mappára** hatnak. Ha egy
-albumot nyitsz meg, a menüsorban a **Mappa** helyén **Album** áll, ahogy
-az eredeti Picasában. Az első tétele, az **Albumleírás szerkesztése…** a
-nyitott album **Album tulajdonságai** ablakát nyitja meg (lásd fent).
-Mappanézetben ugyanezen a helyen a mappa leírását szerkeszted.
-
-Album vagy Emberek-album nézése közben a program a korábban nézett
-mappát megjegyzi, de a menü **Keresés a lemezen**, **Eltávolítás a
-Picasából…** és **Áthelyezés…** tétele ilyenkor **szürke**, így
-véletlenül sem a korábbi mappára hat. Ha ilyenkor mappát akarsz
-kezelni, előbb kattints a mappára a bal hasábon.
-
-A **Törlés…** tétel albumnézetben a **megnyitott albumot** törli,
-legyen az saját album vagy Emberek-album; a képfájlok megmaradnak. A
-törlés után a könyvtár eleje látszik. Keresés közben a tétel szürke. Egy
-megnyitott **üres** albumot a **Delete** billentyű megerősítés nélkül
-töröl.
-
-## Gyűjtemények
-
-A gyűjtemény a mappák rendezésére való: több mappát fogsz össze egy név
-alá. A hasábon a gyűjtemény fejlécére kattintva nyitod és csukod.
-
-- A mappa helyi menüjének **Áthelyezés gyűjteménybe** almenüje
-  felkínálja a hat beépített gyűjteményt (**Exportált képek**,
-  **Mappák**, **Rejtett mappák**, **Egyebek**, **Projektek**,
-  **Webalbumok**) és a saját gyűjteményeidet. A mappa mostani
-  gyűjteménye pipával jelölt és szürke. A **Rejtett mappák** választása
-  a mappát elrejti (lásd lentebb).
-- **Új gyűjtemény…** ugyanebből az almenüből.
-- A gyűjtemény fejlécére jobbgombbal kattintva **átnevezheted** vagy
-  **eltávolíthatod**. A gyűjtemény eltávolítása a mappáidat nem bántja.
-- Ugyanitt a **Jelszó megadása/módosítása...** tétellel jelszóval
-  zárhatod le a gyűjteményt (lásd lentebb).
-
-Azt, hogy egy mappa melyik gyűjteménybe tartozik, a program a mappa
-saját `.picasa.ini` fájljába írja, ahogy az eredeti Picasa is. A
-besorolás ezért a mappával együtt költözik, és a program újratelepítése
-után is megmarad. Ha egy gyűjteményt eltávolítasz, a mappái visszakerülnek
-a **Mappák a lemezen** csoportba.
-
-Ha az utolsó nyitott gyűjteményt is bezárnád, a program figyelmeztet:
-utána a rács üres lesz, amíg nem nyitsz ki valamit.
-
-### Jelszóval védett gyűjtemény
-
-A saját gyűjteményeidet jelszóval zárhatod le, ugyanúgy, mint a
-**Rejtett mappákat**.
-
-1. Kattints a gyűjtemény fejlécére a **jobb** egérgombbal, és válaszd a
-   **Jelszó megadása/módosítása...** tételt. Megnyílik a **Jelszó
-   megadása** ablak.
-2. Írd be a jelszót, majd még egyszer az **Ellenőrizze a jelszavát**
-   mezőbe. Amíg a kettő eltér, az ablak kiírja: **A jelszavak nem
-   egyeztek.**
-3. Kattints a **Jelszó megadása/módosítása...** gombra.
-
-A gyűjtemény ettől kezdve **zárva** van: a fejléce látszik, de a mappái
-eltűnnek alóla, és a képeik a rácsban sem jelennek meg. Kinyitni
-ugyanezzel a tétellel tudod: írd be a jelszót, és kattints a
-**Megnyitás** gombra. Rossz jelszónál az ablak nyitva marad, és kiírja:
-**Adjon meg érvényes jelszót.** A feloldás csak arra az egy
-gyűjteményre szól, és a program bezárásáig tart; a következő indításkor
-a gyűjtemény újra zárva lesz.
-
-Ha már van jelszó, az ablakban a jelenlegi jelszó beírása után két gomb
-is használható:
-
-- **Jelszó megadása/módosítása...** - új jelszót adhatsz meg (kétszer
-  beírva);
-- **A jelszó törlése** - leveszed a zárat.
-
-A gyűjtemény átnevezése után a jelszó megmarad. A jelszót a program
-nem a mappák `.picasa.ini` fájljába írja, hanem a saját beállításai
-közé, és nem a jelszót magát tárolja, csak egy belőle képzett
-lenyomatot. Ez is csak a PicasaPy felületén rejti el a képeket: a
-fájlok a lemezen bármelyik fájlkezelővel megnyithatók.
-
-## Projektek
-
-A **Projektek** csoportban azok a mappák jelennek meg, amiket maga a
-program hoz létre: **Kollázsok**, **Mozgófilmek**, **Exportált képek**.
-Ide kerülnek az általad készített kollázsok, filmek és exportok, hogy ne
-kelljen keresgélni őket.
-
-Az **Exportált képek** a legutóbbi húsz export célmappáját tartja
-számon; a fájlkezelőben törölt vagy átnevezett mappák maguktól
-kikerülnek a listából.
-
-## Az indexképek
-
-- **Nézet ▸ Kis indexképek** (Ctrl+1) és **Normál indexképek** (Ctrl+2)
-  váltja a méretet. Finomabban a képtálca jobb szélén lévő
-  nagyítás-csúszkával állíthatod. A **Kis indexképek**, a **Normál
-  indexképek** és a **Szerkesztési nézet** tétel közül mindig pontosan
-  az áll pipával, amelyik az éppen látható nézetet adja: szerkesztési
-  nézetben az utolsó, különben az aktuális indexképméret tétele. A
-  csúszkával beállított köztes méretnél egyik indexkép-tételen sincs
-  pipa. A beállított méret újraindítás után is megmarad. Az
-  Emberek-albumok külön méretet jegyeznek meg, így ott más méretet
-  használhatsz, mint a mappáidnál.
-- **Nézet ▸ Indexkép felirata** almenüben választhatod, mi legyen a kép
-  alatt: **Nincs**, **Fájlnév**, **Képfelirat**, **Címkék** vagy
-  **Felbontás**.
-
-### Kis képek: alapból el vannak rejtve
-
-A rács **alapból csak a nagy képeket mutatja**, ahogy az eredeti Picasa is.
-Ami nagyon kicsi — például egy legfeljebb 200 képpont hosszú ikon —, vagy
-kis területű és szélsőségesen keskeny sáv, az nem látszik a rácson.
-Ha egy kép „eltűnt" a mappából, érdemes ezt ellenőrizni. Videókat és a
-mérettel nem rendelkező bejegyzéseket ez nem érint.
-
-A **Nézet ▸ Kis képek** kapcsoló a kisebb képeket is megjeleníti: pipával
-látszanak, pipa nélkül (ez az alapállás) nem. A beállítás megmarad a
-következő indításig. A fájlokhoz ez nem nyúl, csak azt dönti el, mi kerül a
-rácsra.
-
-A kapcsoló a bal hasábot is követi: a mappák melletti darabszám csak a
-látható képeket számolja, és az a mappa, amelyben csak kis képek vannak,
-pipa nélkül nem jelenik meg a bal hasábon.
-
-### Megjelenítési mód az indexképeken
-
-A **Nézet ▸ Megjelenítési mód** almenü választása — köztük a **16 bites
-(szemcsézett)** mód — az indexképeken is látszik. Lásd:
-[Nézegetés](nezegetes.md).
-
-### Kép húzása másik programba
-
-A rácsból vagy a képtálcáról a képeket **kihúzhatod más programba** is —
-például egy levélbe vagy egy fájlkezelő ablakába. A másik program
-**fájlként** kapja őket: a kijelölés összes képét, nem csak azt, amelyiket
-megfogtad. A tálcáról a tálca **saját kijelölése** megy, akkor is, ha a
-képek több mappából valók. A program közben a fájlokat nem módosítja. (A
-mappák és albumok közti húzás ettől független, lásd fent.)
-
-### Nagyító a rácson
-
-A képtálca nagyítás-csúszkája mellett balra van egy kis **nagyító**
-gomb (buboréksúgója: „Nagyító — húzd a képek fölött"). Bekapcsolva a
-gomb kék hátteret kap, és onnantól a rácson **nyomva tartva húzva** egy
-kis ablak jelenik meg a kurzor alatt: benne a kép a teljes felbontásból,
-1:1-ben, tehát részletesebben, mint maga az indexkép. Puszta kattintásra
-nem történik semmi — húzni kell. Ugyanezzel a gombbal kapcsolod ki.
-
-### Gyors előnézet a Ctrl+Alt billentyűvel
-
-Ha a rácsban a **Ctrl** és az **Alt** billentyűt egyszerre nyomva tartod,
-a **kijelölt kép** nagyban megjelenik egy külön kis ablakban, az ablak
-közepén. Elengedve eltűnik. Így a nézőbe lépés nélkül is jobban
-megnézheted a képet.
-
-Néhány feltétele van:
-
-- a kijelölt kép számít, nem az, amelyik fölött az egér áll;
-- videóra nem jelenik meg;
-- csak akkor működik, ha a képrács **elég széles** (körülbelül 1024
-  képpontnál szélesebb) - kis ablakban vagy keskeny rácsnál nem jön elő.
-
-## A képtálca
-
-Az ablak alján lévő tálca mindig a jelenlegi kijelölést mutatja. A kék
-csík fölötte kiírja, hány kép van benne, milyen dátumtartományból, és
-mekkora helyet foglalnak.
-
-A csíkon a dátum **két alakban** jelenhet meg. Ha a kijelölt képek
-mindegyike ugyanarról a napról való, egyetlen dátum áll ott; ha többről,
-akkor a legkorábbi és a legkésőbbi dátum. A méret felirata is ehhez
-igazodik. A csík végén — ha van mit kiírni — ott áll még, hogy a
-kijelölésben **mely címkék** szerepelnek, és hány képen (például
-`Címkék: nyaralás (12)`). Címke nélküli kijelölésnél ez a rész elmarad.
-
-A tálca akkor hasznos igazán, ha **több mappából** akarsz képeket
-összeszedni — például egy kollázshoz:
-
-- **Kijelölt elemek megőrzése** — rögzíti a mostani tartalmat, így másik
-  mappára lépve sem tűnik el. Ettől kezdve az újabb kijelöléseidet
-  hozzáadhatod.
-- **Törlés a tálcáról** — kiüríti.
-
-A rácsból képeket egérrel **a tálcára is húzhatsz**: elengedve
-felkerülnek, és a tálca meg is tartja őket, mintha a **Kijelölt elemek
-megőrzése** tételt választottad volna.
-
-A **Ctrl+H** ugyanazt csinálja, mint a tálca helyi menüjének
-kijelölés-megtartó tétele: rögzíti a kijelölést. Nézőben nem működik.
-
-Ha egy **kollázs** készítése közben a **kollázs lapjáról** a könyvtárba
-lépsz, hogy még képeket gyűjts, a tálca fölött egy sáv jelenik meg ezzel
-az üzenettel: „Jelölje ki azokat az elemeket, amelyeket a projekt
-kliptálcájára fel szeretne venni, majd a »Vissza« gombra kattintva térjen
-vissza a projekthez". A **Vissza a kollázshoz** gombbal visszalépsz a
-kollázsra, a sáv jobb szélén lévő **×** pedig csak elrejti az üzenetet — a
-kollázs lapja nyitva marad. Lásd [Kollázs](kollazs.md).
-
-Ugyanez a sáv jelenik meg, ha a **Mozgófilmkészítés** lap **Továbbiak...**
-gombjával lépsz a könyvtárba; ilyenkor a gomb felirata **Vissza a
-Mozgófilmkészítés párbeszédpanelhez**. Lásd [Mozgófilm](mozgofilm.md).
-
-### Ha albumra kattintasz
-
-Ha a bal hasábon egy **albumot** választasz ki, és közben egyetlen kép
-sincs kijelölve, a tálcán nem bélyegképek sorakoznak, hanem **egyetlen
-borítókép** a felirattal, hogy mi van kiválasztva és hány kép van benne
-— például `Kiválasztott album - 12 fotó`. Amint kijelölsz egy képet, a
-bélyegképek veszik át a helyét. Egy **személy albumánál** (az Emberek
-csoportban) ugyanígy egyetlen kép áll a tálcán: a személy arcképe, a
-kiválasztott album képszámával. A mappákra ez nem vonatkozik: a
-mappanézet megszokott kinézete nem változik. Kivétel az **Áthelyezés új
-mappába…** után frissen kijelölt új mappa: ott a tálca egy ideig
-ugyanígy egyetlen borítóképet mutat (lásd [Fájlműveletek](fajlmuveletek.md)).
-
-A tálcának **saját kijelölése** van, a rácsétól függetlenül. A tálcán
-egy képre kattintva kijelölöd (kék kerettel jelöli), Ctrl-lal
-hozzáveszel vagy elveszel egyet, Shift-tel tartományt jelölsz. A rácsban
-végzett kijelölés ezt nem törli.
-
-A tálcán lévő képre jobbgombbal kattintva: **Megjelenítés és
-szerkesztés**, forgatás, **Keresés a lemezen**, **Tulajdonságok**,
-valamint **Kijelölés eltávolítása** — ez utóbbi a **tálcán** kijelölt
-képeket veszi ki a tálcáról. A tálcán a **Kijelölés megtartása**
-paranccsal is rögzíthetsz.
-
-A tálca jobb szélén van a **Nagyító** is: rákattintva, majd a képek fölé
-húzva nagyítva látod a részleteket.
-
-A tálca kimeneti gombsora (**Nyomtatás**, **E-mail**, **Exportálás**,
-**Kollázs**, **Film**) keskeny ablakban nem fér ki egészen. Ilyenkor
-a sor végén megjelenik a **További lehetőségek…** gomb, és a ki nem
-férő gombok alatta, a gombra kattintva felnyíló függőleges oszlopban
-érhetők el. Az oszlopban ugyanúgy ikon és felirat áll, mint a sávban, és
-a tétel szürke, ha a hozzá tartozó gomb is az volna.
-
-A tálca zöld **Feltöltés a Google Fotókba** gombja a tálca összes képét
-feltölti a Google Fotókba, miután a Beállításokban bejelentkeztél. Lásd
-[Feltöltés a Google Fotókba](google-fotok.md).
-
-A kimeneti gombsorra jobbgombbal kattintva a **Gombok konfigurálása…**
-tétel ugyanazt az ablakot nyitja meg, mint az **Eszközök ▸ Gombok
-konfigurálása…** menüpont (lásd [Beállítások](beallitasok.md)).
-
-## A képek dátumának módosítása
-
-Ha egy képnek rossz a dátuma — például a gép órája rosszul volt beállítva
-—, javíthatod. Jelöld ki a képeket, majd **Eszközök ▸ Dátum és idő
-beállítása…**. Ha a nézőben vagy, az ablak az éppen látott képre
-nyílik; mappanézetben kijelölés nélkül a mappa képeire. A **Fotó dátumának módosítása - N elem.** ablakban
-(egyetlen képnél csak **Fotó dátumának módosítása**) látod az első
-kép bélyegképét (több kijelölt képnél a rácsban elsőként álló képét, és
-a mezők is az ő dátumával nyílnak) és a **Jelenlegi fotódátum**át: a dátum és az idő két
-külön, szürke (nem szerkeszthető) mezőben áll, ahogy az eredeti
-Picasában. Megadhatod az **Új
-fotódátum**ot (a dátumra kattintva naptár nyílik) és az **Új fotó
-időpontja**t. Két mód közül választasz:
-
-- **Minden fotó dátumának eltolása ugyanannyival** — a program az első
-  kép régi és új dátuma közti különbséget adja hozzá az összes kijelölt
-  kép saját idejéhez, tehát a képek közti időkülönbségek megmaradnak;
-- **Minden fotó dátumának és idejének beállítása ugyanarra** — mindegyik
-  kép ugyanazt a dátumot és időt kapja.
-
-Az **OK** menti a változtatást. Amíg a képek dátuma íródik, egy kis
-**Fotók dátumának beállítása** ablak forgó jelzéssel mutatja, hogy a
-munka folyik; ha kész, magától eltűnik. Ahogy az eredeti Picasa is, az új
-felvételi dátumot **beleírja a képfájl EXIF-adataiba**, és ha a fájlban
-XMP- vagy IPTC-dátum is van, azt is átírja. A fájl lemezen
-látható időbélyegeihez (például a módosítás idejéhez) **nem nyúl**: azok
-ugyanazok maradnak, mint előtte. A `.picasa.ini` fájlhoz sem nyúl. Ezután
-a program újraolvassa a mappát, így a rács, a dátum szerinti rendezés és
-a **Tulajdonságok** panel már az új dátumot mutatja - és mivel a fájlban
-van, más program is ezt látja.
-
-Az EXIF-dátum írása **JPEG** képeken működik. Ahová nem lehet dátumot
-írni - **videóknál**, más formátumú képeknél, vagy ha a fájl írásvédett
--, a program az új dátumot a saját katalógusában jegyzi meg. A PicasaPy
-onnantól ezt mutatja és ez szerint rendez, újraindítás és a mappa
-újraolvasása után is; maga a fájl viszont nem változik, tehát más
-program a régi dátumot látja.
-
-## A Tulajdonságok panel
-
-A jobb oldali fiók (a **Ctrl+0**-val, vagy a fiók szélén lévő keskeny,
-nem látható sávra kattintva nyitod és zárod) **Tulajdonságok** panelje
-(**Alt+Enter**, vagy a képtálca panelkapcsolójáról) a kijelölt kép adatait mutatja. A panel
-címe a kép nevével kezdődik („*kep.jpg* tulajdonságai:"). Legfelül a
-**Hely** (a fájl útvonala), a **Fájlméret** és a **Méretek** áll, alattuk a felvétel adatai:
-a **Fényképezőgép gyártmánya** és **típusa**, a felvétel és a digitalizálás
-ideje, a **Fájl dátuma**, a tájolás, a **Vaku** állása, az **Objektív**
-neve, a **Fókusztávolság**, a **CCD szélessége**, az **Exponálási idő**, a
-**Rekesz**, az **F-érték**, az ISO, a **Fehéregyensúly**, a **Fénymérés
-módja**, az **Exponálási program**, a **Tömörítés**, a **Színtér** és a
-**JPEG minőség**, végül a **Címkék**, a **Személycímkék** (a képen
-megnevezett emberek, többször szereplő névnél a darabszámmal, például
-„Anna (2)") és a GPS-koordináták.
-
-A panel helyi menüje attól függ, **melyik sorra** kattintasz a jobb egérgombbal
-(kijelölt kép mellett):
-
-- a **Fényképezőgép dátuma** során a **Dátum és idő beállítása…** tétel
-  áll, ami a dátumállító ablakot nyitja (lásd fent, **A képek dátumának
-  módosítása**);
-- a címkék során a **Szerkesztési címkék** tétel áll, ami a **Címkék**
-  panelre vált;
-- a többi soron és a panel üres részén nem nyílik menü.
-
-Ha van kijelölés, a panelen egy **Kulcsszavak** gomb is áll, mellette a
-kijelölés címkéivel. A gomb szintén a **Címkék** panelre vált, ahol a
-címkéket hozzáadhatsz és eltávolíthatsz (lásd [Csillagok, feliratok,
-címkék](csillag-felirat-cimke.md)).
-
-A sorrend ugyanaz, mint az eredeti Picasában. Amiről a fájlban nincs adat,
-annak **a sora sem jelenik meg** — a panel tehát képenként rövidebb vagy
-hosszabb. Videónál a három felső sor után a videó adatai jönnek: a
-**Mozgófilm adatai** sor a formátumot, a **Képkockasebesség** sor a
-másodpercenkénti képkockák számát (például `25 fps`), a
-**Mozgófilm hossza** pedig a hosszt perc:másodperc (hosszabb videónál
-óra:perc:másodperc) alakban.
-
-### Az objektív neve
-
-Ha a képben **XMP-adat** is van — ilyet a legtöbb szerkesztőprogram ír a
-fájlba —, és abban ott az objektív neve, a program **azt** mutatja, és
-tovább nem is keres. Ez az eredeti Picasa sorrendje.
-
-Egyébként: a legtöbb fényképezőgép nem írja le az objektív nevét emberi
-nyelven, csak egy azonosítót hagy a fájlban. **Canon- és Nikon-gépek
-képein** a program ezt az azonosítót feloldja, és az **Objektív** sorba a
-valódi objektívnevet írja — ugyanabból a listából, amit az eredeti Picasa
-is használt. Ha egy azonosítóhoz több objektív tartozik, a gyújtótávolság
-és a rekesz alapján választ közülük.
-
-Ha a fájl maga is tartalmaz objektívnevet, de a feloldás nem ad találatot, a
-fájlban lévő név marad. Ha az sincs, a program a fájlból kiolvasott
-gyújtótávolságból és rekeszből állít össze egy nevet — például
-`18-55mm f/3.5-5.6`. Más gyártók gépeinél egyelőre az marad, amit a fájl
-ír.
-
-### Tömörítés és fehéregyensúly
-
-A **Tömörítés** sor a kép tárolási módját nevezi meg: **Tömörítetlen**,
-**JPEG**, **LZW**, **JPEG 2000**, **Veszteség nélküli tömörítés**,
-illetve a gyártó-specifikus nyers formátumok (**Nikon NEF-tömörítésű**,
-**Sony ARW-tömörítésű**, **Pentax PEF-tömörítésű** és a többi) —
-összesen 36-féle kódot ismer fel. Ha a fájlban olyan kód áll, amit a
-lista nem ismer, a **számot** írja ki.
-
-Ugyanez áll a **Fehéregyensúly** sorra: **Automatikus** vagy **Kézi**, és
-ha a fájl ettől eltérő kódot tárol, a szám látszik. Így a sor akkor sem
-marad üresen, ha a fényképezőgép valami szokatlant írt bele.
-
-## Rejtett képek
-
-Egy képet a **Kép ▸ Elrejtés** paranccsal vagy a **kép helyi menüjének
-Elrejtés** tételével tüntethetsz el a nézetből — a fájl a lemezen marad.
-A **Kép ▸ Elrejtés** csak a kijelölés látható képeit rejti el; ha a
-kijelölésben már rejtett kép is van, azt nem hozza elő.
-A bal hasábon a mappa melletti szám csak a látható képeket számolja,
-tehát elrejtés után csökken (ha a **Nézet ▸ Rejtett képek** be van
-kapcsolva, a rejtetteket is beleszámolja). Az a mappa, amelyben már csak rejtett kép
-van, a hasábon marad, 0 darabszámmal.
-A rejtett képek előhozásához kapcsold be a **Nézet ▸ Rejtett képek**
-pontot. Visszahozni a **Kép ▸ Megjelenítés** paranccsal tudod: a
-kijelölt képek közül csak a rejtetteket teszi újra láthatóvá, a már
-látható képeket nem rejti el. A tétel csak akkor használható, ha a
-kijelölésben van rejtett kép; különben szürke. A kép helyi menüjében is ott van, ugyanennek
-a tételnek a helyén **Megjelenítés**-re vált. A helyi menü tétele **a felirata szerint** hat a
-teljes kijelölésre: ha rejtett képre kattintottál a jobb egérgombbal, a
-**Megjelenítés** minden kijelölt képet megjelenít, ha láthatóra, az
-**Elrejtés** mindet elrejti, vegyes kijelölésnél is. A néző helyi
-menüje ugyanígy működik.
-
-Egész mappát is elrejthetsz: jelöld ki, majd **Mappa ▸ Elrejtés**, vagy a
-mappa helyi menüjében **Mappa elrejtése**. Album- és személynézetben nincs
-kijelölt mappa, ezért ott a **Mappa ▸ Elrejtés** és a **Mappa ▸
-Megjelenítés** szürke. A mappa eltűnik a bal hasábról;
-a **Nézet ▸ Rejtett képek** bekapcsolásával a **Rejtett mappák** között
-látod viszont. Visszahozni a **Mappa ▸ Megjelenítés** paranccsal tudod
-(ez csak rejtett mappán használható, látható mappán szürke), vagy
-a mappa helyi menüjének **Mappa megjelenítése** tételével: ehhez
-előbb kapcsold be a **Nézet ▸ Rejtett képek** pontot, és jelöld ki a mappát a
-**Rejtett mappák** között. A mappa ugyanúgy a
-lemezen marad.
-
-A rejtett mappa **képei máshol sem bukkannak fel**: a keresés, a szűrők
-(csillag, film, arc, kor), az Emberek nézet, az idővonal, az albumok, a
-térkép, a hasonló képek és a másodpéldányok keresése, a diavetítés, a
-képernyővédő és a képtálca is kihagyja őket. Csak akkor látszanak, ha a
-**Nézet ▸ Rejtett képek** be van kapcsolva (jelszó esetén a feloldás
-után).
-
-Az elrejtés a **mappa saját `.picasa.ini` fájljába** íródik, ugyanúgy,
-ahogy a Picasa tette. Ezért a mappa akkor is rejtett marad, ha a program
-újraolvassa a könyvtárat, és a régi Picasában elrejtett mappák itt is
-rejtve jelennek meg. Ha a `.picasa.ini` nem írható, a program szól: a
-mappa ilyenkor nálunk rejtett, de a Picasa nem fogja rejtettnek látni.
-Egy **nem elérhető** mappát (például lecsatolt meghajtón) nem lehet
-újra megjeleníteni, amíg vissza nem tér; addig rejtett marad.
-
-Rejtett mappát **gyűjteménybe sem tehetsz át** — előbb szüntesd meg a
-rejtését.
-
-### A rejtett mappák jelszava
-
-A **Rejtett mappák** jelszóval zárható le. Ha van jelszó, a **Nézet ▸
-Rejtett képek** bekapcsolása előbb ezt kéri.
-
-Ha még nincs jelszavad, egy mappa elrejtése után a program rákérdez:
-„A "Rejtett mappák" gyűjteményt jelenleg nem védi jelszó. Szeretne most
-megadni egy jelszót?" A **Jelszó hozzáadása** gomb rögtön a jelszó
-ablakát nyitja (ezen áll a fókusz, így az Enter is ezt választja), a
-**Jelszó hozzáadásának mellőzése** kihagyja. Más gomb nincs. Ha
-bejelölöd a **Ne kérdezzen újra.** négyzetet, és a mellőzést választod,
-a kérdés többé nem jön elő. A mappa felfedése és a **Nézet ▸ Rejtett
-képek** kapcsoló nem hozza elő ezt a kérdést.
-
-Utólag így adsz meg jelszót:
-
-1. Kapcsold be a **Nézet ▸ Rejtett képek** pontot. A bal hasáb alján
-   megjelenik a **Rejtett mappák** fejléc (csak akkor, ha van rejtett
-   mappád).
-2. Kattints a fejlécre a **jobb** egérgombbal, és válaszd a **Jelszó
-   megadása/módosítása...** pontot. (A fejléc csak a jobb gombra
-   válaszol: kijelölni nem lehet.) Megnyílik a **Jelszó megadása** ablak,
-   ugyanaz, mint a saját gyűjteményeknél.
-3. Írd be a jelszót kétszer (a másodikat az **Ellenőrizze a jelszavát**
-   mezőbe), és kattints a **Jelszó megadása/módosítása...** gombra.
-   Amíg a két mező nem egyezik, a gomb szürke, és az ablak kiírja: **A
-   jelszavak nem egyeztek.**
-
-A mezők alatt egy jelölőnégyzet áll: **Erősebb védelem (a Picasa nem
-nyitja meg)**. Ez csak a Rejtett mappáknál látszik.
-
-- **Bejelöletlenül** (ez az alapértelmezés) a jelszó ugyanúgy tárolódik,
-  ahogy a windowsos Picasa tárolta: ha ugyanazokat a mappákat mindkét
-  programmal nézed, a jelszó ott is, itt is nyit.
-- **Bejelölve** a jelszó erősebben tárolódik, cserébe a windowsos Picasa
-  nem tudja megnyitni vele a rejtett mappákat.
-
-Ha már van jelszó, ugyanez az ablak a jelenlegi jelszót kéri. Beírva:
-
-- a **Megnyitás** gomb előhozza a rejtett képeket;
-- a **Jelszó megadása/módosítása...** gombbal új jelszót adhatsz meg;
-- **A jelszó törlése** gombbal leveszed a zárat.
-
-Ha rossz jelszót írsz be, az ablak nyitva marad, kiírja: **Adjon meg
-érvényes jelszót.**, és a rejtett mappák rejtve maradnak. Rögtön újra
-próbálkozhatsz.
-
-> A jelszó csak a PicasaPy felületén rejti el a képeket. A fájlok a
-> lemezen változatlanul ott vannak, bármelyik fájlkezelővel megnyithatók.
-
-## Milyen fájlokat lát a program
-
-A figyelt mappákban a PicasaPy háromféle fájlt vesz észre:
-
-- **Fényképek** — JPEG (a `.jpg`, `.jpeg` és `.jpe` név is), PNG, TIFF,
-  BMP, GIF, PSD, TGA és **WebP**.
-- **Nyers (RAW) felvételek** — a szokásos gyártói kiterjesztések, például
-  CR2, NEF, ARW, DNG, ORF, RAF, RW2 (lásd lentebb).
-- **Videók** — például AVI, MOV, MP4, MKV, WMV, MPG, MPEG, 3GP, TS,
-  M2V, OGG és OGV.
-
-Minden más fájl (dokumentum, hangfelvétel) láthatatlan marad: a program
-nem indexeli és nem is bántja.
-
-### A nyers (RAW) fájlok
-
-A nyers fájlokból mostantól **kép is látszik**: a rácson, a nagy
-nézőben, a mappák borítóképén és a szerkesztő előnézetén is. A
-bélyegkép a gyorstárba is bekerül, tehát másodszorra már gyors.
-
-Nyers fájlt ugyanúgy használhatsz, mint egy JPEG-et: exportálás,
-duplikátum-keresés, szín szerinti keresés, kollázs, diavetítés, webre
-mentés, importálás és arckeresés — mind elfogadja.
-
-Két dolgot érdemes tudni:
-
-- **A szerkesztés mentése nyers fájlra nem megy**: a program
-  hibaüzenetet ad. Nyers fájlt nem lehet visszaírni, az eredeti Picasa
-  sem tette. Ha kimentett képet szeretnél, exportálj.
-- Ha egy nyers fájlt mégsem sikerül megnyitni (ismeretlen gépmodell,
-  sérült fájl), a helyén **helyőrző** látszik — nem néma, üres kép.
-
-## Ha egy mappa nem érhető el
-
-Ha egy figyelt mappa lecsatolt lemezen vagy elérhetetlen hálózati
-megosztáson van, a PicasaPy nem felejti el: a képek az adatbázisban
-maradnak, az indexképek a gyorstárból jönnek. A mappa megjelölve
-látszik, és a program szól, ha egy ilyen képet próbálsz megnyitni vagy
-szerkeszteni.
-
-Más a helyzet, ha egy mappát a programon kívül (például a fájlkezelőben)
-**törölsz**, miközben a meghajtója elérhető: ilyenkor a mappa a képeivel
-együtt eltűnik a bal hasábból, ahogy az eredeti Picasában is. Ha éppen
-egy ilyen, már nem létező mappára húznál képet, a program nem kezd
-fájlműveletbe.
-
-Ha egy figyelt mappát a programon kívül **átnevezel** (például a
-fájlkezelőben, akár zárt program mellett), a PicasaPy ezt felismeri: a
-régi név eltűnik a bal hasábról, és a mappát az új nevén figyeli tovább.
-Ha az új név már eleve figyelt mappa volt, csak a régi név kerül ki.
-Ilyenkor hibasáv sem jelenik meg. Ez akkor működik, ha az átnevezett
-mappa ugyanabban a szülőmappában maradt; a máshová áthelyezett vagy
-lecsatolt lemezen lévő mappát a program továbbra is elérhetetlennek
-tekinti, és nem felejti el.
+# The Library: folders, albums, and collections
+
+The left pane is a map of your library. It can contain four kinds of entries.
+
+Each kind has its own icon, so you can tell at a glance what you are looking at: a folder has a blue folder icon; a regular album has an orange book; **Starred photos** has a green book with a star; project folders created by the program (Collages, Movies, and Exported Pictures) have a purple book with a star; and a tag has a gray tag icon.
+
+The check mark at **View** ▸ **Library View** shows that the main window is displaying the library. This option is always on. Its counterpart, **View** ▸ **Edit View** (Ctrl+3), opens the selected picture (or, if several are selected, the one that comes first in the grid) in the viewer, where you can edit it - see [Viewing photos](nezegetes.md). **Picture** ▸ **View and Edit** does the same. Both commands are disabled when no picture is selected. **View** ▸ **Show Edit Controls** shows or hides the editor panel on the left side of the viewer - see [The editor](szerkeszto.md). In Library View this command is disabled and unchecked, as in the original Picasa; it can only be changed in the open viewer.
+
+## Folders
+
+The **Folders** group shows actual folders on disk. Renaming or moving one here changes it on disk too.
+
+The pane has three display modes. Choose one from **View** ▸ **Folder View**:
+
+- **Flat Folder View** - a single flat list, with one row per folder.
+- **Tree View** - folders are nested according to their locations on disk.
+- **Simplified Tree View** - a tree that shows only the branches containing your watched folders. Folders outside those branches are hidden. Within a branch, levels that only lead to another folder and contain no pictures are combined so long paths fit on one row. This command sits at the very bottom of the menu, separated from the other two.
+
+The submenu is ordered like this: the two views (**Flat Folder View**, **Tree View**), then the five folder sorting commands (see “Sorting folders” below), then the **Shortcuts** submenu, and finally **Show Thumbnails in Library** and **Simplified Tree View**.
+
+Two small view buttons on the toolbar switch between the first two modes. A ▾ button next to them (**View options**) opens its own drop-down menu with the items described below. The settings are shared, so a change made here also shows in the menu bar. The ▾ button is hidden in a narrow window; every option remains available from the menu bar.
+
+In Tree View, right-clicking a folder row opens a menu based on the row. A folder that contains your own pictures (a real library folder) gets the full folder menu, as in the other views. A branch row that only leads to other folders and contains no pictures gets a shorter menu.
+
+Right-clicking an empty part of the pane opens no menu, as in the original Picasa. The pane's own menu is opened by the toolbar's ▾ button. It contains, in this order:
+
+- the sorting commands: **Sort by Date**, **Sort by Recent Changes**, **Sort by Size**, **Sort by Name**, and **Reverse sort**;
+- three ways to sort the People list: **Sort People by Name**, **Sort People by Amount**, and **Sort People by Top 10**. A check mark shows which one is active. Sorting by Top 10 can only be chosen in Tree View; otherwise it is grayed out;
+- the **Shortcuts** submenu with four destinations: **Desktop**, **My Documents**, **My Pictures**, and (after a separator) **My Computer** - the same as in **View** ▸ **Folder View** ▸ **Shortcuts** (see “Where the tree starts” below). The label comes from the original Picasa; it has nothing to do with keyboard shortcuts;
+- **Show Thumbnails in Library**, the same option as in **View** ▸ **Folder View**; it is grayed out in Tree View;
+- **Simplified Tree View**.
+
+> Until the program knows which folders you watch, Simplified Tree View keeps the entire tree. It is safer to show too much than to hide your folders. Set watched folders in [Folder Manager](mappakezelo.md).
+
+All three settings are remembered until the next time you start the program.
+
+### Where the tree starts
+
+Four destinations appear in **View** ▸ **Folder View** ▸ **Shortcuts** (and in the submenu of the same name in the ▾ button's menu):
+
+- **Desktop**, **My Documents**, and **My Pictures** show the whole tree, but jump to and select the chosen folder.
+- **My Computer** shows the whole tree, with every folder.
+
+**Desktop** and **My Pictures** are available only if one of your library folders is inside that system folder; otherwise they are disabled. **My Documents** and **My Computer** are always available.
+
+A check mark shows which starting point is active.
+
+The **Folders** label tells you where you are: “Default View” in the flat list, “My Computer” in Tree View, or the name of the folder at one of the three destinations.
+
+If the selected folder is not on your computer, no error appears; the tree returns to My Computer. The selected starting point is remembered, so the program starts there next time.
+
+You can change the pane width by dragging its divider, but not below a minimum width. That minimum matches the original Picasa.
+
+### Which folder is which?
+
+A folder row shows only its name, so two folders with the same name look alike. Point to a row and a tooltip shows the folder's full path. This can happen often: the duplicate finder creates a separate <code>Duplicates</code> subfolder in each source folder.
+
+### Thumbnails instead of folder icons
+
+Turn on **View** ▸ **Folder View** ▸ **Show Thumbnails in Library** to show a small thumbnail of a picture from each folder in place of its blue folder icon. A folder always gets the same picture, even after restarting. This is off by default, and your choice is remembered. The thumbnails appear quickly at startup because the program uses thumbnails already in its cache. A folder without a picture keeps its folder icon.
+
+Thumbnails are always shown in Tree View, regardless of this option, so the menu command is disabled there. The option applies to the simple, single-level list.
+
+The ▾ button menu's **Show Thumbnails in Library** command controls the same option, so the two locations cannot get out of sync.
+
+### Folder dates
+
+The folder date appears in the folder header in the grid. It comes from the earliest photo in that folder: first from the photo's EXIF capture time, and, if that is missing - as it can be for generated pictures - from the file time. This means the header is not left blank for pictures without a capture time, and sorting by date can place those folders correctly too.
+
+The program records the file time the first time it scans the picture and does not update it later. This is intentional: many things change a file's modification time, such as saving, copying, or using another program. Without a fixed value, the same picture could jump from the beginning of the grid to the end, and the date in the folder header could move. This does not affect pictures that have an EXIF capture time.
+
+### Folder header buttons
+
+Buttons sit on the right side of the folder header. Which ones appear is set with the button configuration command under **Tools** (see [Settings](beallitasok.md)):
+
+- The star button (tooltip: **Select starred photos**) selects the folder's starred pictures. It is disabled when the folder has no starred pictures.
+- **Save** writes unsaved edits and rotations of the selected pictures to disk. It is disabled when there is nothing to save, and becomes available right after you rotate a picture.
+- The collage button opens a collage from the pictures selected in the folder, or from all of the folder's pictures when nothing is selected. See [Collages](kollazs.md).
+- **Upload** uploads all of the folder's pictures to Google Photos; see [Upload to Google Photos](google-fotok.md). The small arrow button next to it (tooltip: **Online options**) opens a menu. **Enable Sync** starts the same folder upload as the **Upload** button. The other items (visibility, size, **Starred Images Only**, **View Online**, **Refresh Online Status**, **Copy URL**, and **Delete Online Album**) are disabled: they belonged to Picasa's discontinued online albums and do not work.
+
+### Folder Properties
+
+Right-click a folder row and choose **Edit Folder Description...**, or open the folder and choose **Folder** ▸ **Edit Folder Description...**, to open **Folder Properties**. Double-clicking the row of a folder without subfolders in the folder list also opens it (double-clicking a row with subfolders still expands or collapses it). Its fields are:
+
+- **Name:** Change the folder name here. The **OK** button renames the folder on disk; its pictures, subfolders, and <code>.picasa.ini</code> move with it. If the name is already in use or invalid, or one of the folder's pictures is being edited, a window titled **Cannot Rename Folder** explains why, and nothing changes. PicasaPy cleans the name you type the way the original Picasa does: it drops characters that are not allowed in file names (`< > : " / \ | ? *`), turns tabs and line breaks into spaces, trims spaces and dots from both ends, and adds an underscore to the names `con`, `prn`, `aux`, and `nul`. It does not merge spaces inside the name. **OK** also writes the folder name into the folder's <code>.picasa.ini</code>. On Windows, the field shows the folder name, not its full path; if another program is blocking the rename, PicasaPy retries every half second for up to five seconds before reporting an error.
+- **Date:** The folder date, formatted according to your language settings (for example, 2026-01-01 in English). The standard YYYY-MM-DD format is accepted too. Click the calendar icon at the right edge of the field (**Choose date**) to open a calendar underneath. Use the **Previous month** and **Next month** arrows to move between months, then click a day to put it in the field. **OK** saves the date. **Automatic date** clears the date you entered and restores the date of the earliest picture in the folder. If the date is invalid, **OK** is disabled and a line shows the expected format.
+- **Music:** Use **Use music for Slideshow and Movie presentation:** and the **Browse...** button to choose an audio file (.mp3 or .wma on Windows; .mp3 or .m4a elsewhere). The music plays during a slideshow of the folder and in a movie made from the folder. The file field and button are enabled only when the check box is selected.
+- **Description (optional):** The folder description.
+
+**OK** saves the name, date, music, and description together, then closes the window. **Cancel** saves nothing.
+
+Album Properties opens in the same window (see below). The **Place taken (optional):** field can be edited for an existing folder too: when you click **OK**, the place is saved in the folder's <code>.picasa.ini</code> file, and the window shows it next time. If saving fails (for example in a read-only folder), the window stays open.
+
+### Split a folder
+
+If pictures from two events are mixed in one folder - for example, a trip and then a birthday - you can split the folder in two. Select the picture that should start the new folder, right-click it, and choose **Split Folder Here...**.
+
+**Folder Properties** opens with the new folder's details. Its name is **Untitled**, and its date is the selected picture's date. You can change these and enter a location, description, or music. After you click **OK**, the program creates a new folder next to the current one, in the same parent folder, and moves every picture from the selected one to the end of the folder into it, then switches to the new folder. If the name is already taken, the program adds a number (_1, _2, and so on). **Cancel** makes no changes.
+
+This command is available only in a folder, not in an album or a People album.
+
+### Sorting folders
+
+Sorting can be changed in the middle of **View** ▸ **Folder View**, or from the toolbar's ▾ menu:
+
+- **Sort by Creation Date** (in the ▾ button's menu: **Sort by Date**)
+- **Sort by Recent Changes**
+- **Sort by Size**
+- **Sort by Name**
+- **Reverse sort** - this can be combined with any of the other choices.
+
+This order applies to the left pane and to the grid: in the grid, folders follow each other in the same order as in the pane.
+
+When sorting by date, year headers separate the years in the pane. When sorting by recent changes, a header appears for each month, for example "Updated March 2024": folders that changed in the same month share one header. In both cases there is no header above the first row. Sorting by size or name shows no headers.
+
+### Sorting pictures inside a folder
+
+Right-click a folder and use **Sort Folder By** to sort its pictures by **Date**, **Name**, **Size**, or **Color**, or choose **Reverse order**. The **Date**, **Name**, **Size**, and **Reverse order** items of the main **Folder** ▸ **Sort By** menu do the same for the selected folder.
+
+Sorting is a one-time operation: the program sorts the pictures by the selected criterion and records that order as the folder's **Manual order** (see below). It affects only that folder; other folders keep their order. **Reverse order** reverses the current order. You can then adjust the pictures by dragging them.
+
+Sorting by **Name** treats numbers as numbers: <code>photo2.jpg</code> comes before <code>photo10.jpg</code>, not after it. Uppercase and lowercase do not matter. Names starting with a number come first, followed by accented letters (or letters outside the English alphabet), then names starting with A through Z. So <code>Ábel.jpg</code> comes before <code>alma.jpg</code>. The original Picasa sorts this way too.
+
+> **Folder** ▸ **Sort By** ▸ **Recent changes** is the exception: it does not sort the pictures, it decides the order of the folders in the grid, starting with the most recently changed one. This item is a PicasaPy feature of its own (shown in blue); the original Picasa did not have it. When you choose it, a check mark appears next to it, and the grid follows this order instead of the pane's sorting. To turn it off, click it again, or change the sorting of the left pane: the grid then follows the pane's order again.
+
+Sorting by **Color** arranges pictures by their dominant color: colored pictures come first in rainbow order, followed by colorless pictures. The program analyzes colors in the background. If a folder was just scanned and the analysis is not ready, sorting by Color does nothing. Wait a moment and try again.
+
+### Manual order: drag pictures where they belong
+
+You can rearrange pictures with the mouse. Grab the selected pictures and drag them where they should go. The grid shows where they will land. If you move them only a little and drop them where they started, their order does not change.
+
+Manual order is saved next to the pictures, in the folder's <code>.picasa.ini</code>. It survives the next restart and can be carried to another computer with the folder. **Sort Folder By** ▸ **Manual order** restores the saved order in the grid.
+
+A drag always stays within one folder; you cannot sort pictures from several folders together. (Dragging a selection from the left pane onto another folder is a move, not a sort - see [File operations](fajlmuveletek.md).)
+
+### Jump to the next folder from the scrollbar
+
+At the top and bottom of the grid scrollbar there is a double arrow: **Previous album** and **Next album**. They jump to the previous or next header in the grid - that is, to the beginning of the previous or next folder or album - without scrolling through all the pictures. Hold either arrow down to repeat the jump.
+
+## Albums
+
+An album does not move files; it is just a collection of pictures. The same picture can appear in several albums.
+
+- **File** ▸ **New Album...** (Ctrl+N) and the toolbar's **+** button always create an empty album, as in the original Picasa, whatever pictures are selected, and they are available even with nothing selected. **Album Properties** opens with **Untitled** in the name field and today's date. After you click **OK**, the empty album is created and opens at once; after **Cancel**, no album is created and the view and selection stay as they were. Add pictures later, for example by dragging them in. While the album is empty, PicasaPy keeps it only in its own database and does not touch any folder's <code>.picasa.ini</code>. When you add the first picture, the album and its details are written to that picture folder's <code>.picasa.ini</code>, like any other album. An empty album can also be renamed, edited, and deleted.
+- To make an album from the selected pictures, choose **New Album...** from the pictures' context menu. **Album Properties** opens here too, and after you click **OK** the album is created with the selected pictures.
+- Add a picture to an existing album from the **Add to Album** submenu in its context menu. You can also use the album button on the Picture Tray, which opens a menu even when you do not have any albums of your own. Its rows are **Screensaver** (adds the selected pictures to the screensaver; see [Screensaver](kepernyovedo.md)), **Starred photos** (toggles the selected pictures' stars), your own albums, and **New Album...**. The last command opens **Album Properties** and, after you click **OK**, creates an album in the open folder with the selected pictures.
+- Remove a picture with **Remove from Album**. The program asks for confirmation in a window called **Remove Items**; its button says **Remove Image** or **Remove Images** when several pictures are selected. The file is untouched; the picture is only removed from the album. You can turn off the confirmation in **Settings** ▸ **General** with “Remove from album without confirmation.”
+- Drag pictures onto an existing album row to add them to that album. If you do not have any albums yet, a row under **Albums** says “You can drag and drop pictures here to make a new album.” Drop pictures there to open **Album Properties** with the name and today's date filled in; after **OK**, the new album is created with the pictures and opens, and after **Cancel**, nothing changes. While dragging, the destination row turns blue to show where the pictures will go.
+- In an album view, **Paste** (from the menu or with Ctrl+V) adds the pictures on the clipboard to the album: it copies no files and asks nothing. A picture already in the album is not added twice, and **Cut** does not remove anything from the source.
+
+**Starred photos** is a permanent album that shows every picture marked with a star.
+
+Above it is the special **Recently Updated** album, with the number of pictures in parentheses after its name. It collects pictures whose date falls within the last seven days, up to 250; the most recently added picture comes first. The date is the one you set by hand; without it, the capture date recorded by the camera; and only if neither exists, the time the file was last modified. When the album is empty, its row is not shown in the pane; it appears as soon as it has pictures. You do not build this album yourself and cannot delete it: in its context menu, **Delete Album** is disabled, as is **Upload to Google Photos...**. The context menu's **Select All Pictures**, **Clear Selection**, and **Invert Selection** commands change the selection in the grid, and **Export as HTML Page...** opens the web page export.
+
+### Changing an album's name and details
+
+Right-click the album row and choose **Edit Album Description...** to open **Album Properties**. It has five fields: **Name**, **Date**, **Music:**, **Place taken (optional):**, and **Description (optional):**. The change is written to the <code>.picasa.ini</code> file in every folder that contains a member of the album.
+
+The same window opens for folders (**Edit Folder Description...**); the original Picasa used one window for both. The fields are slightly different for folders (see **Folder Properties** above).
+
+### Delete an album
+
+Right-click the album row and choose **Delete Album**. The program asks, “Are you sure you want to delete the album ‘*name*’?” The window has two buttons, **Delete Album** and **No**. **No** has focus, so pressing `Enter` by accident keeps the album. Confirm with the **Delete Album** button. The program removes the album from every folder's <code>.picasa.ini</code> where it was a member. The pictures remain in their folders, and other albums are untouched; only this collection is deleted.
+
+### Sorting an album's pictures
+
+Right-click the album row and use **Sort Album By** to sort its pictures once by **Date**, **Name**, or **Size**. Hold Shift while choosing to sort in descending order. **Reverse order** reverses the current order.
+
+You can also rearrange an album's pictures by dragging them, just as you can in a folder.
+
+The album order is saved alongside the pictures in <code>.picasa.ini</code>, so it is still there after a restart. It only affects this album; the order in the folders and other albums is unchanged.
+
+### The Album menu in Album view
+
+Commands in the **Folder** menu act on the open folder. When you open an album, the menu bar says **Album** in place of **Folder**, as in the original Picasa. Its first command, **Edit Album Description...**, opens **Album Properties** for the open album (see above). In Folder view, the same command edits the folder description.
+
+When viewing an album or People album, the program remembers the folder you viewed earlier, but the **Locate on Disk**, Remove from Picasa..., and **Move...** commands are disabled. This prevents them from accidentally affecting the previously viewed folder. To work with a folder, first click it in the left pane.
+
+In an album view, **Delete...** deletes the open album, whether it is your own album or a People album; the picture files are kept. After deleting, the start of the library is shown. During a search, the command is disabled. An open empty album is deleted by the Delete key without confirmation.
+
+## Collections
+
+Collections group folders under one name. Click a collection header in the pane to expand or collapse it.
+
+- The **Move to Collection** submenu in a folder's context menu offers the six built-in collections (**Exported Pictures**, **Folders**, **Hidden Folders**, **Other Stuff**, **Projects**, **Web Albums**) and your own collections. The folder's current collection is checked and greyed out. Choosing **Hidden Folders** hides the folder (see below).
+- Choose **New Collection...** from the same submenu.
+- Right-click a collection header to rename or remove it. Removing a collection does not affect your folders.
+- The same menu has **Add/Change a password...** to lock the collection with a password (see below).
+
+The program records which collection a folder belongs to in that folder's own <code>.picasa.ini</code>, as the original Picasa did. The grouping moves with the folder and remains after reinstalling the program. If you remove a collection, its folders return to **Folders on Disk**.
+
+If you close the last open collection, the program warns you that the grid will be empty until you open something again.
+
+### Password-protected collections
+
+You can protect your own collections with a password, just like Hidden Folders.
+
+1. Right-click the collection header and choose **Add/Change a password...**. The **Password Entry** window opens.
+2. Enter a password, then enter it again in the **Please verify your password** field. While they differ, the window says **The passwords did not match.**
+3. Click **Add/Change a password...**.
+
+The collection is now locked: its header remains visible, but its folders disappear and their pictures are removed from the grid. To unlock it, choose the same command, enter the password, and click **Open**. If the password is wrong, the window stays open and says **Please provide a valid password**. Unlocking applies only to that collection and lasts until you close the program; the collection is locked again the next time you start it.
+
+If a password is already set, two buttons are available after you enter the current password:
+
+- **Add/Change a password...** lets you set a new password (enter it twice).
+- **Remove the password** removes the lock.
+
+Renaming the collection does not remove its password. The program saves the password in its own settings, not in the folders' <code>.picasa.ini</code> files, and stores only a fingerprint derived from the password, not the password itself. This hides pictures only inside PicasaPy: their files can still be opened with any file manager.
+
+## Projects
+
+The **Projects** group contains folders created by the program itself: Collages, **Movies**, and **Exported Pictures**. Your collages, movies, and exports appear here so you do not have to search for them.
+
+**Exported Pictures** keeps track of the last twenty export destination folders. Folders deleted or renamed in your file manager are removed from the list automatically.
+
+## Thumbnails
+
+- **View** ▸ **Small Thumbnails** (Ctrl+1) and **Normal Thumbnails** (Ctrl+2) change the thumbnail size. For finer control, use the zoom slider at the right end of the Picture Tray. Exactly one of **Small Thumbnails**, **Normal Thumbnails**, and **Edit View** has a check mark: in Edit View it is the last one; otherwise it is the option for the current thumbnail size. If the slider is set between the two sizes, neither thumbnail command is checked. The size you set is kept after a restart. People albums remember a separate size, so you can use a different size there than in your folders.
+- In **View** ▸ **Thumbnail Caption**, choose what appears below a picture: **None**, **Filename**, **Caption**, **Tags**, or **Resolution**.
+
+### Small pictures are hidden by default
+
+By default, the grid shows only larger pictures, as in the original Picasa. Very small pictures - such as an icon no longer than 200 pixels - or pictures with a very small area and an extremely narrow shape are hidden from the grid. Check this if a picture seems to have “disappeared” from a folder. It does not affect movies or entries without dimensions.
+
+The **View** ▸ **Small Pictures** option also shows smaller pictures. With a check mark they are shown; without one (the default) they are not. The setting is remembered until the next time you start the program. It does not change the files; it only decides what appears in the grid.
+
+The option applies to the left pane too: the count next to a folder includes only the pictures that are shown, and a folder that contains only small pictures does not appear in the left pane while the option is off.
+
+### Display mode for thumbnails
+
+The mode chosen in **View** ▸ **Display Mode**, including **16-bit (dithered)**, is used for thumbnails too. See [Viewing photos](nezegetes.md).
+
+### Dragging a picture into another program
+
+You can drag pictures from the grid or the Picture Tray into another program, such as an email or file manager window. The other program receives them as files: every picture in the selection, not just the one you grabbed. From the tray, the tray's own selection is sent, even if its pictures come from several folders. The program does not change the files during this operation. (Dragging between folders and albums is separate; see above.)
+
+### The magnifier in the grid
+
+There is a small magnifier button to the left of the zoom slider on the Picture Tray (its tooltip says “Magnifier - drag over pictures”). When enabled, the button has a blue background. Drag while holding the mouse button over a picture in the grid and a small window appears under the pointer. It shows the picture at full resolution, at 1:1, so it has more detail than the thumbnail itself. A click alone does nothing; you have to drag. Use the same button to turn it off.
+
+### Quick preview with Ctrl+Alt
+
+Hold Ctrl and Alt together in the grid to show the selected picture, enlarged, in a small separate window at the center of the screen. Release the keys to hide it. You can inspect a picture more closely without opening it in the viewer.
+
+There are a few conditions:
+
+- The selected picture is used, not the one under the mouse pointer.
+- No preview appears for a movie.
+- The grid must be wide enough (about 1024 pixels or more). It does not appear in a small window or a narrow grid.
+
+## The Picture Tray
+
+The tray at the bottom of the window always shows the current selection. The blue strip above it shows the number of pictures, their date range, and the space they take up.
+
+The date appears in one of two forms. If all selected pictures are from the same day, one date is shown; if they span several days, the earliest and latest dates are shown. The size label follows the same rule. At the end of the strip, when there is something to show, the program lists which tags are in the selection and how many pictures have each tag (for example, “Tags: vacation (12)”). This part is omitted if the selection has no tags.
+
+The tray is especially useful when you want to gather pictures from several folders, for example, for a collage:
+
+- **Hold selected items** pins the current contents so they do not disappear when you move to another folder. After that, you can add more selections.
+- **Clear Tray** empties the tray.
+
+You can also drag pictures from the grid onto the tray. They are added when you release the mouse, and the tray keeps them as if you had chosen **Hold selected items**.
+
+Ctrl+H does the same thing as the tray's hold-selection command: it pins the selection. It does not work in the viewer.
+
+If you go from a collage page back to the library to collect more pictures, a strip appears above the tray with this message: “Select the items you want to add to the project's clip tray, then click Back to return to the project.” Use **Back to Collage** to return to the collage. The × at the right end of the strip hides the message only; the collage page stays open. See [Collages](kollazs.md).
+
+The same strip appears if you go to the library with **Get more...** on the **Movie Maker** page. In that case, the button says **Back to Movie Maker**. See [Movies](mozgofilm.md).
+
+### When you click an album
+
+If you select an album in the left pane while no picture is selected, the tray shows one cover picture instead of thumbnails, along with the selection and picture count - for example, “Selected album - 12 photos.” As soon as you select a picture, thumbnails take its place. In a People album, the tray also shows one picture: the person's portrait, with the number of pictures in the selected album. This does not apply to folders; their usual appearance does not change. The exception is the new folder selected right after **Move to New Folder...**: the tray briefly shows one cover picture in the same way (see [File operations](fajlmuveletek.md)).
+
+The tray has its own selection, independent of the grid. Click a picture in the tray to select it (a blue outline marks it); use Ctrl to add or remove one, and Shift to select a range. Selecting pictures in the grid does not clear the tray selection.
+
+Right-click a picture in the tray to **View and Edit**, rotate it, **Locate on Disk**, open **Properties**, or **Remove Selection**. The last command removes the pictures selected in the tray from the tray. You can also pin the tray with **Hold Selection**.
+
+The magnifier is at the right end of the tray. Click it, then drag over the pictures to see their details enlarged.
+
+The tray's output buttons - **Print**, **E-Mail**, **Export**, **Collage**, and **Movie** - do not all fit in a narrow window. In that case, a **Get more...** button appears at the end of the row, and buttons that do not fit are available in a vertical column when you click it. The column uses the same icons and labels as the row, and a command is disabled when its button is disabled.
+
+The green **Upload to Google Photos** button on the tray uploads all the pictures in the tray after you sign in through Settings. See [Upload to Google Photos](google-fotok.md).
+
+Right-click the output buttons and choose **Configure Buttons...** to open the same window as **Tools** ▸ **Configure Buttons...** (see [Settings](beallitasok.md)).
+
+## Changing picture dates
+
+If a picture has the wrong date - for example, the camera clock was set incorrectly - you can fix it. Select the pictures, then choose **Tools** ▸ **Adjust Date and Time...**. In the viewer, the window opens for the photo you are viewing; in folder view with nothing selected, for the folder's pictures. The **Adjust Photo Date - %1 items** window (or **Adjust Photo Date** for one picture) shows the first picture's thumbnail and its **Current photo date** (with several pictures selected, the one that comes first in the grid, and the fields open with its date). The date and time appear in two separate gray, read-only fields, as in the original Picasa. You can enter a **New photo date** (click the date to open a calendar) and a **New photo time**. Choose one of two modes:
+
+- **Adjust all photo dates by the amount** adds the difference between the first picture's old and new dates to the time of every selected picture. The time differences between pictures are preserved.
+- **Set all photos to the same date and time** gives every picture the same date and time.
+
+**OK** saves the change. While dates are being written, the **Setting photo dates** window shows a spinning indicator. It closes by itself when the work is done. As in the original Picasa, the new capture date is written into the picture file's EXIF data, and any XMP or IPTC date in the file is updated too. The file's on-disk timestamps (for example, its modification time) are not changed. The <code>.picasa.ini</code> file is not changed either. The program then rereads the folder, so the grid, date sorting, and **Properties** panel show the new date. Since it is in the file, other programs can see it too.
+
+Writing the EXIF date works for JPEG pictures. For files that cannot store a date - movies, pictures in other formats, or files that are write-protected - the program records the new date in its own catalog instead. PicasaPy shows and sorts by that date after a restart and folder rescan, but the file itself is unchanged, so other programs still see the old date.
+
+## The Properties panel
+
+The right-hand drawer opens and closes with Ctrl+0 or by clicking its narrow, normally invisible edge. Its **Properties** panel (also available with Alt+Enter or from the Picture Tray panel switch) shows details for the selected picture. The panel title names the picture, for example “Properties of kep.jpg:”. At the top are **Location** (the file path), **File Size**, and **Dimensions**. Below are capture details: **Camera Make**, model, capture and digitized dates, **File Date**, orientation, **Flash**, the **Lens** name, **Focal length**, **CCD Width**, **Exposure Time**, **Aperture**, **F Number**, ISO, **White balance**, **Metering Mode**, **Exposure Program**, **Compression**, **Color Space**, and **JPEG Quality**. The panel ends with **Tags**, **People Tags** (the people named in the picture, with a count when a name appears more than once, such as “Anna (2)”), and GPS coordinates.
+
+The panel's context menu depends on which row you right-click (with a picture selected):
+
+- on the **Camera Date** row it offers **Adjust Date and Time...**, which opens the date adjustment window (see "Changing picture dates" above);
+- on the tags row it offers **Edit Tags**, which switches to the **Tags** panel;
+- on other rows and on the empty part of the panel no menu opens.
+
+When there is a selection, the panel also has a **Keywords** button beside the selection's tags. It also switches to the **Tags** panel, where you can add and remove tags (see [Stars, captions, and tags](csillag-felirat-cimke.md)).
+
+The order matches the original Picasa. If a value is not in the file, its row is not shown, so the panel is shorter or longer for each picture. For a movie, the three rows at the top are followed by movie details: **Movie Info** shows the format, **Movie Rate** shows frames per second (for example, 25 fps), and **Movie Length** shows the duration as minutes:seconds or, for longer movies, hours:minutes:seconds.
+
+### The lens name
+
+If the picture contains XMP data - which most editing programs write to the file - and that data has a lens name, the program shows that name and does not look further. This is the same order used by the original Picasa.
+
+Otherwise, most cameras do not write the lens name in plain language; they store only an identifier. For pictures from Canon and Nikon cameras, the program resolves that identifier and shows the real lens name in the **Lens** row, using the same list as the original Picasa. If an identifier matches several lenses, it chooses among them using the focal length and aperture.
+
+If the file contains a lens name but the lookup finds no match, the name from the file is kept. If there is no name there either, the program builds one from the focal length and aperture read from the file, for example, 18-55mm f/3.5-5.6. For other camera makers, the name in the file is used for now.
+
+### Compression and white balance
+
+The **Compression** row names the picture's storage format: **Uncompressed**, JPEG, LZW, JPEG 2000, **Deflate**, and manufacturer-specific raw formats such as **Nikon NEF Compressed**, **Sony ARW Compressed**, and **Pentax PEF Compressed**. It recognizes 36 codes in all. If the file contains an unknown code, the program shows the number.
+
+The same applies to **White balance**: it shows **Auto** or **Manual**, and displays the number if the file stores another code. This way, the row is not left blank if the camera wrote something unusual.
+
+## Hidden pictures
+
+Hide a picture with **Picture** ▸ **Hide** or **Hide** in its context menu. The file stays on disk. **Picture** ▸ **Hide** hides only visible pictures in the selection; if the selection already contains a hidden picture, it does not reveal it. The count next to a folder in the left pane includes only visible pictures, so it goes down after you hide pictures (with **View** ▸ **Hidden Pictures** turned on, it includes hidden ones too). A folder that contains only hidden pictures stays in the pane with a count of 0.
+
+To show hidden pictures, turn on **View** ▸ **Hidden Pictures**. Use **Picture** ▸ **Unhide** to reveal them. This reveals only hidden pictures in the selection; pictures that are already visible are not hidden. This command is available only if the selection contains a hidden picture; otherwise it is disabled. The picture's context menu has the same command, which changes to **Unhide** in place of **Hide**. The context-menu command acts as its label says on the whole selection: if you right-click a hidden picture, **Unhide** shows every selected picture; if you right-click a visible one, **Hide** hides them all, even in a mixed selection. The viewer's context menu works the same way.
+
+You can hide an entire folder too: select it, then choose **Folder** ▸ **Hide** or **Hide Folder** from the folder's context menu. In Album and People views there is no selected folder, so **Folder** ▸ **Hide** and **Folder** ▸ **Unhide** are disabled. The folder disappears from the left pane. Turn on **View** ▸ **Hidden Pictures** to find it under Hidden Folders. Restore it with **Folder** ▸ **Unhide** (available only for a hidden folder; disabled for a visible one) or with **Unhide Folder** in its context menu. To use the context menu, first turn on **View** ▸ **Hidden Pictures** and select the folder under Hidden Folders. The folder remains on disk.
+
+Pictures in a hidden folder do not appear anywhere else either: search, filters (stars, movies, faces, and age), People view, Timeline, albums, the map, similar-picture and duplicate searches, slideshows, the screensaver, and the Picture Tray all leave them out. They appear only when **View** ▸ **Hidden Pictures** is on (and, if there is a password, after unlocking).
+
+The hidden state is written to the folder's own <code>.picasa.ini</code>, as Picasa did. The folder therefore stays hidden when the program rescans the library, and folders hidden in the old Picasa appear hidden here too. If <code>.picasa.ini</code> cannot be written, the program tells you: the folder is hidden here, but Picasa will not see it as hidden. A folder that is unavailable, for example on a disconnected drive, cannot be shown again until it is available; it stays hidden in the meantime.
+
+A hidden folder cannot be moved into a collection. Unhide it first.
+
+### Password for hidden folders
+
+You can lock Hidden Folders with a password. If a password is set, turning on **View** ▸ **Hidden Pictures** asks for it first.
+
+If you do not have a password yet, the program asks after you hide a folder: “The ‘Hidden Folders’ collection is not password-protected. Would you like to set a password now?” **Add Password** opens the password window (it has focus, so `Enter` chooses it); **Don't Add Password** skips it. There is no other button. If you select the **Do not ask me again.** check box and choose not to add a password, the question will not appear again. Revealing a folder or turning on **View** ▸ **Hidden Pictures** does not show this question.
+
+To set a password later:
+
+1. Turn on **View** ▸ **Hidden Pictures**. A Hidden Folders header appears at the bottom of the left pane, but only if you have hidden folders.
+2. Right-click the header and choose **Add/Change a password...**. (The header only responds to a right-click; it cannot be selected.) The **Password Entry** window opens, as it does for your own collections.
+3. Enter the password twice, with the second entry in **Please verify your password**, then click **Add/Change a password...**. Until the two fields match, the button is disabled and the window says **The passwords did not match.**
+
+Below the fields is a check box, **Stronger protection (Picasa cannot open it)**. It appears only for Hidden Folders.
+
+- When unchecked (the default), the password is stored the same way as in the Windows version of Picasa. If you view the same folders in both programs, the password unlocks them in both.
+- When checked, the password is stored more securely, but the Windows version of Picasa cannot unlock the hidden folders.
+
+If a password is already set, the window asks for the current password. After entering it:
+
+- **Open** shows the hidden pictures.
+- **Add/Change a password...** lets you set a new password.
+- **Remove the password** removes the lock.
+
+If you enter the wrong password, the window stays open, says **Please provide a valid password**, and the folders remain hidden. You can try again right away.
+
+> The password hides pictures only in the PicasaPy interface. The files remain on disk and can be opened with any file manager.
+
+## File types the program can see
+
+PicasaPy detects three kinds of files in watched folders:
+
+- Photos - JPEG (.jpg, .jpeg, and .jpe), PNG, TIFF, BMP, GIF, PSD, TGA, and WebP.
+- Raw photos - common manufacturer extensions such as CR2, NEF, ARW, DNG, ORF, RAF, and RW2 (see below).
+- **Movies** - for example AVI, MOV, MP4, MKV, WMV, MPG, MPEG, 3GP, TS, M2V, OGG, and OGV.
+
+Every other file, such as documents and audio recordings, remains invisible. The program does not index or change it.
+
+### Raw files
+
+Raw files are now displayed as pictures: in the grid, the large viewer, folder cover pictures, and the editor preview. Their thumbnails are also saved in the cache, so they load faster the next time.
+
+You can use a raw file just like a JPEG: export it, find duplicates, search by color, make a collage or slideshow, save it for the web, import it, and search for faces.
+
+Two things to know:
+
+- Saving edits to a raw file is not supported; the program shows an error. Raw files cannot be written back, and the original Picasa did not do that either. Export the picture if you want a saved copy.
+- If a raw file still cannot be opened (for example, because the camera model is unknown or the file is damaged), a placeholder appears in its place instead of a silent, empty image.
+
+## When a folder is unavailable
+
+If a watched folder is on a disconnected drive or an unavailable network share, PicasaPy does not forget it. Its pictures stay in the database and thumbnails come from the cache. The folder is marked, and the program tells you if you try to open or edit one of its pictures.
+
+It is different if you delete a folder outside the program, for example in your file manager, while its drive is available. The folder and its pictures disappear from the left pane, as they do in the original Picasa. If you try to drag a picture to a folder that no longer exists, the program does not start a file operation.
+
+If you rename a watched folder outside the program (for example in your file manager, even while the program is closed), PicasaPy recognises it: the old name disappears from the left pane, and the folder is watched under its new name. If the new name was already a watched folder, only the old name is removed. No error bar appears in this case. This works when the renamed folder stays in the same parent folder; a folder moved elsewhere or on a disconnected drive is still treated as unavailable and is not forgotten.

@@ -765,7 +765,7 @@ class TestFileTypesTab:
         from PySide6.QtQml import QQmlComponent, QQmlEngine
 
         translator = QTranslator(qt_app)
-        qm = Path(app_module.__file__).parent / "i18n" / "picasapy_hu.qm"
+        qm = Path(app_module.__file__).parent / "i18n" / "picasapy_en.qm"
         assert translator.load(str(qm)), f"a magyar fordítás nem tölthető be: {qm}"
         assert qt_app.installTranslator(translator)
 
@@ -1337,7 +1337,7 @@ class TestEmailTabLiveSettings:
         translator = QTranslator(qt_app)
         qm = (
             Path(__file__).resolve().parents[2]
-            / "src" / "picasapy" / "app" / "i18n" / "picasapy_hu.qm"
+            / "src" / "picasapy" / "app" / "i18n" / "picasapy_en.qm"
         )
         assert translator.load(str(qm))
         qt_app.installTranslator(translator)

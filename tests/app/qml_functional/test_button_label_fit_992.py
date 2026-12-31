@@ -62,8 +62,8 @@ def magyar_forditas(qt_app):
 
     i18n_dir = Path(app_package.__file__).parent / "i18n"
     translator = QTranslator()
-    assert translator.load("picasapy_hu", str(i18n_dir)), (
-        f"a picasapy_hu.qm nem tölthető be innen: {i18n_dir}"
+    assert translator.load("picasapy_en", str(i18n_dir)), (
+        f"a picasapy_en.qm nem tölthető be innen: {i18n_dir}"
     )
     qt_app.installTranslator(translator)
     yield translator

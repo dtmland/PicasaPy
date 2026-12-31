@@ -361,7 +361,7 @@ class TestHibauzenetForditva:
 
         import picasapy.app
 
-        ts_ut = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.ts"
+        ts_ut = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.ts"
         szoveg = ts_ut.read_text(encoding="utf-8")
         assert "<source>Invalid print settings: %1</source>" in szoveg
         assert "Érvénytelen nyomtatási beállítás: %1" in szoveg

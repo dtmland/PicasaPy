@@ -16,7 +16,7 @@ def magyar_forditas(qt_app):
     from picasapy.app import application
 
     translator = QTranslator(qt_app)
-    qm = Path(application.__file__).parent / "i18n" / "picasapy_hu.qm"
+    qm = Path(application.__file__).parent / "i18n" / "picasapy_en.qm"
     assert translator.load(str(qm)), f"a magyar fordítás nem tölthető be: {qm}"
     assert qt_app.installTranslator(translator)
     yield
@@ -136,9 +136,9 @@ def test_a_harom_kimenet_valodi_kattintassal_magyarul_es_valtozo_ablakmagassagga
         panel = _nyisd_meg_az_atnezest(dialog, qt_app)
         figyelmeztetes = _elem(dialog, "printReviewWarningText")
         assert figyelmeztetes.property("text") == (
-            "Néhány kép túl kicsi a jó minőségű nyomtatáshoz. "
-            "Ezeket eltávolíthatja, mégis kinyomtathatja, vagy megszakíthatja "
-            "a nyomtatást, és módosíthatja a nyomtatási méretet."
+            "Some of your pictures are too small to print well.  You can "
+            "remove these pictures, print them anyway, or cancel and change "
+            "the print size."
         )
         lista = _elem(dialog, "printReviewList")
         assert len(_lista(lista.property("model"))) == 2
@@ -147,8 +147,8 @@ def test_a_harom_kimenet_valodi_kattintassal_magyarul_es_valtozo_ablakmagassagga
         sor = _listaelem(qt_app, lista, 0)
         sor_felirat = sor.findChild(QObject, "printReviewListRowText")
         assert sor_felirat is not None
-        assert "Gyenge minőség (" in sor_felirat.property("text")
-        assert "képpont/hüvelyk" in sor_felirat.property("text")
+        assert "Bad quality (" in sor_felirat.property("text")
+        assert "pixels/inch" in sor_felirat.property("text")
         dpi = str(_lista(lista.property("model"))[0]["dpi"])
         assert dpi in sor_felirat.property("text")
         assert int(lista.property("currentIndex")) == 0
@@ -173,9 +173,9 @@ def test_a_harom_kimenet_valodi_kattintassal_magyarul_es_valtozo_ablakmagassagga
         assert len(_lista(lista.property("model"))) == 1
         assert _elem(dialog, "printReviewRemoveSelectedButton").property(
             "text"
-        ) == "Kijelölt elemek eltávolítása"
+        ) == "Remove Selected Items"
         assert _elem(dialog, "printReviewRemoveLowButton").property("text") == (
-            "Gyenge minőségű képek eltávolítása"
+            "Remove Low Quality Pictures"
         )
 
         # 2. kimenet: a lista MINDEN képe alacsony minőségű, ezért az

@@ -208,7 +208,7 @@ class TestCimkeSugoHuFordítas4577:
     def test_a_hivatalos_magyar_szoveg_van_a_qm_fajlban(self, qt_app):
         import picasapy.app
 
-        qm = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.qm"
+        qm = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.qm"
         translator = QTranslator()
         assert translator.load(str(qm)), f"nem tölthető be: {qm}"
         feliratok = {

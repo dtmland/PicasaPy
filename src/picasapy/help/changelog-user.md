@@ -1,3196 +1,2096 @@
-# Mi változott?
+# What's changed?
 
-Felhasználói szemszögű változásnapló: csak az, ami a képernyőn is
-látszik. A részletes, fejlesztői változásnapló a program `CHANGELOG.md`
-fájljában van.
+A user-focused changelog: only changes you can see on screen. The detailed, developer-facing changelog is in the program's <code>CHANGELOG.md</code> file.
 
 ## 2026-11-26
 
-**Mentés**
+### Saving
 
-- Ha a mentés közben hiba jön (például megtelik a lemez, vagy a
-  szerkesztéslistát nem sikerül kiírni), a kép és a szerkesztései a
-  mentés előtti állapotban maradnak, és a `.picasaoriginals` mappában
-  sem marad nyoma ennek a mentésnek. Lásd [Mentés](features/mentes.md).
+- If an error occurs while saving (for example the disk fills up, or the
+  list of edits cannot be written), the photo and its edits stay as they
+  were before the save, and this save leaves no trace in the
+  `.picasaoriginals` folder. See [Saving](features/mentes.md).
 
 ## 2026-11-25
 
-**Szerkesztő**
+### Editor
 
-- A **Szöveg** eszközben a kijelölt szöveg körül forgatókorong jelenik
-  meg: a fogantyúját körbehúzva a szöveg elforgatható, a szög enyhén
-  rátapad a 45 és a 15 fok többszöröseire. Lásd
-  [A szerkesztő](features/szerkeszto.md).
-- A **Retusálás** **Mégse** gombja félbehagyott foltnál csak a foltot
-  dobja el, az eszköz nyitva marad.
-- A **Mentés visszavonása** után a **Visszavonás** gomb a megmaradt
-  szerkesztéseket vonja vissza. Lásd [Mentés](features/mentes.md).
-- Kiegyenesített képen a **Vágás** pontosan a kijelölt részt vágja ki.
-- A **Vörösszem** panel szövegének sorköze az eredetiéhez igazodott.
-- A **Polaroid** effekt nagyon kicsi képen is hiba nélkül működik.
+- In the **Text** tool a rotation dial appears around the selected text:
+  drag its handle around to rotate the text; the angle gently snaps to
+  multiples of 45 and 15 degrees. See [The editor](features/szerkeszto.md).
+- In **Retouch**, **Cancel** discards only an unfinished patch, and the
+  tool stays open.
+- After **Undo Save**, the **Undo** button undoes the edits that remain.
+  See [Saving](features/mentes.md).
+- On a straightened picture, **Crop** cuts exactly the selected area.
+- The line spacing of the **Red Eye** panel text matches the original.
+- The **Polaroid** effect works without errors on very small pictures.
 
-**Mentés**
+### Saving
 
-- A mentés lemezhiba-ablakának címe **Hiba**, és a `hiba(…)` szám az
-  eredeti Picasa hibakódja (például 11, ha a fájl írásvédett).
-- Ha a kész képet nem lehet a helyére tenni, JPEG-képnél a szerkesztett
-  változat `.jpg.jpg` végű néven a kép mellett marad, az eredeti
-  változatlan.
+- The title of the save disk error dialog is **Error**, and the
+  `error(...)` number is the original Picasa's error code (for example 11
+  when the file is read-only).
+- If the finished picture cannot be put in place, a JPEG photo's edited
+  version stays next to it with a name ending in `.jpg.jpg`, and the
+  original is unchanged.
 
-**Könyvtár és beállítások**
+### Library and options
 
-- Több kijelölt képnél az **Enter** és a helyi menü **Megjelenítés és
-  szerkesztés** parancsa a rácsban elöl álló képet nyitja meg.
-- A **Fájltípusok** fülön kikapcsolt formátum a rácsból, a
-  darabszámokból, a keresésből, a diavetítésből, a bal hasábból és a
-  képtálcáról is kimarad; visszakapcsolva a képek újra megjelennek. Lásd
-  [Beállítások](features/beallitasok.md).
-- Az **Importált képek mentési helye** új mappája a figyelt mappák közé
-  kerül.
-- A **Javaslati küszöb** megváltoztatása után az **OK** a háttérben
-  újraszámolja a névjavaslatokat.
-- Windowson az 1970 előtti képek havi fejlécei is helyes dátumot mutatnak.
+- With several photos selected, `Enter` and the context menu's **View and
+  Edit** command open the one that comes first in the grid.
+- A format disabled on the file types tab is left out of the grid, the
+  counts, search, the slideshow, the left pane, and the picture tray;
+  enabling it again brings the photos back. See
+  [Options](features/beallitasok.md).
+- A new import destination folder is added to the watched folders.
+- After you move the **Suggestion threshold:** slider, **OK** recalculates the
+  name suggestions in the background.
+- On Windows, the monthly headers of photos from before 1970 show the
+  correct date.
 
 ## 2026-11-24
 
-**Szerkesztő**
+### Editor
 
-- Mentés után a szerkesztő **Visszavonás** gombja **Mentés visszavonása**
-  lesz: visszahozza a mentés előtti fájlt, a szerkesztések megmaradnak.
-  Lásd [Mentés](features/mentes.md).
-- A **Szöveg** eszköz **Az összes törlése** gombja után a **Mégse**
-  visszahozza a szövegeket; a törlés csak az **Alkalmaz** után végleges.
-- A **Retusálás** panel címe **Szennyeződések retusálása**. Az ecset
-  mérete a csúszkával egyenletesen nő, a nagyítással együtt változik, és
-  nem függ a kép felbontásától. Az alkalmazott retusálás visszavonása előtt
-  a program rákérdez (**Visszavonás** / **Nem**), és utána az **Újra**
-  szürke. Lásd [A szerkesztő](features/szerkeszto.md).
-- A **Vágás** panelen a **Forgatás**, az **Előnézet** és az **Alkalmaz**
-  szürke, amíg nincs vágókeret a képen.
-- A **Kiegyenesítés** egy már kiegyenesített képen 0-ról indul, és minden
-  újabb **ALKALMAZ** külön, visszavonható lépés.
-- A **Finomhangolás** csúszkái minden látogatáskor alaphelyzetből
-  indulnak; egy látogatás egy visszavonási lépés, a változtatás nélküli
-  látogatás nem hagy lépést. A pipetta a fül állításai előtti színből,
-  kis terület átlagával mintáz, és képváltáskor kikapcsol.
-- Nyitott effekt-beállítópanel mellett a **Kép** menü és a **Csoportos
-  szerkesztés** almenü szürke.
-- A **Lágy fókusz** csúszkái középen, 0-ról, a **Ragyogás** **Sugár**
-  csúszkája 3,0-ról indul.
-- Effektparancs után a szerkesztő állapotsora rövidebb alakra vált.
+- After saving, the editor's **Undo** button becomes **Undo Save**: it
+  restores the file as it was before the save, and your edits remain.
+  See [Saving](features/mentes.md).
+- After **Clear All** in the **Text** tool, **Cancel** brings the text
+  back; the removal is final only after **Apply**.
+- The **Retouch** panel title is **Retouch blemishes**. The brush grows
+  evenly with the slider, changes with the zoom, and does not depend on
+  the picture's resolution. Before an applied retouch is undone, the
+  program asks (**Undo** / **No**), and **Redo** is disabled afterwards.
+  See [The editor](features/szerkeszto.md).
+- In the **Crop** panel, **Rotate**, **Preview**, and **Apply** are
+  disabled until there is a crop frame on the picture.
+- **Straighten** starts from 0 on a picture that is already straightened,
+  and each new apply is a separate step you can undo.
+- The **Fine Tuning** sliders start from their default position on every
+  visit; one visit is one undo step, and a visit without changes leaves
+  no step. The eyedropper samples the color from before this tab's
+  settings, averages a small area, and turns off when you change pictures.
+- While an effect settings panel is open, the **Picture** menu and the
+  **Batch Edit** submenu are disabled.
+- The **Soft Focus** sliders start in the middle, at 0, and the **Glow**
+  **Radius** slider starts at 3.0.
+- After an effect command, the editor's status bar switches to a shorter
+  form.
 
-**Könyvtár**
+### Library
 
-- A **Ctrl+3** kijelölés nélkül a rács első képét nyitja meg, több
-  kijelölt képnél a rácsban elöl állót. Lásd
-  [Billentyűparancsok](features/billentyuk.md).
-- A **Mappa ▸ Rendezés ▸ Legutóbbi változtatások** újabb kattintással
-  vagy a bal hasáb rendezésének átállításával kikapcsolható.
+- `Ctrl+3` with nothing selected opens the first photo in the grid; with
+  several selected, the one that comes first in the grid. See
+  [Keyboard shortcuts](features/billentyuk.md).
+- Folder sorting by recent changes can be turned off by clicking it again
+  or by changing the sorting of the left pane.
 
 ## 2026-11-23
 
-**Szerkesztő**
+### Editor
 
-- A **Szöveg** eszközben a szöveget közvetlenül a képre gépeled, mint az
-  eredeti Picasában; a panelből kikerült a szövegmező. A törlőgomb neve
-  **Az összes törlése**. Lásd [A szerkesztő](features/szerkeszto.md).
-- A **Vörösszem** mentett Kiegyenesítés után egy **Információ** ablakban
-  figyelmeztet, és csak az **OK** után nyílik meg. A panel címe
-  **Vörösszem kijavítása**.
-- Az újravágás az eredeti Picasa módján működik: ha az utolsó lépés vágás
-  volt, az új vágás azt írja át, és a vágócsempe felirata ilyenkor
-  **Vágás megismétlése**.
-- A **Gyakori javítások** és a **Finomhangolás** Derítőfény-csúszkája
-  egymástól független.
-- A pipetta csak a **Finomhangolás** fülön vesz mintát, és a fülre lépve
-  kikapcsolt állapotban van.
-- A **Kép ▸ Csoportos szerkesztés** effektparancsai és a Ctrl+Shift+B a
-  szerkesztőben nyitott képre azonnal hatnak, mint a megfelelő csempe.
-  Lásd [Csoportos szerkesztés](features/csoportos-szerkesztes.md).
+- With the **Text** tool you now type directly onto the picture, as in the
+  original Picasa; the panel no longer has a text field. The delete
+  button is called **Clear All**. See [The editor](features/szerkeszto.md).
+- After a saved Straighten, **Red Eye** first shows a warning in an
+  **Info** window and opens only after **OK**. The panel's title is
+  **Redeye Repair**.
+- Recropping works the original Picasa way: if the last step was a crop,
+  the new crop replaces it, and the crop tile then reads **Recrop**.
+- The **Fill Light** sliders on the Common fixes and **Fine Tuning** tabs
+  are independent of each other.
+- The eyedropper samples only on the **Fine Tuning** tab and is off when
+  you switch to that tab.
+- The effect commands of **Picture** ▸ **Batch Edit** and Ctrl+Shift+B act
+  at once on the photo open in the editor, like the matching tile. See
+  [Batch editing](features/csoportos-szerkesztes.md).
+- The Undo and Redo buttons name the step without a colon, for example
+  "Undo Straighten".
 
-**Könyvtár**
+### Library
 
-- A bal hasáb üres részén a jobb egérgomb már nem nyit menüt; a hasáb
-  menüje a ▾ gombról érhető el. Lásd [Könyvtár](features/konyvtar.md).
-- A **Gyorsbillentyűk** almenüben az **Asztal** és a **Képek** szürke,
-  ha a könyvtáradnak nincs mappája alattuk.
-- A legutóbbi változtatások szerinti rendezésnél a hasáb havi
-  fejléceket mutat; az első sor fölött egyik rendezésnél sincs fejléc.
+- Right-clicking an empty part of the left pane no longer opens a menu;
+  the pane's menu is on the ▾ button. See [Library](features/konyvtar.md).
+- In the **Shortcuts** submenu, **Desktop** and **My Pictures** are
+  disabled if none of your library folders is inside them.
+- When sorting by recent changes, the pane shows monthly headers; no sort
+  shows a header above the first row.
 
-**Nézegetés**
+### Viewing
 
-- Szkennelés közben a nézőből visszalépve a kijelölés a nézőben megnyitott
-  képre áll vissza.
-- A diavetítés sávjában szűk helyen a képcsúszka nem lóg rá a szomszéd
-  gombra.
+- If you go back from the viewer during a scan, the selection returns to
+  the photo that was open in the viewer.
+- In a narrow slideshow bar, the photo slider no longer overlaps the
+  neighboring button.
 
 ## 2026-11-22
 
-**Könyvtár**
+### Library
 
-- Az eszköztár ▾ (**Megjelenítési beállítások**) gombja saját legördülő
-  menüt nyit, ugyanazokkal a tételekkel, mint a bal hasáb helyi menüje.
-- A **Nézet ▸ Mappanézet** almenüben a négy ugrópont (**Asztal**,
-  **Dokumentumok**, **Képek**, **Sajátgép**) a **Gyorsbillentyűk**
-  almenübe került; a hasáb helyi menüjében is mind a négy megvan. A
-  **Személyek rendezése a toplista alapján** és az **Indexképek
-  megjelenítése a könyvtárban** a helyi menüben is csak ott választható,
-  ahol értelme van.
-- A rácsban a mappák a bal hasáb rendezését követik.
-- A **Mappa ▸ Rendezés** **Dátum**, **Név**, **Méret** és **Fordított
-  sorrend** tétele egyszer átrendezi a kijelölt mappa képeit, mint az
-  eredeti Picasában. Lásd [Könyvtár](features/konyvtar.md).
+- The toolbar's ▾ (**View options**) button opens its own drop-down menu
+  with the same items as the left pane's context menu.
+- In **View** ▸ **Folder View**, the four destinations (**Desktop**,
+  **My Documents**, **My Pictures**, **My Computer**) moved into the
+  **Shortcuts** submenu; the pane's context menu has all four too.
+  **Sort People by Top 10** and **Show Thumbnails in Library** can be
+  chosen in the context menu only where they make sense.
+- In the grid, folders follow the left pane's sorting.
+- The **Date**, **Name**, **Size**, and **Reverse order** items of
+  **Folder** ▸ **Sort By** sort the selected folder's pictures once, as
+  in the original Picasa. See [Library](features/konyvtar.md).
 
-**Frissítés**
+### Updates
 
-- A **PicasaPy frissítése** ablak csíkja az első pillanattól a teljes
-  telepítés százalékát mutatja. Lásd [Beállítások](features/beallitasok.md).
+- The bar in the update window shows the percentage of the whole
+  installation from the very first moment. See
+  [Settings](features/beallitasok.md).
 
 ## 2026-11-21
 
-**Keresés**
+### Search
 
-- A kereső az album nevére, a felvétel dátumára (például `2019:03`) és
-  az EXIF szerző és szerzői jog mezőire is talál. Több szó esetén
-  mindegyikre keres, a mínuszjeles szó kizár, a `tag:` előtag csak a
-  címkék között keres. Lásd [Keresés és szűrés](features/kereses.md).
-- A javaslatlista szavakat is mutat, darabszámmal; a szóra kattintva a
-  keresés lefut. Mappa vagy album választásakor a keresés megmarad.
-- A mező háttere zöld, ha van találat, és piros, ha nincs. A rácson vagy
-  a mappalistán gépelve a betű a keresőmezőbe kerül.
-- Az első Esc a javaslatokat zárja, a második a keresést; kilépéskor
-  visszaáll a keresés előtti mappa és kijelölés.
-- A csillag, az arc, a földgömb és a film szűrő, valamint az
-  idő-csúszka a keresőszöveggel együtt szűr.
-- A rejtett képek nem számítanak bele a találatokba, ha nem látszanak.
+- Search also finds album names, the date taken (for example `2019:03`),
+  and the EXIF author and copyright fields. With several words, every
+  word must match; a word with a minus sign excludes results; the `tag:`
+  prefix searches only tags. See [Search and filtering](features/kereses.md).
+- The suggestion list also shows words, with counts; clicking a word
+  runs the search. Choosing a folder or album keeps the search.
+- The field turns green when there are matches and red when there are
+  none. Typing on the grid or the folder list puts the letter in the
+  search field.
+- The first Esc closes the suggestions and the second clears the search;
+  leaving the search restores the folder and selection you had before.
+- The star, face, globe, and movie filters and the age slider work
+  together with the search text.
+- Hidden photos are not counted in results when they are not shown.
 
-**Diavetítés és Időrend**
+### Slideshow and Timeline
 
-- Új billentyűk: a Fel és a Le is léptet, az 1-9 a megjelenítési időt
-  állítja, a Pause és a Play szüneteltet és folytat. Az Enter, a Ctrl+R
-  és a Ctrl+Shift+R vetítés közben nem csinál semmit. Lásd
-  [Nézegetés](features/nezegetes.md).
-- A vezérlősáv gombjai az eredeti sorrendben állnak, az Időrend gomb
-  kikerült, az átmenet-választó mindig látszik, és a sáv kis ablakban is
-  elfér.
-- A képre kattintva szünetel vagy folytatódik a vetítés.
-- Ismétlés nélkül a vetítés a lista végén nyitva marad az utolsó képen;
-  itt egy csúszkával nagyíthatod a képet. Az utolsó képről előre lépve
-  az elsőre jutsz.
-- A vetítés a mappa videóit is lejátssza, a vágási pontok között.
-- Az Időrend áttűnéssel nyílik és zár, kép nélküli könyvtárnál nem
-  nyílik meg, és a csúszka pontjai az eredeti szerint állnak.
+- New keys: Up and Down also step, 1-9 set the display time, and Pause
+  and Play pause and resume. Enter, Ctrl+R, and Ctrl+Shift+R do nothing
+  during a slideshow. See [Viewing](features/nezegetes.md).
+- The control bar buttons follow the original order, the Timeline
+  button is gone, the transition selector is always shown, and the bar
+  fits in small windows.
+- Clicking the photo pauses or resumes the slideshow.
+- Without repeat, the slideshow stays open on the last photo at the end
+  of the list, where a slider lets you zoom the photo. Stepping forward
+  from the last photo goes to the first.
+- The slideshow also plays the folder's videos, between their trim
+  points.
+- Timeline fades in and out, does not open for a library without
+  photos, and places the slider dots as in the original.
 
-**Importálás**
+### Importing
 
-- Az importálás a főablak paneljén nyílik meg, nagy előnézettel, és
-  bezárás előtt felajánlja a talált képek importját. Lásd
-  [Importálás](features/importalas.md).
-- Külön **Az összes importálása** és **Kijelöltek importálása** gomb van;
-  a bélyegképek többesével is kijelölhetők, és helyi menüjük is van.
-- Az ablak megjegyzi az almappa-módot, a törlési módot és az öt
-  legutóbbi célmappát. A törlő módok egyetlen kérdést tesznek fel, csak
-  DCIM mappás kártyánál választhatók, és sikertelen másolásnál semmit
-  nem törölnek.
+- Import opens as a panel in the main window with large previews and
+  offers to import the photos it found before you close it. See
+  [Importing](features/importalas.md).
+- There are separate **Import All** and **Import Selected** buttons;
+  thumbnails can be multi-selected and have a context menu.
+- The panel remembers the subfolder option, the deletion option, and the
+  five most recent destinations. The deletion options ask once, are
+  available only for cards with a DCIM folder, and delete nothing if
+  copying fails.
 
-**Albumok, mappák, beillesztés**
+### Albums, folders, and pasting
 
-- A **Fájl ▸ Új album…** mindig üres, mai dátumos albumot készít,
-  kijelölés nélkül is, és az új album rögtön megnyílik. Lásd
-  [A könyvtár](features/konyvtar.md).
-- A **Törlés…** albumnézetben a megnyitott albumot törli (a képek
-  maradnak); az üres album a Delete billentyűvel kérdés nélkül törlődik.
-- Az üres albumlistára ejtett képek az **Album tulajdonságai** ablakot
-  nyitják meg.
-- Albumnézetben a Beillesztés az albumhoz adja a képeket. Más mappába
-  beillesztés előtt a program rákérdez, névütközéskor választhatsz, és
-  hiba esetén megáll. Lásd [Fájlműveletek](features/fajlmuveletek.md).
-- Almappa nélküli mappa sorára duplán kattintva a **Mappa tulajdonságai**
-  ablak nyílik. A mappaáthelyezés célválasztója a **Mappa tallózása**
-  ablak, és a hét ismert rendszermappa nem helyezhető át.
-- A bélyegkép-méret újraindítás után is megmarad, az Emberek-albumok
-  külön méretet jegyeznek meg.
+- **File** ▸ **New Album...** always creates an empty album dated
+  today, even with nothing selected, and the new album opens at once.
+  See [The library](features/konyvtar.md).
+- In an album view, **Delete...** deletes the open album (the photos are
+  kept); an empty album is deleted by the Delete key without asking.
+- Photos dropped on the empty album list open **Album Properties**.
+- In an album view, Paste adds the photos to the album. Before pasting
+  into another folder PicasaPy asks first, lets you choose on name
+  conflicts, and stops on an error. See
+  [File operations](features/fajlmuveletek.md).
+- Double-clicking a folder without subfolders opens **Folder
+  Properties**. The folder-move destination picker is the **Browse for
+  Folder** window, and the seven known system folders cannot be moved.
+- The thumbnail size is kept after a restart, and People albums
+  remember a separate size.
 
-**Címkék**
+### Tags
 
-- Az üres gyorscímke-gomb a **Gyorscímkék konfigurálása** ablakot nyitja,
-  az automatikus kitöltés egyszeri művelet. Üres mezőben az Enter
-  súgóablakot mutat. Sok kijelölt képnél több címkét címkénként külön
-  hagyhatsz jóvá. Lásd
-  [Csillagok, feliratok, címkék](features/csillag-felirat-cimke.md).
+- An empty quick-tag button opens **Configure Quick Tags**, and autofill
+  is a one-time action. Enter in an empty field shows a help window.
+  With many photos selected, several tags are confirmed one by one. See
+  [Stars, captions, and tags](features/csillag-felirat-cimke.md).
 
-**Biztonsági mentés**
+### Backup
 
-- Első megnyitáskor magától létrejön a **Saját mentési készlet**, később
-  az utoljára használt készlet nyílik. Az új készlet űrlapja üres névvel
-  és CD/DVD típussal indul, a **Létrehozás** gomb üres vagy foglalt
-  névnél szürke. Lásd
-  [Képek biztonsági mentése](features/biztonsagi-mentes.md).
-- A mentés másolás előtt ellenőrzi a szabad helyet, újra elviszi a
-  felirat vagy csillag szerint módosult képeket, és egy sikertelen fájl
-  miatt nem áll le.
+- The first time you open it, **My Backup Set** is created; later the
+  set you used last opens. The new-set form starts with an empty name
+  and the CD or DVD type, and **Create** is disabled for an empty or
+  existing name. See [Backing up photos](features/biztonsagi-mentes.md).
+- The backup checks free space before copying, copies photos again
+  after caption or star changes, and does not stop because one file
+  fails.
 
-**Beállítások**
+### Options
 
-- A Beállítások ablak a legutóbb használt fülön nyílik. A **Gyorsítótárban
-  lévő fájlok törlése** az OK után azonnal üríti a memóriában tartott
-  bélyegképeket, a fájltípus-váltás pedig azonnal frissíti a
-  könyvtárat. Lásd [Beállítások](features/beallitasok.md).
+- The Options dialog opens on the tab you used last. **Clear cache
+  files** clears the thumbnails kept in memory right after OK, and
+  changing file types refreshes the library at once. See
+  [Options](features/beallitasok.md).
 
-**Létrehozás és exportálás**
+### Create and export
 
-- A kollázs a kijelölt képeket a vászonra, a mappa többi képét a Klipek
-  lapra teszi; kijelölés nélkül a teljes mappát veszi. Lásd
-  [Kollázs](features/kollazs.md).
-- Az Ajándék CD alapból a megnyitott mappa képeit viszi fel, a képtálca
-  helyett. Lásd [Ajándék CD](features/ajandek-cd.md).
-- A poszter elkészülte után az utolsó lap megnyílik a szerkesztőben.
-- A HTML-oldal exportálása futás közben megszakítható.
-- A Film almenü első tétele mostantól **Kijelölésből...**.
+- Collage puts the selected photos on the canvas and the folder's other
+  photos in the clips tab; with nothing selected, it uses the whole
+  folder. See [Collages](features/kollazs.md).
+- Gift CD uses the open folder's photos by default instead of the Photo
+  Tray. See [Create a Gift CD](features/ajandek-cd.md).
+- After a poster is made, the last sheet opens in the editor.
+- The HTML page export can be cancelled while it runs.
+- The first item of the Movie submenu is now **From Selection...**.
 
-**Egyéb**
+### Other
 
-- A **Csoportos szerkesztés** kihagyja a videókat, és figyelmeztet rájuk;
-  a **Szöveg megjelenítése** és a **Szöveg elrejtése** mindig elérhető.
-  Lásd [Csoportos szerkesztés](features/csoportos-szerkesztes.md).
-- A dátummódosítás az XMP- és az IPTC-dátumot is átírja.
-- A nyomtatás előtti ellenőrzés minőség szerint csoportosítja a képeket.
-- A Helyek panel térképhibája már nem a Google Térképet említi.
-- Hálózati mappában (például NAS-on) a képek és a bélyegképek lassú
-  kapcsolaton is megnyílnak, és a program közben nem fagy le.
-- Telepítés utáni első indításkor százalékos folyamatjelző mutatja az
-  előkészítést.
+- **Batch Edit** skips videos and warns about them; **Show Text** and
+  **Hide Text** are always available. See
+  [Batch editing](features/csoportos-szerkesztes.md).
+- Changing the date also updates XMP and IPTC dates.
+- The print quality review groups pictures by quality.
+- The Places panel map error no longer mentions Google Maps.
+- In network folders (for example on a NAS), photos and thumbnails open
+  even over a slow connection, and the program does not freeze.
+- On the first start after installation, a percentage progress bar
+  shows the preparation.
 
 ## 2026-11-16
 
-**Törlés**
+### Deleting
 
-- Új: a **Shift+Delete** a Kukát kihagyva, véglegesen törli a kijelölt
-  képeket a rácsban és a nézőben, előtte mindig rákérdez. Albumban és
-  Emberek albumban csak kiveszi a képet az összeállításból. Lásd
-  [Fájlműveletek](features/fajlmuveletek.md).
-- Windowson, ha egy fájl nem tehető a Lomtárba, a program képenként
-  külön megkérdezi, törölje-e véglegesen.
-- Ha egy mappa törlése után más fájlok maradnak benne, a program ezt
-  megmondja, és a mappalista a lemezen maradt állapotot mutatja.
+- New: `Shift+Delete` deletes the selected photos permanently,
+  skipping the Trash, in the grid and in the viewer, and always asks
+  first. In an album or People album it only removes the photo from that
+  album. See [File operations](features/fajlmuveletek.md).
+- On Windows, if a file cannot go to the Recycle Bin, PicasaPy asks for
+  each photo whether to delete it permanently.
+- If other files remain after deleting a folder, PicasaPy says so, and
+  the folder list shows what is left on disk.
 
-**Átnevezés, áthelyezés, Keresés a lemezen**
+### Rename, move, Locate on Disk
 
-- Több kép átnevezésénél a hibás fájl kimarad, a többi átneveződik, és
-  az átnevezett képek kijelölve maradnak. A **Dátum** vagy a
-  **Képfelbontás** bekapcsolásával változatlan névvel is átnevezhetsz.
-- Az **Áthelyezés új mappába** ablak a kijelölt kép dátumát ajánlja fel.
-- A **Keresés a lemezen** több mappában lévő képeknél mappánként egy
-  fájlkezelő-ablakot nyit.
-- A **Mappa tulajdonságai** ablakban meglévő mappánál is megadhatod a
-  felvétel helyét, és az átnevezés az eredeti Picasa névtisztítását
-  követi. Lásd [A könyvtár](features/konyvtar.md).
+- When renaming several photos, a failing file is skipped, the rest are
+  renamed, and the renamed photos stay selected. With **Date** or
+  **Image resolution** on, you can rename with the unchanged name.
+- **Move to New Folder...** suggests the selected photo's date.
+- **Locate on Disk** opens one file manager window per folder for photos
+  in several folders.
+- In **Folder Properties** you can set the place for an existing folder
+  too, and renaming follows the original Picasa name cleanup. See
+  [Library](features/konyvtar.md).
 
-**Nézés, másolás, forgatás, csillag**
+### Viewing, copying, rotating, stars
 
-- A nézőben a **Másolás** a látott, szerkesztett képet teszi a
-  vágólapra, képként.
-- A **Ctrl+R** és a **Ctrl+Shift+R** a rács teljes kijelölését forgatja.
-- Több kijelölt képnél a csillagozás képenként fordít.
-- A helyi menü **Elrejtés** és **Megjelenítés** tétele a felirata
-  szerint hat a teljes kijelölésre.
+- In the viewer, **Copy** puts the displayed, edited picture on the
+  clipboard as an image.
+- `Ctrl+R` and `Ctrl+Shift+R` rotate the whole selection in the grid.
+- With several photos selected, the star toggles photo by photo.
+- The context menu's **Hide** and **Unhide** act as their label says on
+  the whole selection.
 
-**Feliratok és címkék**
+### Captions and tags
 
-- A képfelirat törlése megerősítést kér, és a felirat akkor is
-  elmentődik, ha máshova kattintasz. Lásd
-  [Csillagok, feliratok, címkék](features/csillag-felirat-cimke.md).
-- Vesszővel egyszerre több címkét is felvehetsz; a **Nézet ▸ Címkék**,
-  a Ctrl+T és a Ctrl+K nyitott panelnél bezárja a Címkék panelt; a
-  címke helyi menüjének sorrendje az eredeti.
-- A Tulajdonságok panel dátumsorának helyi menüje a dátumállítót nyitja,
-  a **Kulcsszavak** gomb a Címkék panelre vált. A dátumállító több képnél
-  a rácsban első kép dátumával nyílik.
+- Deleting a caption asks first, and the caption is saved when you
+  click elsewhere. See [Stars, captions, and tags](features/csillag-felirat-cimke.md).
+- You can add several tags at once, separated by commas; **View** ▸
+  **Tags**, `Ctrl+T`, and `Ctrl+K` close the Tags panel when it is open;
+  the tag context menu uses the original order.
+- The Properties panel's date row context menu opens the date
+  adjustment window, and the **Keywords** button switches to the Tags
+  panel. With several photos, the date adjustment opens with the date of
+  the photo that comes first in the grid.
 
-**Mentés és visszaállítás**
+### Save and revert
 
-- A **Visszaállítás** figyelmeztet, ha a fájlt a mentés óta más program
-  módosította, és a forgatást, a tükrözést és a szöveget is törli. Lásd
-  [Mentés](features/mentes.md).
-- Az **Összes szerkesztés visszavonása** a tükrözést és a szöveget is
-  törli, az elforgatást megtartja, és csak elforgatott képnél szürke.
-- A **Mentés másként** és a **Másolat mentése** videónál szürke.
+- **Revert** warns if another program changed the file since it was
+  saved, and also clears rotation, mirroring, and text. See
+  [Save](features/mentes.md).
+- **Undo all Edits** also clears mirroring and text, keeps the rotation,
+  and is disabled for a photo that is only rotated.
+- **Save As...** and **Save a Copy** are disabled for videos.
 
-**E-mail és exportálás**
+### Email and export
 
-- 20-nál több kép elküldése előtt a program rákérdez. A saját
-  levelezőprogram közvetlenül nyílik meg, a tárgyat és a szöveget a
-  képek száma szerint kitöltve. Lásd [E-mail](features/email.md).
-- A mappaexport felülírási kérdésénél a **Nem** megszakítja az
-  exportálást; a sorszám annyi jegyű, ahány jegyű a képek száma.
+- Sending more than 20 photos asks first. Your own email program opens
+  directly, with the subject and text filled in by the number of photos.
+  See [Email](features/email.md).
+- In the folder export overwrite question, **No** cancels the export;
+  the sequence number has as many digits as the number of photos.
 
-**Hálózati mappák**
+### Network folders
 
-- A hálózati (NAS) mappa egyszer szerepel a listában, és az indulás meg
-  a mappára kattintás nem vár a hálózatra. Lásd
-  [Mappakezelő](features/mappakezelo.md).
+- A network (NAS) folder appears once in the list, and startup and
+  clicking the folder do not wait for the network. See
+  [Folder manager](features/mappakezelo.md).
 
 ## 2026-11-15
 
-**Diavetítés**
+### Slideshow
 
-- Szünetkor a vezérlősáv azonnal megjelenik, és a szünet végéig kint
-  marad. Folytatáskor a vetítés rögtön a következő képre lép.
-- A **Szétoszlás** átmenet normál vetítésben pontosan egy másodperc
-  alatt, egyenletesen úszik át. Lásd [Nézegetés](features/nezegetes.md).
+- When you pause, the control bar appears at once and stays until you
+  resume. Resuming moves straight to the next photo.
+- In a normal slideshow, the **Dissolve** transition fades evenly in
+  exactly one second. See [Viewing](features/nezegetes.md).
 
-**Időrend**
+### Timeline
 
-- A **Szóköz** és a lejátszás gomb szüneteltetve indítja a vetítést;
-  indításkor az első fotó a gyűjtemény szürke címkártyájából úszik fel.
-  A **Ctrl+Szóköz** itt nem csinál semmit.
-- Egy mappa vetítéséből visszatérve csak a mappa marad kijelölve.
-- Felvételi dátum nélküli képnél a fájl első beolvasáskori ideje számít,
-  az albumkártya a később betett képektől nem mozdul el, a **Legutóbb
-  frissítve** kártya pedig a megnyitás hónapját mutatja.
+- Space and the play button start the slideshow paused; when it starts,
+  the first photo fades in from a grey title card of the folder or album.
+  Ctrl+Space does nothing here.
+- Returning from a folder's slideshow leaves only the folder selected.
+- For photos without a capture date, the file time from the first scan
+  counts; album cards no longer move when photos are added later; the
+  **Recently Updated** card shows the month you opened Timeline.
 
-**Könyvtár és fájlműveletek**
+### Library and file operations
 
-- A bal hasábon mappasorra húzott mappa a helyén marad, ahogy az
-  eredetiben. Lásd [Fájlműveletek](features/fajlmuveletek.md).
-- Hálózati mappán a fájlolvasás a háttérben fut, a felület nem akad meg.
-- A verziószám háttérmunka közben is látszik a háttérjelző mellett.
+- A folder dropped on a folder row in the left pane stays where it is, as
+  in the original. See [File operations](features/fajlmuveletek.md).
+- In network folders, file reads run in the background, so the window
+  does not freeze.
+- The version number stays visible next to the background indicator.
 
-**Kilépés és háttérmunka**
+### Exiting and background work
 
-- A **Kilépés most** háttérmunka közben is néhány másodpercen belül
-  bezárja a programot. Lásd [Gyakori kérdések](faq.md).
-- A háttérben futó mappafrissítés nem áll le **database is locked**
-  hibával, hanem kivárja a sorát.
+- **Exit Now** closes the application within a few seconds, even while
+  background work runs. See [FAQ](faq.md).
+- A background folder refresh no longer stops with a `database is locked`
+  error; it waits for its turn.
 
 ## 2026-11-14
 
-**Időrend**
+### Timeline
 
-- A **Legutóbb frissítve** album is kártyát kap. A **↑** és **↓**
-  billentyű is léptet, a csúszka húzása közben a felirat már a
-  célkártyát mutatja, és a **Legutóbb frissítve** kártyánál kilépve a
-  könyvtár a korábbi nézetnél marad. Lásd [Nézegetés](features/nezegetes.md).
+- The **Recently Updated** album now gets a card. The up and down arrows
+  also move between cards, the label shows the target card while you
+  drag the slider, and exiting on the **Recently Updated** card leaves
+  the library on its earlier view. See [Viewing](features/nezegetes.md).
 
-**Könyvtár**
+### Library
 
-- A **Legutóbb frissítve** album a kép dátuma szerint válogat (kézi
-  dátum, felvételi dátum, ezek híján a fájl ideje), és üresen nem
-  látszik a hasábon.
-- A mappa **Áthelyezés gyűjteménybe** almenüje a hat beépített
-  gyűjteményt is felkínálja, a mostanit pipával jelölve. Lásd
-  [A könyvtár](features/konyvtar.md).
+- The **Recently Updated** album now selects pictures by their date
+  (a date set by hand, the capture date, or else the file time), and
+  it is hidden in the pane while empty.
+- A folder's **Move to Collection** submenu also offers the six built-in
+  collections, with the current one checked. See
+  [The library](features/konyvtar.md).
 
-**Nyomtatás, mozgófilm, Ajándék CD**
+### Printing, movies, Gift CD
 
-- A nyomtatás a főablakon belül, a könyvtár helyén nyílik meg; a
-  **Bezárás**, az **Esc** vagy a nyomtatás vége visszavisz a
-  könyvtárba. Lásd [Nyomtatás](features/nyomtatas.md).
-- A mappafejléc filmgombja legalább két kijelölt képnél csak a
-  kijelöltekből indít filmet. Lásd [Mozgófilm](features/mozgofilm.md).
-- Az **Ajándék CD** **Diavetítéssel együtt** jelölője dönti el, hogy a
-  nem-JPEG képek JPEG-ként vagy eredeti formátumban kerülnek a lemezre,
-  és a program megjegyzi az állását. Lásd [Ajándék CD](features/ajandek-cd.md).
+- Printing opens inside the main window, in place of the library;
+  **Close**, Esc, or a finished print job takes you back. See
+  [Printing](features/nyomtatas.md).
+- The movie button in a folder header uses only the selected photos when
+  at least two are selected. See [Movies](features/mozgofilm.md).
+- **Include Slideshow** decides whether non-JPEG
+  pictures go on the gift CD as JPEGs or in their original format, and the
+  program remembers its setting. See [Gift CD](features/ajandek-cd.md).
 
 ## 2026-11-13
 
-**Feltöltés a Google Fotókba**
+### Upload to Google Photos
 
-- Egy mappa vagy egy saját album teljes tartalmát is feltöltheted: a
-  bal hasábon a helyi menü **Feltöltés a Google Fotókba...** tételével.
-- A képtálca zöld feltöltőgombja már nem szürke kijelentkezett
-  állapotban: először a bejelentkezést indítja, utána magától feltölt.
-- A rácsban a mappa fejlécének **Feltöltés** gombja a mappa képeit
-  tölti fel; mellette egy kis nyílgomb nyitja az **Online opciók**
-  menüt. Lásd [Feltöltés a Google Fotókba](features/google-fotok.md).
+- You can upload a whole folder or one of your own albums: use
+  **Upload to Google Photos...** in its context menu in the left pane.
+- The green upload button in the photo tray is no longer disabled when
+  you are signed out: it starts sign-in first, then uploads
+  automatically.
+- The **Upload** button in the folder header in the grid uploads the
+  folder's photos; a small arrow button next to it opens the **Online
+  options** menu. See [Upload to Google Photos](features/google-fotok.md).
 
-**Könyvtár és albumok**
+### Library and albums
 
-- Az **Albumok** csoport tetején megjelent a **Legutóbb frissítve**
-  különleges album: az elmúlt hét napban változott képek. Lásd
-  [A könyvtár](features/konyvtar.md).
-- A **Fájl ▸ Új album…** és a kép helyi menüjének **Új album…** tétele
-  az **Album tulajdonságai** ablakot nyitja, és csak az **OK** után
-  készít albumot.
-- A mappa fejlécének csillaggombja szürke, ha a mappában nincs
-  csillagozott kép; a kollázsgomb a kijelölt képekből (kijelölés
-  nélkül a teljes mappából) nyit kollázst; egy kép elforgatása után a
-  **Mentés** gomb azonnal használható.
-- A bal hasáb mappaszáma elrejtés után csak a látható képeket
-  számolja, és a csak rejtett képet tartalmazó mappa nem tűnik el.
-- A **Mappa felosztása itt...** után a program az új mappára vált.
-- A **Tulajdonságok** panel címe a kép nevét mutatja, az útvonal sora
-  **Hely**, a kulcsszavaké **Címkék** lett.
+- The special **Recently Updated** album now appears at the top of the
+  **Albums** group: pictures that changed in the last seven days. See
+  [The Library](features/konyvtar.md).
+- **File** ▸ **New Album...** and **New Album...** in the picture's
+  context menu open **Album Properties** and create the album only after
+  you click **OK**.
+- The folder header's star button is disabled when the folder has no
+  starred pictures; the collage button opens a collage from the selected
+  pictures (or the whole folder when nothing is selected); **Save**
+  becomes available right after you rotate a picture.
+- After hiding pictures, the folder count in the left pane includes only
+  visible pictures, and a folder that contains only hidden pictures no
+  longer disappears.
+- After **Split Folder Here...**, the program switches to the new
+  folder.
+- The **Properties** panel title shows the picture's name; the path row
+  is now **Location** and the keywords row is **Tags**.
 
-**Fájlműveletek**
+### File operations
 
-- A kép törlése után a következő kép lesz kijelölve; a **Teljes
-  elérési út másolása** csak egyetlen kijelölt képnél látszik.
-- A **Mappa ▸ Eltávolítás a Picasából…** kérdése a menüből indítva is
-  megnevezi a mappát, és Picasa-logó áll előtte. A mappa áthelyezésekor
-  a cél egy mappaválasztó ablakban választható. Lásd
-  [Fájlműveletek](features/fajlmuveletek.md).
-- A **Fájl ▸ Másolat mentése** több kijelölt képnél csak a kiemelt
-  képről készít másolatot. Lásd [Mentés](features/mentes.md).
+- After deleting a picture, the next picture is selected; **Copy Full
+  Path** appears only when a single picture is selected.
+- The confirmation for removing a folder from PicasaPy names the folder
+  even when started from the menu, with the Picasa logo before it. When
+  moving a folder, you choose the destination in a folder chooser
+  window. See [File operations](features/fajlmuveletek.md).
+- **File** ▸ **Save a Copy** copies only the highlighted picture when
+  several are selected. See [Saving](features/mentes.md).
 
-**Exportálás és egyebek**
+### Export and more
 
-- Az **Exportálás mappába** ablak elmentett beállítás nélkül 800
-  képpontos átméretezéssel nyílik; az **Exportálás HTML-oldalként**
-  célmappája a megnyitott mappa nevét viseli. Lásd
-  [Exportálás](features/exportalas.md).
-- Az **Ajándék CD** neve a megnyitott mappa nevével töltődik ki. Lásd
-  [Ajándék CD](features/ajandek-cd.md).
-- **Az összes effektus másolása** több kijelölt képnél figyelmeztet,
-  hogy egy képet válassz. Lásd
-  [Csoportos szerkesztés](features/csoportos-szerkesztes.md).
+- Without saved settings, folder export opens with resizing to 800
+  pixels; the HTML page export's destination folder is named after the
+  open folder. See [Export](features/exportalas.md).
+- The Gift CD name is filled in with the open folder's name. See
+  [Gift CD](features/ajandek-cd.md).
+- **Copy All Effects** warns you to choose one picture when several are
+  selected. See [Batch editing](features/csoportos-szerkesztes.md).
 
 ## 2026-11-12
 
-**Fájlműveletek**
+### File operations
 
-- A kép helyi menüjének **Áthelyezés új mappába…** parancsa is a
-  **Mappa tulajdonságai** ablakot nyitja, mint a **Fájl** menüé. Sikeres
-  áthelyezés után a program kijelöli az új mappát, és a képtálcán
-  `Kiválasztott mappa` felirattal mutatja. Lásd
-  [Fájlműveletek](features/fajlmuveletek.md).
+- **Move to New Folder...** in the picture's context menu now also opens
+  the **Folder Properties** window, like the command in the **File**
+  menu. After a successful move, the program selects the new folder and
+  shows it in the Picture Tray with the **Folder Selected** label. See
+  [File operations](features/fajlmuveletek.md).
 
-**Időrend**
+### Timeline
 
-- Az ugyanazon a napon kezdődő mappák és albumok kártyái a felvétel
-  időpontja szerint követik egymást. Lásd [Nézegetés](features/nezegetes.md).
+- Cards of folders and albums that start on the same day follow each
+  other by capture time. See [Viewing](features/nezegetes.md).
 
-**Effektek**
+### Effects
 
-- Több effekt egymás utáni alkalmazása közelebb került az eredeti
-  Picasa eredményéhez:
-  - a **Színinvertálás** után az **Árnyékvetés** a megfordított képet
-    rajzolja, nem egyszínű foltot;
-  - az **Irányított fényesség** után a **Filmszemcse** és a **Múzeumi
-    matt** a képet mutatja.
-- A **Ceruzarajz** fekete-fehér alapja az eredeti Picasa
-  színkeverésével készül.
+- Applying several effects in a row is closer to the original Picasa:
+  - after **Invert Colors**, **Drop Shadow** draws the inverted picture
+    instead of a flat patch;
+  - after **Directional Brightness**, **Film Grain** and **Museum Matte**
+    show the picture.
+- The black-and-white base of **Pencil Sketch** uses the original
+  Picasa colour mix.
 
 ## 2026-11-11
 
-**Arcok**
+### Faces
 
-- Ha csak néhány kép vár arckeresésre, a háttérkeresés munka közben is
-  végigfut rajtuk, nem áll meg. Amíg a keresés szünetel, a
-  háttérművelet-jelző nem pörög feleslegesen. Lásd
-  [Emberek és arcok](features/emberek.md).
+- If only a few pictures are waiting for face search, the background
+  search finishes them even while you work instead of stopping. While the
+  search is paused, the background activity indicator no longer spins
+  for nothing. See [People and faces](features/emberek.md).
 
-**Effektek**
+### Effects
 
-- Ha az **Irányított fényesség** után **Árnyékvetést** teszel a képre, a
-  kép helyén az eredeti Picasához hasonlóan a háttérszín látszik.
+- If you apply **Drop Shadow** after **Directional Brightness**, the
+  background colour shows where the picture was, as in the original
+  Picasa.
 
-**Sebesség és stabilitás**
+### Speed and stability
 
-- Szinkronizálás után a program csak akkor tölti újra a képeket és a
-  gyűjteményeket, ha tényleg változott valami.
-- Exportáláskor ritkábban fordulhat elő összeomlás.
+- After a sync, the program reloads pictures and collections only if
+  something actually changed.
+- Crashes during export are less likely.
 
 ## 2026-11-10
 
-**Kilépés**
+### Exiting
 
-- Ha kilépsz, miközben a háttérben arckeresés fut, a program most
-  tényleg kilép, és a keresés a következő indításkor a még át nem
-  nézett képekkel folytatódik. A kilépéskor felugró kérdés pontosan
-  megírja, hogy az exportálás és a webes exportálás megszakad, az
-  arckeresés viszont folytatódik. Lásd [Emberek és arcok](features/emberek.md)
-  és [Gyakori kérdések](faq.md).
+- If you exit while the background face search is running, the program
+  now really exits, and the search continues with the pictures it has not
+  checked yet the next time you start it. The question shown on exit now
+  says exactly that export and web export stop, while the face search
+  continues. See [People and faces](features/emberek.md) and
+  [FAQ](faq.md).
 
-**Könyvtár**
+### Library
 
-- Ha egy figyelt mappát a programon kívül átneveztél, a régi neve
-  eltűnik a bal hasábról, a mappa az új nevén látszik, és nem jelenik
-  meg miatta téves hibasáv. Lásd [Könyvtár](features/konyvtar.md).
-- A **Nézet ▸ Kis képek** kapcsoló a bal hasábot is követi: a
-  darabszám csak a látható képeket számolja, a csak kis képeket
-  tartalmazó mappa pipa nélkül nem jelenik meg.
+- If you renamed a watched folder outside the program, its old name
+  disappears from the left pane, the folder shows under its new name, and
+  no false error bar appears. See [Library](features/konyvtar.md).
+- **View** ▸ **Small Pictures** now applies to the left pane too: folder
+  counts include only the pictures that are shown, and a folder with only
+  small pictures is hidden while the option is off.
 
-**Effektek**
+### Effects
 
-- A **Szivárvány** effekt színei közelebb kerültek az eredeti
-  Picasáéhoz: a vörös árnyalatok eddig kissé világosabbak voltak.
+- The **Rainbow** effect's colours are closer to the original Picasa:
+  red tones used to come out slightly lighter.
 
-**Sebesség és frissítés**
+### Speed and updates
 
-- A program gyorsabban indul, kevesebb memóriát használ, a könyvtár
-  szinkronizálása kevésbé terheli a gépet, és több effekt gyorsabban
-  számol, változatlan eredménnyel.
-- A korábbi frissítésekből megmaradt segédprogram-másolatok maguktól
-  törlődnek. Lásd [Beállítások](features/beallitasok.md).
+- The program starts faster, uses less memory, library syncing puts less
+  load on your computer, and several effects are calculated faster with
+  unchanged results.
+- Leftover helper copies from earlier updates are deleted automatically.
+  See [Settings](features/beallitasok.md).
 
 ## 2026-11-09
 
-**Teljes képernyő**
+### Full screen
 
-- Az **F11** a könyvtárban is működik: az egész programablakot teljes
-  képernyőre váltja, a menüsor addig elrejtőzik. Gépelés közben (például
-  a keresőben) nem sül el. Lásd [Nézegetés](features/nezegetes.md).
+- `F11` now works in the library too: it switches the whole program
+  window to full screen and hides the menu bar until you leave. It does
+  not fire while you are typing, for example in the search field. See
+  [Viewing photos](features/nezegetes.md).
 
-**Időrend**
+### Timeline
 
-- A kártyák képei kissé elforgatott kötegben látszanak, a név és a dátum
-  a jobb felső sarokba került, és egy íves pontsor vezet tőle a kártyáig,
-  mint az eredetiben. Lásd [Nézegetés](features/nezegetes.md).
+- Card photos appear as a slightly rotated stack, the name and date sit
+  in the top-right corner, and an arc of dots leads from them to the
+  card, as in the original. See [Viewing photos](features/nezegetes.md).
 
-**Szerkesztő**
+### Editor
 
-- Minden effekt előnézete a háttérben számol, így a felület csúszkahúzás
-  közben sem akad meg. Lásd [Szerkesztő](features/szerkeszto.md).
+- Every effect preview is calculated in the background, so the window
+  stays responsive even while you drag a slider. See
+  [Editor](features/szerkeszto.md).
 
-**Arcok**
+### Faces
 
-- A háttérben futó arckeresés szünetel, amíg dolgozol a programban vagy
-  egy kép nyitva van, egyébként fékezve halad, így kevésbé terheli a
-  gépet. Lásd [Emberek és arcok](features/emberek.md).
+- The background face search pauses while you are working in the program
+  or a picture is open, and otherwise runs at a slower pace, so it puts
+  less load on your computer. See [People and faces](features/emberek.md).
 
 ## 2026-11-08
 
-**Billentyűk**
+### Keyboard shortcuts
 
-- A könyvtárban a **Ctrl+8** csillagot ad a kijelölt képeknek vagy
-  elveszi róluk, a **Ctrl+Shift+G** pedig megnyitja a **Helyek** panelt,
-  ahogy az eredeti Picasában. Lásd [Billentyűparancsok](features/billentyuk.md).
+- In the library, `Ctrl+8` adds or removes a star on the selected photos,
+  and `Ctrl+Shift+G` opens the **Places** panel, as in the original
+  Picasa. See [Keyboard shortcuts](features/billentyuk.md).
 
-**Importálás**
+### Import
 
-- Ha mappát vagy képet húzol az ablakra, a mappa kijelölődik, és a rács a
-  képeihez ugrik. Egy már ismert mappa behúzásakor a program újraolvassa
-  a lemezről. Lásd [Importálás](features/importalas.md).
-- Az **Import a Picasából…** magától megtalálja a régi Picasa adatmappáját,
-  Windowson is, és beírja a mezőbe. Az útvonal-átíró mezők megszűntek;
-  Windowson a mappák átírás nélkül jönnek át (eddig egy sem jött át).
+- When you drop a folder or photo onto the window, the folder is
+  selected and the grid jumps to its photos. Dropping a folder that is
+  already in the library re-reads it from disk. See
+  [Import](features/importalas.md).
+- **Import from Picasa...** finds the old Picasa data folder by itself,
+  on Windows too, and fills it in. The path-rewriting fields are gone; on
+  Windows, folders now come across without rewriting (before, none did).
 
-**Fájlműveletek**
+### File operations
 
-- Ha áthelyezéskor néhány képet nem sikerül átvinni (például mert a
-  OneDrive épp zárolja), a program egyszer újrapróbálja, a végén
-  fájlonként megmutatja a hiba okát, és a kimaradt képek a régi mappában
-  látszanak. Lásd [Fájlműveletek](features/fajlmuveletek.md).
+- If some photos cannot be moved (for example, because OneDrive has them
+  locked), PicasaPy tries once more, lists the reason for each file at
+  the end, and the photos left behind are shown in the old folder. See
+  [File operations](features/fajlmuveletek.md).
 
 ## 2026-11-07
 
-**Időrend**
+### Timeline
 
-- Az összes mappa és album egyetlen íves, körhintaszerű pályán sorakozik,
-  és lapozáskor az egész sor elúszik. Az egér görgőjével és a kártyasor
-  oldalra húzásával is lapozhatsz.
-- A háttér a kiválasztott kártya első képének fakított, szürke változata,
-  éles, nagyobb felbontású forrásból; kártyaváltáskor átúszik az újba.
-  Lásd [Nézegetés](features/nezegetes.md).
+- All folders and albums sit on one curved, carousel-like track, and the
+  whole row glides along when you move. You can also use the mouse wheel
+  or drag the row of cards sideways.
+- The background is a faded, grey version of the selected card's first
+  photo, made from a sharper, larger source; it cross-fades when you change
+  cards. See [Viewing](features/nezegetes.md).
 
-**Diavetítés**
+### Slideshow
 
-- Lejátszás közben eltűnik az egérmutató, szünetkor visszajön.
-- A vezérlősáv csak érezhető egérmozdulatra jön elő, és másfél másodperc
-  nyugalom után halványul el. Lásd [Nézegetés](features/nezegetes.md).
+- The mouse pointer is hidden while the slideshow plays and returns when
+  you pause.
+- The control bar appears only on a noticeable mouse movement and fades
+  out after a second and a half of stillness. See
+  [Viewing](features/nezegetes.md).
 
-**Szerkesztő**
+### Editor
 
-- A **Vetett árnyék** az eredeti Picasával egyező helyre teszi a képet.
-- A **Színjavítások** a Picasában beállított színhőmérsékletet és
-  semleges színt helyesen olvassa, és ugyanúgy is menti.
+- **Drop Shadow** places the photo where the original Picasa does.
+- **Color Fixes** reads the color temperature and neutral color set in
+  Picasa correctly, and saves them the same way.
 
-**Könyvtár és mentés**
+### Library and saving
 
-- Az a mappa, amelyben nincs kép, csak egy album leírása, többé nem veszíti
-  el az albumot.
-- Ha mentés közben leáll a gép, megtelik a lemez vagy zárolt a fájl, nem
-  marad félig írt fájl.
+- A folder that holds no pictures, only an album definition, no longer
+  loses that album.
+- If the computer stops, the disk fills up or a file is locked while
+  saving, no half-written file is left behind.
 
 ## 2026-11-05
 
-**Képnéző**
+### Viewer
 
-- A nézőben a **Szóköz** állóképnél diavetítést indít a látott képtől,
-  videónál továbbra is a lejátszást indítja és állítja meg. Lásd
-  [Billentyűparancsok](features/billentyuk.md).
-- Az **F2** a nyitott nézőben is működik: a látott képet nevezi át. Lásd
-  [Fájlműveletek](features/fajlmuveletek.md).
+- In the viewer, `Space` starts a slideshow from the photo you are looking
+  at when it is a still photo; on a video it still starts and pauses
+  playback. See [Keyboard shortcuts](features/billentyuk.md).
+- `F2` also works in the open viewer, where it renames the photo you are
+  looking at. See [File operations](features/fajlmuveletek.md).
 
-**Szerkesztő**
+### Editor
 
-- Új, a PicasaPy saját nézete: az **Effekt-térszelvény** a hisztogram
-  fölött kis, forgó 3D képen mutatja, mit csinál a képpel a szerkesztett
-  effekt. A szerkesztőpanel minden fülén megjelenik; a **Nézet ▸
-  Effekt-térszelvény** almenüben állíthatod. Lásd
-  [Szerkesztő](features/szerkeszto.md).
+- New, PicasaPy's own view: **Effect Slice** shows a small rotating 3D
+  picture above the histogram of what the edited effect does to the photo.
+  It appears on every tab of the editing panel; you can set it in the
+  **Effect Slice** submenu of the View menu. See [Editor](features/szerkeszto.md).
 
-**Megjelenés**
+### Appearance
 
-- Sötét témában az ablak kerete és címsora is sötét, ahol az operációs
-  rendszer ezt támogatja. Lásd [Beállítások](features/beallitasok.md).
-- Az indulóablak keret nélkül jelenik meg.
-- A program ikonja az eredeti Picasáéval azonos méretű kört és színes jelet
-  kapott.
+- With the dark appearance, the window frame and title bar are dark too,
+  where the operating system supports it. See [Settings](features/beallitasok.md).
+- The startup window appears without a frame.
+- The program icon now has a circle and colored mark the same size as the
+  original Picasa icon.
 
-**Frissítés**
+### Updates
 
-- Frissítés közben a **PicasaPy frissítése** ablak kiírja, melyik lépésnél
-  tart a munka, és mennyi idő telt el; hiba esetén megírja, mi történt.
-- A fájlcsere nem akad el, és ha az új verzió el sem indult, a segéd nem
-  vár feleslegesen percekig.
-- A megkezdett letöltést nem szakítja félbe az időközben lefutó
-  frissítéskeresés.
+- While updating, the update window shows which step it is on and how much
+  time has passed; if something fails, it tells you what happened.
+- Replacing the files no longer gets stuck, and if the new version did not
+  even start, the helper no longer waits for minutes.
+- An update check that runs meanwhile does not interrupt a download that
+  has already started.
 
-**Teljesítmény**
+### Performance
 
-- Tétlenül kevesebb memóriát és processzoridőt használ a program. A
-  film-előnézet, az arcfelismerés és a kameralista csak az első
-  használatkor töltődik be, ezért az első megnyitásuk egy pillanattal
-  tovább tarthat.
+- The program uses less memory and processor time while idle. The movie
+  preview, face recognition, and the camera list load the first time you
+  use them, so opening them the first time can take a moment longer.
 
 ## 2026-11-04
 
-**Szerkesztő**
+### Editor
 
-- A **Régi effektek** fül egybeolvadt a korábbi **További effektek**
-  füllel: a szerkesztőnek most hat füle van. Az új fülön elöl a Matt, az
-  Éjjellátó, a Helyi kontraszt, a Kerekített élek és a Filmszemcse áll,
-  utánuk a régi szűrők, görgethető, négy és fél soros rácsban. Lásd
-  [Effektek](features/effektek.md).
-- Mind a húsz régi szűrő használható: a **Színjavítások** és a
-  **Fehérpont** újra működik, az **Elhomályosítás** kattintható. A
-  működésképtelen fókuszos képpontosító csempe kikerült a rácsból.
-- A régi szűrők az eredeti Picasa csúszkáit kapták (például az irányított
-  effektek **Balról jobbra** és **Felülről lefelé** csúszkáját), a
-  **Lineáris homályosítás** helyét pedig a képen húzható korong adja. A
-  beállítások mentés után is megmaradnak.
-- Kis ablakmagasságnál az effektrács és a **Visszavonás**/**Újra** sor a
-  hisztogram fölött ér véget.
+- The **Legacy Effects** tab and the former additional-effects tab are now
+  one tab, so the editor has six tabs. The new tab starts with Matte,
+  Night Vision, Local Contrast, Rounded Edges, and Film Grain, followed by
+  the old filters in a scrollable grid four and a half rows tall. See
+  [Effects](features/effektek.md).
+- All twenty old filters can be applied: **Color Fixes** and
+  **Whitepoint** work again, and **Blur** can be clicked. The focal
+  pixelate tile that did not work has been removed from the grid.
+- The old filters have the original Picasa sliders (for example, the
+  **Left to Right** and **Top to Bottom** sliders of the directional
+  effects), and you place **Linear Blur** with a handle you drag on the
+  photo. The settings are kept after saving.
+- In a short window, the effects grid and the **Undo**/**Redo** row end
+  above the histogram.
 
-**Főablak**
+### Main window
 
-- A háttérművelet-jelző a **Keresés** mezőtől jobbra, vele egy sorban áll,
-  és a × leállító gomb a pörgő mellett van, nem takarja el. Lásd
-  [Első lépések](getting-started.md).
-- Az alsó sáv kék csíkja kiírja, min dolgozik a program a háttérben. Ki-
-  és bekapcsolni a **Súgó ▸ Háttérmunka megjelenítése az állapotsávon**
-  tétellel lehet. Lásd [A beépített súgó](features/sugo.md).
-- Az alsó sáv gombjai nem érnek össze: a kimeneti gombok, a két
-  forgatógomb és a panelkapcsolók között rés van, és a zöld feltöltés-gomb
-  ugyanolyan magas, mint a többi.
-- Az indulóképen a PicasaPy-logó középre került.
-- Két képernyős gépen az értesítő azon a képernyőn jelenik meg, ahol a
-  PicasaPy ablaka van.
-- A gombok lenyomáskor láthatóan benyomódnak, a hosszú műveletek pedig
-  azonnal visszajeleznek.
+- The background activity indicator sits to the right of the **Search**
+  field, in line with it, and the × stop button is next to the
+  spinner instead of covering it. See [Getting started](getting-started.md).
+- The blue strip in the bottom bar shows what the program is doing in the
+  background. Turn it on or off with Help ▸ **Show background work in the
+  status bar**. See [Built-in Help](features/sugo.md).
+- The bottom bar buttons no longer touch: there are gaps between the
+  output buttons, the two rotate buttons, and the panel switches, and the
+  green upload button is as tall as the others.
+- The PicasaPy logo is centered on the startup screen.
+- On a computer with two screens, notifications appear on the screen that
+  shows the PicasaPy window.
+- Buttons visibly press down when you click them, and long operations give
+  feedback right away.
 
-**Google Fotók**
+### Google Photos
 
-- Bejelentkezve a menüsor jobb szélén a fiókod e-mail-címe, a **Google
-  Fotók** és a **Kijelentkezés** hivatkozás áll. Lásd [Feltöltés a Google
-  Fotókba](features/google-fotok.md).
-- A feltöltési ablak a főablakon belül, a gomb fölött nyílik.
+- When you are signed in, the right side of the menu bar shows your
+  account's email address and the **Google Photos** and **Sign Out**
+  links. See [Upload to Google Photos](features/google-fotok.md).
+- The upload window opens inside the main window, above the button.
 
-**Beállítások**
+### Options
 
-- Az **Általános** fülről kikerült a névtelen használati statisztika sora
-  és a Google adatvédelmi oldalára mutató hivatkozás: a PicasaPy nem gyűjt
-  statisztikát. Lásd [Beállítások](features/beallitasok.md).
+- The anonymous usage statistics row and the link to Google's privacy page
+  have been removed from the **General** tab: PicasaPy does not collect
+  statistics. See [Options](features/beallitasok.md).
 
-**Frissítés**
+### Updates
 
-- A frissítési ablak **Telepítés kilépéskor** gombja **Frissítés
-  kilépéskor** lett. Megnyomása után a jobb felső verziófelirat mutatja,
-  hogy a frissítés a program bezárásakor települ.
-- Ha egy frissítés félbemarad, vagy mégis a régi változat indul el, a
-  következő indításkor a program kiírja, és a legújabb Setup kézi
-  telepítését kéri.
-- A frissítés akkor sem bukik el, ha közben újraindítod a régi programot.
-- A frissítési jelvény kék címke lett, fehér felirattal.
+- The update window's install-on-exit button is now called **Update on
+  exit**. After you click it, the version label in the upper-right corner
+  shows that the update will be installed when the program closes.
+- If an update stops before it finishes, or an earlier version starts
+  after all, the program tells you at the next start and asks you to
+  install the latest Setup manually.
+- An update no longer fails if you restart the old program while it runs.
+- The update badge is now a blue label with white text.
 
-**Egyéb**
+### Other
 
-- Az arcfelismerés több kicsi és több, a képet kitöltő közeli arcot is
-  megtalál.
-- Szerkesztés közben az ép képre nem ugrik fel többé a sérült fájlokról
-  szóló kérdés csak azért, mert egy előnézet egyszer nem készült el.
-- A **Rögzített videoklipek** és a **Képernyőfelvételek** mappa
-  újraindítás után is megmarad a bal hasábban.
-- Változás nélkül a könyvtár nem szinkronizál újra és újra, így a felület
-  nem akad meg.
-- Windowson gyorsabb a telepítés utáni első indulás, és a telepítő végén
-  indított program néhány másodpercen belül indulóképet mutat.
+- Face detection finds more small faces and more close-up faces that fill
+  the photo.
+- While you edit, the question about damaged files no longer pops up for
+  an intact photo just because one preview was not created.
+- The captured video clips and screen captures folders stay in the left
+  pane after a restart.
+- The library no longer syncs again and again when nothing has changed,
+  so the interface does not stall.
+- On Windows, the first start after installation is faster, and a program
+  started at the end of setup shows a startup screen within a few seconds.
 
 ## 2026-11-02
 
-**Frissítések**
+### Updates
 
-- Új verzió értesítése: a program jelzi, ha újabb PicasaPy jelent meg.
-  A **Súgó ▸ Frissítések keresése…** kézzel is keres. Windowson a
-  **Frissítés most** letölti és ellenőrzi az új verziót, majd
-  újraindításkor vagy kilépéskor telepíti; hiba esetén az előző verzió
-  marad meg. Lásd [Beállítások](features/beallitasok.md).
-- A program minden indításkor, és futás közben 6 óránként keres; a
-  napközben kiadott verziót is hamar jelzi.
-- A **Frissítés most** kattintásra azonnal folyamatjelzőre vált.
-- A frissítési ablakból kikerült a verzió kihagyása; egy újabb kiadást a
-  program mindig felajánl.
+- New version notifications: the program tells you when a newer PicasaPy
+  is released. Help ▸ **&Check for Updates**… also checks by hand. On
+  Windows, **Update now** downloads and verifies the new version, then
+  installs it on restart or when you exit; if something goes wrong, the
+  previous version is kept. See [Options](features/beallitasok.md).
+- The program checks every time it starts, and every 6 hours while it
+  runs, so a version released during the day is noticed quickly.
+- **Update now** switches to a progress bar as soon as you click it.
+- The update window no longer offers to skip a version; a newer release is
+  always offered.
 
-**Indítás**
+### Startup
 
-- Indításkor azonnal megjelenik a keret nélküli, fehér PicasaPy
-  indulóablak, még a főablak előtt. Lásd [Első lépések](getting-started.md).
-- Elérhetetlen hálózati meghajtó (NAS) már nem lassítja az indulást, és
-  futás közben sem fagyasztja le a felületet.
+- A frameless, white PicasaPy startup window appears immediately, before
+  the main window. See [Getting started](getting-started.md).
+- An unreachable network drive (NAS) no longer slows down startup or
+  freezes the interface while the program runs.
 
-**Súgó és Névjegy**
+### Help and About
 
-- A súgó külön ablakban nyílik, a főablak közben is használható. Lásd
-  [A beépített súgó](features/sugo.md).
-- A Névjegy megmutatja, honnan fut a program, és kattintható hivatkozás
-  vezet a honlapra, az adatvédelmi tájékoztatóra és a felhasználási
-  feltételekre.
-- Az arcok üdvözlőablakában a **További információ...** a program saját
-  súgójának Emberek fejezetét nyitja meg. Lásd [Emberek](features/emberek.md).
+- Help opens in a separate window; the main window stays usable. See
+  [Built-in Help](features/sugo.md).
+- The About window shows where the program runs from, and has clickable
+  links to the website, the privacy policy and the terms of service.
+- In the faces welcome window, **Learn more...** opens the People chapter
+  of the program's own help. See [People and faces](features/emberek.md).
 
-**Google Fotók**
+### Google Photos
 
-- A menüsor **Bejelentkezés Google Fiókkal** felirata egy kattintással
-  elindítja a belépést; ha a csomagban nincs beépített Google-kliens, egy
-  rövid üzenet jelzi, hogy a bejelentkezés ebben a változatban még nem
-  érhető el. Lásd [Feltöltés a Google Fotókba](features/google-fotok.md).
+- **Sign in with Google Account** in the menu bar starts sign-in with one
+  click. If the package has no built-in Google client, a short message
+  says that sign-in is not available in this version yet. See
+  [Upload to Google Photos](features/google-fotok.md).
 
-**Egyéb**
+### Other
 
-- A kilépési kérdésben csak a **Kilépés most** és a **Folytatás** gomb
-  áll.
-- A webkamerás **Rögzítés** ablak pillanatképe megvárja, hogy a kamera készen álljon,
-  mentési hibánál kiírja a hibát, és a kép azonnal megjelenik a
-  könyvtárban.
-- A könyvtárból megnyitott kép nem méretezi át az ablakot, és a
-  visszatéréskor a rács ott marad, ahol hagytad.
-- A telepített windowsos programban az **Exportálás HTML-oldalként**
-  ablak ismét felsorolja a sablonokat.
-- A Helyek panel keresőgombja és térkép nélküli felirata kis ablakban is
-  a panelen belül marad.
+- The exit question shows only the **Exit Now** and **Keep Going** buttons.
+- The webcam window's snapshot waits until the camera is ready, reports a
+  save error, and the picture appears in the library right away.
+- A picture opened from the library no longer resizes the window, and the
+  grid stays where you left it when you return.
+- In the installed Windows program, **Export as HTML Page...** lists the
+  templates again.
+- The Places panel's search button and its no-map caption stay inside the
+  panel in a small window as well.
 
 ## 2026-10-31
 
-**Indítás**
+### Startup
 
-- Az indítóképernyő a betöltés végén magától eltűnik. A korábbi
-  figyelmeztetés és az **OK** gomb megszűnt, nem kell rákattintanod.
+- The startup screen now closes by itself when loading finishes. The earlier warning and its **OK** button are gone; you no longer need to click anything.
 
-**Megerősítő ablakok**
+### Confirmation windows
 
-- A **Létrehozás ▸ Beállítás háttérképként…** előbb rákérdez, mielőtt
-  lecserélné az asztal hátterét. Lásd
-  [Asztali háttérkép](features/hatterkep.md).
-- A megerősítő ablakok gombjai az eredeti Picasáéhoz igazodnak: a
-  képtörlés (**Kép törlése** / **Mégse**), a mappa eltávolítása a
-  Picasából (**Mappa eltávolítása** / **Mégse**, a mappa teljes
-  útvonalával), az arc mellőzése (**Személy mellőzése** / **Mégse**), az
-  album törlése (**Album törlése** / **Nem**, az Enter megtartja az
-  albumot) és a Rejtett mappák jelszóajánlata (az Enter a **Jelszó
-  hozzáadása**). Lásd [Fájlműveletek](features/fajlmuveletek.md),
-  [Emberek](features/emberek.md) és [A könyvtár](features/konyvtar.md).
+- **Create** ▸ **Set as Desktop...** now asks before it replaces your desktop background. See [Desktop background](features/hatterkep.md).
+- Confirmation windows use the same buttons as the original Picasa: deleting pictures (**Delete Image** / **Cancel**), removing a folder from Picasa (**Remove Folder** / **Cancel**, showing the folder's full path), ignoring a face (**Ignore Person** / **Cancel**), deleting an album (**Delete Album** / **No**; `Enter` keeps the album), and the Hidden Folders password offer (`Enter` chooses **Add Password**). See [File operations](features/fajlmuveletek.md), [People](features/emberek.md), and [Library](features/konyvtar.md).
 
-**Levelezés**
+### Email
 
-- A levelezőprogram-választó a számítógéped alapértelmezett
-  levelezőprogramjának nevét mutatja. Lásd [Küldés e-mailben](features/email.md).
+- The email program chooser shows the name of your computer's default email program. See [Email](features/email.md).
 
-**Címkék**
+### Tags
 
-- A Ctrl+T-vel megnyitott **Címkék** panelen a kurzor rögtön a címke
-  beíró mezőjébe kerül. Lásd
-  [Csillagok, feliratok, címkék](features/csillag-felirat-cimke.md).
+- When you open the **Tags** panel with `Ctrl+T`, the cursor goes straight to the tag entry field. See [Stars, captions, and tags](features/csillag-felirat-cimke.md).
 
-**Albumok és emberek**
+### Albums and people
 
-- Az eszköztár **+** gombjával készült üres album már nem módosítja a
-  mappa `.picasa.ini` fájlját; csak az első kép hozzáadásakor kerül oda.
-  Az üres album ismét törölhető és szerkeszthető. Lásd
-  [A könyvtár](features/konyvtar.md).
-- Ha két személynek ugyanaz a neve, a személyek kezelésében és a
-  személyalbum menüjében csak a kiválasztott módosul, a másik
-  változatlan marad.
+- An empty album created with the toolbar's **+** button no longer changes the folder's <code>.picasa.ini</code>; it is written there only when you add the first picture. Empty albums can be deleted and edited again. See [Library](features/konyvtar.md).
+- When two people have the same name, only the one you select changes in people management and in the person album menu; the other stays unchanged.
 
 ## 2026-10-29
 
-**Megjelenés**
+### Appearance
 
-- A **Nézet ▸ Sötét téma** most a felület egészén sötét színekkel
-  rajzol: a gombok, jelzések, beviteli mezők, az idővonal, a címkepanel
-  és a videolejátszó vezérlői is a sötét témához igazodnak. Lásd
-  [Beállítások](features/beallitasok.md).
-- A Helyek panel térképének betöltése közben saját rajzú
-  betöltésjelző látszik. Lásd [Helyek](features/helyek.md).
+- **View** ▸ **Dark Theme** now draws the whole interface in dark colors. Buttons, indicators, input fields, the timeline, the Tags panel, and the video player controls all follow the dark theme. See [Settings](features/beallitasok.md).
+- While the map in the Places panel loads, a custom-drawn progress indicator appears. See [Places](features/helyek.md).
 
-**Nyelv**
+### Language
 
-- Nem angol nyelvű számítógépen az első indításkor ismét megjelenik az
-  ablak, amely felajánlja a rendszer nyelvét. Eddig ez a kérdés csendben
-  elmaradt. Lásd [Első lépések](getting-started.md).
+- On a computer whose language is not English, the first-run window that offers to use the system language appears again. This prompt had previously stopped appearing. See [Getting started](getting-started.md).
 
 ## 2026-10-28
 
-**Feltöltés**
+### Upload
 
-- A képtálca zöld **Feltöltés a Google Fotókba** gombja működik: a
-  tálca képeit a saját Google Fotók-fiókodba tölti fel. Ehhez a
-  **Beállítások** új **Google Fotók** fülén meg kell adnod a saját
-  Google-kliensed adatait, és be kell jelentkezned. Lásd
-  [Feltöltés a Google Fotókba](features/google-fotok.md).
+- The green **Upload to Google Photos** button on the Picture Tray now works: it uploads the tray's pictures to your own Google Photos account. To use it, enter your Google client details on the new **Google Photos** tab in **Settings**, then sign in. See [Upload to Google Photos](features/google-fotok.md).
 
-**Beállítások**
+### Settings
 
-- A **Fájltípusok** fülön alapból minden formátum be van jelölve, a
-  .GIF, a .PNG és a .TGA is. Aki ezeket sosem állította át, annál egy
-  frissítés után nem tűnnek el többé a PNG-, GIF- és TGA-képek. Lásd
-  [Beállítások](features/beallitasok.md).
+- All file formats are now enabled by default on the **File Types** tab, including .GIF, .PNG, and .TGA. After an update, people who had never changed these options will no longer find their PNG, GIF, or TGA pictures missing. See [Settings](features/beallitasok.md).
 
-**Mentés**
+### Saving
 
-- A mentés megerősítő ablakában a jelölő felirata az eredeti szerint
-  **Ne kérdezzen újra.**, és a biztonsági másolat megőrzi az eredeti fájl
-  módosítási dátumát. Lásd [Mentés](features/mentes.md).
+- In the save confirmation window, the check box now has the original label **Do not ask me again.** The backup also preserves the original file's modification date. See [Saving](features/mentes.md).
 
-**Egyéb**
+### Other
 
-- Windowson a fotónéző és a `.picasa.ini` mentése megbízhatóbban
-  működik.
-- A szerkesztő fülikonjai az eredeti Picasa színével és helyzetével
-  jelennek meg.
+- On Windows, saving from the photo viewer and saving <code>.picasa.ini</code> files work more reliably.
+- The editor tab icons now use the original Picasa colors and positions.
 
 ## 2026-10-27
 
-**Beállítások**
+### Settings
 
-- A **Gyorsítótárban lévő fájlok törlése** jelölő is csak az **OK**
-  gombra mentődik, a **Mégse** elveti. Lásd
-  [Beállítások](features/beallitasok.md).
+- The **Clear cache files** check box is saved only when you click **OK**; **Cancel** discards the change. See [Settings](features/beallitasok.md).
 
-**Exportálás**
+### Export
 
-- Az **Exportálás HTML-oldalként** 4-6. sablonja (1 oldalas) most
-  valóban egy ablakban mutat mindent: bal oldalt görgethető indexképsáv,
-  jobb oldalt a nagy kép. Lásd [Exportálás](features/exportalas.md).
+- Templates 4-6 in Export as HTML Page (single-page) now show everything in one window: a scrollable thumbnail strip on the left and the large picture on the right. See [Export](features/exportalas.md).
 
-**Szerkesztés**
+### Editing
 
-- A **Vágás** panel javasolt kivágásai cím és felirat nélkül, csak kis
-  előnézetként jelennek meg, ahogy az eredetiben. Lásd
-  [A szerkesztő](features/szerkeszto.md).
-- A **Szűrt FF** effekt színe új képnél fehérről indul; ha a képen már
-  van ilyen effekt, a panel annak színével nyílik meg. Lásd
-  [Effektek listája](features/effektek.md).
+- Suggested crops in the **Crop** panel now appear as small previews without titles or captions, as in the original. See [The editor](features/szerkeszto.md).
+- The **Filtered BW** effect now starts with white for a new picture. If the picture already has this effect, the panel opens with its existing color. See [Effects](features/effektek.md).
 
-**Fájlműveletek**
+### File operations
 
-- A **Fájlok átnevezése** több képnél csak akkor tesz sorszámot a név
-  végére, ha a név már foglalt, és a sorszám háromjegyű (`-001`,
-  `-002`…). Foglalt név miatt már nem áll le az egész átnevezés. Lásd
-  [Fájlműveletek](features/fajlmuveletek.md).
+- When renaming several pictures, **Rename Files** adds a number to the end of a name only when that name is already taken. The number has three digits (-001, -002, and so on). A name conflict no longer stops the entire rename operation. See [File operations](features/fajlmuveletek.md).
 
-**Címkék**
+### Tags
 
-- A gyorscímke-sáv felső két gombja a két legutóbb használt címkét
-  tartja: az új az első helyre kerül, az addigi első a másodikra. Lásd
-  [Csillagok, feliratok, címkék](features/csillag-felirat-cimke.md).
+- The top two buttons in the Quick Tags bar keep the two most recently used tags. A new tag moves to the first position, and the previous first tag moves to the second. See [Stars, captions, and tags](features/csillag-felirat-cimke.md).
 
-**Útlevélkép**
+### Passport photos
 
-- Ha a képen több arc van, az **Útlevélkép** is a **Nem találhatók
-  arcok** üzenetet adja, ahogy az eredeti. Lásd
-  [Útlevélkép](features/utlevelkep.md).
+- If a picture contains several faces, **Passport photo** now displays **Can't find any faces**, as the original does. See [Passport photos](features/utlevelkep.md).
 
-**Átvétel a régi Picasából**
+### Importing from the old Picasa
 
-- A régi adatok átvétele ismételt futtatáskor nem kettőz meg semmit,
-  nagy adatbázison is gyorsan lefut, és az albumtagságokat hiánytalanul
-  beolvassa. Lásd [Importálás](features/importalas.md).
+- Repeating the import no longer creates duplicates. It runs quickly even with a large database and reads all album memberships. See [Import](features/importalas.md).
 
 ## 2026-10-26
 
-**Beállítások**
+### Settings
 
-- A **Beállítások** ablak alján **OK** és **Mégse** gomb áll a
-  **Bezárás** helyett: az OK menti a változtatásokat, a Mégse elveti
-  őket. Lásd [Beállítások](features/beallitasok.md).
-- Az **Általános** fülön a **Gyorsítótár ürítése…** gomb helyett a
-  **Gyorsítótárban lévő fájlok törlése** jelölő áll: bekapcsolva a
-  program kilépéskor üríti a bélyegkép-gyorsítótárat.
-- A **Fájltípusok** fülön a feliratok az eredetit követik, és új
-  telepítésnél a **.GIF**, a **.PNG** és a **.TGA** alapból ki van
-  kapcsolva. Ha már átállítottad őket, a választásod marad.
-- Az **E-mail** és a **Webalbumok** fülön megjelentek az eredeti
-  sorcímek.
+- The **Settings** window now has **OK** and **Cancel** buttons at the bottom instead of **Close**. **OK** saves changes; **Cancel** discards them. See [Settings](features/beallitasok.md).
+- On the **General** tab, the **Clear cache files** check box replaces the earlier cache-clearing button. When selected, the program clears the thumbnail cache as it exits.
+- On the **File Types** tab, labels now match the original. In a new installation, .GIF, .PNG, and .TGA are disabled by default. Your choices are kept if you have already changed them.
+- The original row labels now appear on the **E-Mail** and **Web Albums** tabs.
 
-**Exportálás**
+### Export
 
-- Az **Exportálás HTML-oldalként** ablak a hét sablont listában mutatja,
-  az eredeti Picasa nevével, leírással és előnézettel. A gomb neve
-  **Exportálás**. Lásd [Exportálás](features/exportalas.md).
+- The Export as HTML Page window now lists all seven templates with their original Picasa names, descriptions, and previews. The button is called **Export**. See [Export](features/exportalas.md).
 
-**Szerkesztés és mentés**
+### Editing and saving
 
-- A **Szerkesztés ▸ Szöveg másolása** és **Szöveg beillesztése** a
-  **Szöveg** eszközzel képre írt szöveget viszi át más képekre, ahogy az
-  eredeti. A képfelirat másolására már nem ezek valók. Lásd
-  [A szerkesztő](features/szerkeszto.md).
-- A **Fájl ▸ Mentés**, a Ctrl+S és a fejléc **Mentés** gombja csak akkor
-  használható, ha van el nem mentett szerkesztés. Lásd
-  [Mentés, visszaállítás](features/mentes.md).
-- A **Visszaállítás** kérdésénél a **Mégse** kapja a fókuszt, és egy
-  képnél az eredeti kérdés áll. Az **Összes szerkesztés visszavonása**
-  megerősítője az eredeti címét, szövegét és gombjait mutatja.
+- **Edit** ▸ **Copy Text** and **Paste Text** now copy text written on a picture with the **Text** tool to other pictures, as in the original. These commands are no longer for copying picture captions. See [The editor](features/szerkeszto.md).
+- **File** ▸ **Save**, Ctrl+S, and the **Save** button in the header are enabled only when there are unsaved edits. See [Save and restore](features/mentes.md).
+- In the restore prompt, **Cancel** gets focus, and for one picture the original question is shown. The confirmation for **Undo all Edits** now uses the original title, text, and buttons.
 
-**Könyvtár és albumok**
+### Library and albums
 
-- A képtálca album-gombja saját album nélkül is működik: a menüje
-  **Képernyővédő**, **Csillagozott képek**, a saját albumok és **Új
-  album...** sort kínál. Lásd [A könyvtár](features/konyvtar.md).
-- Az eszköztár új album gombja **Időrend**, keresés és album nézetben is
-  albumot készít a kijelölt kép mappájában, vagy szól, ha ez nem
-  lehetséges.
-- A **Kép ▸ Megjelenítés** és a **Mappa ▸ Megjelenítés** csak rejtett
-  elemre használható.
-- A **Nézet ▸ Szerkesztési vezérlők megjelenítése** könyvtárnézetben
-  szürke és pipa nélküli.
+- The Picture Tray's album button works even when you do not have any albums of your own. Its menu offers **Screensaver**, **Starred photos**, your albums, and **New Album...**. See [The Library](features/konyvtar.md).
+- The toolbar's new album button now creates an album in the selected picture's folder in Timeline, search results, and album views too. The program explains when it cannot do so.
+- **Picture** ▸ **Unhide** and **Folder** ▸ **Unhide** are enabled only for hidden items.
+- **View** ▸ **Show Edit Controls** is disabled and unchecked in Library View.
 
-**Fájlműveletek**
+### File operations
 
-- A **Fájl ▸ Áthelyezés új mappába…** a **Mappa tulajdonságai** ablakot
-  nyitja, **Névtelen** névvel. Lásd
-  [Fájlműveletek](features/fajlmuveletek.md).
-- A **Fájlok átnevezése** ablak **Átnevezés** gombja szürke, amíg a név
-  üres vagy változatlan.
-- A törlés megerősítőjében a **Mégse** kapja a fókuszt, és a jelölő
-  felirata **Ne kérdezzen újból, mindig távolítsa el**.
-- A **Fotó dátumának módosítása** ablak a jelenlegi dátumot és időt két
-  szürke mezőben mutatja.
+- **File** ▸ **Move to New Folder...** opens **Folder Properties** with the name **Untitled**. See [File operations](features/fajlmuveletek.md).
+- The **Rename** button in the **Rename Files** window is disabled while the name is empty or unchanged.
+- In the delete confirmation, **Cancel** gets focus and the check box says **Don't ask again, always remove**.
+- The **Adjust Photo Date** window shows the current date and time in two gray fields.
 
-**Egyéb**
+### Other
 
-- Az egyszerűsített nézőben (képfájllal indítva) a csillagos kép
-  csillaggal látszik, és a **Csillag** gomb le is veszi. Lásd
-  [Nézegetés](features/nezegetes.md).
-- A menük pipálható tételei előtt nincs üres négyzet, csak a pipa, és a
-  letiltott gombok, mezők felirata szürke.
+- In the simplified viewer (opened with an image file), a starred picture has a star, and the **Star** button removes it. See [Viewing photos](features/nezegetes.md).
+- Checkable menu commands no longer have an empty box before their check mark. Disabled buttons and fields now have gray labels.
 
 ## 2026-10-25
 
-**Képek megnyitása a fájlkezelőből**
+### Opening pictures from a file manager
 
-- Képfájllal indítva (a fájlkezelő **Megnyitás ezzel** parancsával vagy a
-  kép nevét megadva) a program a képet rögtön egy egyszerűsített
-  **egyszerűsített nézőben** mutatja, saját eszközsávval. A **Szerkesztés a
-  PicasaPy-ban** gomb indítja a teljes programot. Lásd
-  [Nézegetés](features/nezegetes.md) és [Első lépések](getting-started.md).
+- When started with an image file (using the file manager's **Open With** command or by passing the picture's name), the program opens it immediately in a simplified viewer with its own toolbar. The **Edit in PicasaPy** button opens the full program. See [Viewing photos](features/nezegetes.md) and [Getting started](getting-started.md).
 
-**Könyvtár és albumok**
+### Library and albums
 
-- A saját **gyűjtemények** is jelszóval zárhatók: a fejléc helyi
-  menüjének **Jelszó megadása/módosítása...** tétele már működik. Lásd
-  [A könyvtár](features/konyvtar.md).
-- A **Rejtett mappák** jelszavát ugyanaz az új **Jelszó megadása** ablak
-  kezeli: feloldás a **Megnyitás** gombbal, csere és törlés csak a
-  jelenlegi jelszóval. Egy mappa elrejtése után a program felajánlja,
-  hogy adj meg jelszót.
-- Az eszköztár **+** gombja az **Album tulajdonságai** ablakot nyitja,
-  és **üres** albumot készít, mint az eredeti Picasa.
-- Az **Időrend** az albumokat is kártyaként mutatja, a kártyákon hónap
-  és év áll, és kilépéskor a könyvtárban az utoljára látott mappa vagy
-  album nyílik meg. Lásd [Nézegetés](features/nezegetes.md).
+- Your own collections can now be locked with a password. **Add/Change a password...** in the collection header's context menu now works. See [The Library](features/konyvtar.md).
+- Hidden Folders uses the same new **Password Entry** window for its password. Use **Open** to unlock; changing or removing the password requires the current password. After you hide a folder, the program offers to let you set a password.
+- The toolbar's **+** button opens **Album Properties** and creates an empty album, as in the original Picasa.
+- **Timeline** now shows albums as cards too. Each card shows a month and year. When you exit, the library reopens the folder or album you last viewed. See [Viewing photos](features/nezegetes.md).
 
-**Címkék és keresés**
+### Tags and search
 
-- A **Címkék** panel a címkéket gyakoriság, azon belül fordított névsor
-  szerint mutatja, és a címke helyi menüje az eredeti sorrendben
-  kínálja a tételeit. Lásd [Csillagok, feliratok, címkék](features/csillag-felirat-cimke.md).
-- A **Keresés hasonló képekre** az eredeti Picasa módszerével
-  rangsorol, és legfeljebb 1000 találatot ad. Lásd
-  [Keresés és szűrés](features/kereses.md).
+- The **Tags** panel sorts tags by frequency, then by reverse alphabetical order. A tag's context menu shows its commands in the original order. See [Stars, captions, and tags](features/csillag-felirat-cimke.md).
+- **Find Similar Pictures** now ranks results using the original Picasa method and returns up to 1,000 matches. See [Search and filters](features/kereses.md).
 
-**Exportálás és nyomtatás**
+### Export and printing
 
-- Új: **Eszközök ▸ Kísérleti ▸ Közzététel FTP-n keresztül...** - a
-  weboldal-exportot egy FTP-fiókra tölti fel. Lásd
-  [Exportálás](features/exportalas.md).
-- Az **Exportálás HTML-oldalként** megjegyzi a célmappát és a sablont.
-- A **Nyomtatás** ablakban **Normál** és **Optimalizált** mód
-  választható; az Optimalizált teljes felbontással nyomtat. Lásd
-  [Nyomtatás](features/nyomtatas.md).
+- New: **Tools** ▸ **Experimental** ▸ **Publish via FTP...** uploads a web export to an FTP account. See [Export](features/exportalas.md).
+- Export as HTML Page now remembers the destination folder and template.
+- The **Print** window now offers **Normal** and **Optimized** modes. Optimized mode prints at full resolution. See [Printing](features/nyomtatas.md).
 
-**Egyéb**
+### Other
 
-- A nagy színválasztó (effektek, szöveg, kollázs háttere) az eredeti
-  Picasa elrendezését kapta: öt legutóbbi szín, harminc színminta és egy
-  színmező. Lásd [Szerkesztő](features/szerkeszto.md).
-- Egyetlen kép átnevezésekor a **Fájlok átnevezése** ablak a kép mostani
-  nevével, kijelölve nyílik meg.
-- A videóból mentett képkocka 85-ös JPEG-minőséggel készül, és mentés
-  közben a néző jelzi, épp mit csinál.
+- The large color picker for effects, text, and collage backgrounds now matches the original Picasa layout: five recent colors, thirty swatches, and a color field. See [The editor](features/szerkeszto.md).
+- When renaming one picture, the **Rename Files** window now opens with its current name selected.
+- A frame saved from a video uses JPEG quality 85. While it is being saved, the viewer shows what it is doing.
 
 ## 2026-10-24
 
-**Időrend és diavetítés**
+### Timeline and slideshow
 
-- A **Nézet ▸ Időrend** (Ctrl+5) már működik: teljes képernyős, animált
-  bemutató, amelyben a mappáid kártyaként, dátum szerint követik
-  egymást. Csúszkával és a nyilakkal lépsz köztük, a Szóköz a mappa
-  diavetítését indítja. Lásd [Nézegetés](features/nezegetes.md).
-- A diavetítés sávján, 16 vagy 32 bites színmélységű képernyőn, az
-  átmenet-választó helyén az **Időrend** gomb áll, ahogy az eredetiben.
-- A vetített kép legfelső, keskeny sávjára kattintva szünetel vagy
-  folytatódik a vetítés.
+- **View** ▸ **Timeline** (Ctrl+5) now works: an animated, full-screen presentation in which your folders follow one another as cards, arranged by date. Move between them with the slider or arrow keys; press Space to start a slideshow of a folder. See [Viewing photos](features/nezegetes.md).
+- On a 16-bit or 32-bit display, **Timeline** appears in the slideshow bar in place of the transition selector, as in the original.
+- Click the narrow strip at the very top of the displayed picture to pause or resume the slideshow.
 
-**Nyomtatás**
+### Printing
 
-- A **Nyomatméret** lista az eredeti Picasa összes méretét kínálja, az
-  eredeti sorrendben, a hüvelykes és a centiméteres méreteket együtt. A
-  **CD-borító mérete** szürke. Lásd [Nyomtatás](features/nyomtatas.md).
-- A párbeszéd első megnyitáskor **Lapkitöltés (vágással)** illesztéssel
-  indul, és átváltáskor az előnézet is rögtön frissül.
-- Ha minden kép gyenge minőségű, a **Gyenge minőségű képek
-  eltávolítása** előbb rákérdez, mert ezzel a nyomtatás is elmarad.
-- Az **Útlevélkép** nyomtatása megtartja a beállított példányszámot.
-  Lásd [Útlevélkép](features/utlevelkep.md).
+- The print-size list now offers every size from the original Picasa, in its original order, with both inches and centimeters. **CD Cover Size** is disabled. See [Printing](features/nyomtatas.md).
+- The dialog starts with **Fill the page (crop)** selected, and the preview updates immediately when you change the fit.
+- If all pictures are low quality, **Remove Low Quality Pictures** asks for confirmation first, because removing them also cancels printing.
+- Printing a **Passport photo** keeps the selected number of copies. See [Passport photos](features/utlevelkep.md).
 
-**Mozgófilm**
+### Movies
 
-- A **Dia időtartama** alapból 4 másodperc, 1 és 300 másodperc között
-  állítható, és a program megjegyzi; a választott képváltási stílust is.
-  Lásd [Mozgófilm](features/mozgofilm.md).
-- Célfájl nélkül a film az eredeti Picasa alapnevét kapja a felület
-  nyelvén (magyarul `diavetites_jellegu_film`), és a következő film az
-  előző nevét és mappáját.
-- Az **Újraszámolás** mindig megerősítést kér, akkor is, ha nincs
-  szöveges dia.
-- Az arcokból készülő filmnél a beállítások külön **Opciók** fülre
-  kerültek. Lásd [Emberek](features/emberek.md).
+- The **Slide Duration:** value defaults to 4 seconds and can be set from 1 to 300 seconds. The program remembers it, along with the selected transition style. See [Movies](features/mozgofilm.md).
+- If no destination file is selected, the movie gets the original Picasa default name in the interface language (in Hungarian, <code>diavetites_jellegu_film</code>). The next movie uses the previous one's name and folder.
+- **Recompute** always asks for confirmation, even if there is no text slide.
+- Settings for movies made from faces have moved to a separate **Options** tab. See [People](features/emberek.md).
 
-**Szerkesztés és címkék**
+### Editing and tags
 
-- Az effektek színválasztója mellett **pipetta** van: a képre kattintva
-  a kattintott képpont színe lesz az effekt színe. Lásd
-  [Szerkesztő](features/szerkeszto.md).
-- Ha a Gyorscímkéknél ki van kapcsolva a legutóbbiak fenntartása, a
-  gyorscímkézés nem kerül a legutóbbiak közé.
+- A color picker beside the effects now has an eyedropper: click the picture to use the clicked pixel's color for the effect. See [The editor](features/szerkeszto.md).
+- If keeping recent tags is turned off in Quick Tags, quick-tagging no longer adds the tag to the recent list.
 
-**Fájlok és dátumok**
+### Files and dates
 
-- A **Fájlok átnevezése** ablak **Példa** sora az eredeti Picasa
-  rögzített mintáját mutatja. Lásd [Fájlműveletek](features/fajlmuveletek.md).
-- A dátummódosító ablak címe egy képnél **Fotó dátumának módosítása**,
-  több képnél az elemszámmal együtt, és mentés közben jelzi, hogy dolgozik.
-  Lásd [A könyvtár](features/konyvtar.md).
+- The **Example:** row in **Rename Files** now shows the fixed sample from the original Picasa. See [File operations](features/fajlmuveletek.md).
+- The date editor is titled **Adjust Photo Date** for one picture, and includes the number of items for several. It also shows when it is saving. See [The Library](features/konyvtar.md).
 
-**Windowson**
+### On Windows
 
-- A **Print Screen** gomb képernyőképet ment a `Képernyőfelvételek`
-  mappába. Linuxon ez nem működik. Lásd
-  [Billentyűparancsok](features/billentyuk.md).
+- The `Print Screen` key saves a screenshot in the <code>Screenshots</code> folder. This does not work on Linux. See [Keyboard shortcuts](features/billentyuk.md).
 
 ## 2026-10-23
 
-**Diavetítés**
+### Slideshow
 
-- A vetítés megjelenítési ideje legfeljebb **20 másodperc**, mint az
-  eredeti Picasában (eddig 30 volt). Egy másodpercnél a sáv „1
-  másodperc" feliratot ír. Lásd [Nézegetés: néző, diavetítés, videó](features/nezegetes.md).
-- A vezérlősáv **◀** és **▶▶** gombja már a lenyomáskor lép, és nyomva
-  tartva nem ismétel.
+- Slideshow display time is now at most 20 seconds, as in the original Picasa (it used to be 30). At one second, the slider says “1 second.” See [Viewing: viewer, slideshow, video](features/nezegetes.md).
+- The `◀` and `▶▶` buttons on the control bar now move as soon as you press them and do not repeat while held down.
 
-**Emberek és arcok**
+### People and faces
 
-- A **Beállítások ▸ Névcímkék** fülön a **Csoportküszöb** csúszkája
-  alapból **85**-ön áll, mint az eredetiben. A csoportosítás ettől nem
-  változik: a korábban beállított érték ugyanúgy hat, csak a csúszka más
-  számot mutathat. Lásd [Beállítások](features/beallitasok.md).
+- The **Cluster threshold:** slider on **Settings** ▸ **Name Tags** now starts at 85, as in the original. This does not change grouping: the previously saved value still applies, even though the slider may show a different number. See [Settings](features/beallitasok.md).
 
-**Menük**
+### Menus
 
-- Az **Eszközök ▸ Feltöltés** almenü kinyílik, és az eredeti három
-  tételét mutatja (Google Fotók, közös szerkesztésű webalbum, YouTube).
-  Mind a három megszűnt szolgáltatás, ezért szürke. Lásd
-  [Ami még nem érhető el](features/meg-nem-erheto-el.md).
-- Az album helyi menüjéből kikerült a szintén megszűnt **Feltöltés a
-  Picasa Webalbumokba…** tétel; a kép helyi menüjében megmaradt, szürkén.
+- The **Tools** ▸ **Upload** submenu now opens and shows its original three commands (Google Photos, shared web albums, and YouTube). All three services have been discontinued, so the commands are disabled. See [Features not yet available](features/meg-nem-erheto-el.md).
+- The discontinued **Upload to Picasa Web Albums...** command has been removed from the album context menu. It remains disabled in the picture context menu.
 
-**Javítások**
+### Fixes
 
-- Ha egy indexkép átmenetileg nem olvasható a gyorstárból, a program
-  újra elkészíti, és a fotót nem jelöli sérültnek.
+- If a thumbnail cannot temporarily be read from the cache, the program creates it again instead of marking the photo as damaged.
 
 ## 2026-10-22
 
-**Emberek és arcok**
+### People and faces
 
-- A **Személyek kezelése** ablak keresője és az arcok alatti névjavaslat
-  a nevek szavainak elejére illeszt, ahogy az eredeti Picasa: az „an"
-  beírására az „Anna Kiss" és a „Kiss Andrea" is megjelenik. A javaslat
-  már az első leütésre látszik, és a nyilakkal is választhatsz belőle.
-  Lásd [Emberek és arcok](features/emberek.md).
-- A **Személy törlése** előtt a program rákérdez; üres névnél
-  **Érvénytelen személy** üzenetet ad, és már létező névvel vagy e-mail
-  címmel új személy felvételekor megkérdezi, biztos-e benne. A
-  **Visszaállítás** csak módosított személynél használható.
+- The search box in People Manager... and the name suggestions under faces now match the beginning of each word, as in the original Picasa. Typing “an” suggests both “Anna Kiss” and “Kiss Andrea.” Suggestions appear after the first keystroke, and you can choose one with the arrow keys. See [People and faces](features/emberek.md).
+- The program asks before **Delete Person**. An empty name shows **Invalid Person**. When you add a person whose name or email address already exists, the program asks you to confirm. **Revert** is available only for a person you have changed.
 
-**Beállítások**
+### Settings
 
-- Az **Általános** fülön a **Másodpéldányok észlelése az importálás
-  során** (korábbi nevén Duplikátumok észlelése importáláskor) alapból
-  be van kapcsolva. Lásd [Beállítások](features/beallitasok.md).
-- Az **E-mail** fülön a két levelezőprogram-választás sorrendje az
-  eredetié: elöl a **Minden képküldésnél kiválasztom**.
-- A **Nyomtatás** fül öt méretválasztójában már nincs ott a FullPage
-  (annak saját gombja van), és metrikus környezetben az alapértékek az
-  eredetiéi: 10 × 15, 13 × 18, 15 × 20, 20 × 25 cm és az **Indexképek**.
-  Lásd [Nyomtatás](features/nyomtatas.md).
+- **Detect duplicates while importing** is now selected by default on the **General** tab. See [Settings](features/beallitasok.md).
+- The two email program choices on the **E-Mail** tab now appear in the original order, with **Let me choose each time I send pictures** first.
+- The five size selectors on the **Print** tab no longer include FullPage, which has its own button. In metric locales, the defaults now match the original: 10 × 15, 13 × 18, 15 × 20, and 20 × 25 cm, plus **Contact Sheet**. See [Printing](features/nyomtatas.md).
 
-**Poszter**
+### Posters
 
-- A poszterlapok mindig JPEG-ként készülnek, és a fájlnevükben előbb az
-  oszlop, aztán a sor száma áll, ahogy az eredeti Picasában. Lásd
-  [Poszter](features/poszter.md).
+- Poster pages are always made as JPEGs, and their filenames put the column number before the row number, as in the original Picasa. See [Posters](features/poszter.md).
 
-**Rendezés és exportálás**
+### Sorting and export
 
-- A **Név** szerinti rendezés az eredeti Picasa sorrendjét követi: az
-  ékezetes betűvel kezdődő nevek az A-tól Z-ig tartó nevek elé kerülnek.
-  Lásd [Könyvtár](features/konyvtar.md).
-- Ha egy kép metaadatai túl terjedelmesek, az exportált képből az EXIF
-  kimarad, ahogy az eredetiben. Lásd [Exportálás](features/exportalas.md).
+- Sorting by **Name** now follows the original Picasa order: names starting with accented letters come before names starting with A through Z. See [The Library](features/konyvtar.md).
+- If a picture's metadata is too large, EXIF is omitted from the exported picture, as in the original. See [Export](features/exportalas.md).
 
-**Javítás**
+### Fix
 
-- A képtálca forgatógombja után a bélyegkép azonnal elfordulva
-  látszik a tálcán és a rácsban is.
+- After you rotate a picture with the Picture Tray's rotate button, its thumbnail immediately appears rotated in both the tray and the grid.
 
 ## 2026-10-21
 
-**Átnevezés**
+### Renaming
 
-- Az **F2** és a **Fájl ▸ Átnevezés…** egyetlen képnél is a **Fájlok
-  átnevezése** ablakot nyitja, a **Dátum** és **Képfelbontás**
-  jelölőkkel. Az Enter átnevez, és a kép utána kijelölve marad. Lásd
-  [Fájlműveletek](features/fajlmuveletek.md).
+- `F2` and **File** ▸ **Rename...** now open **Rename Files** for a single picture too, with the **Date** and **Image resolution** check boxes. Press Enter to rename; the picture remains selected afterward. See [File operations](features/fajlmuveletek.md).
 
-**Emberek és arcok**
+### People and faces
 
-- **Az Emberek album törlése** már nem törli a személyt a
-  névjegyzékből, csak leveszi a nevét az arcairól. A megerősítő ablak
-  az eredeti Picasáé (**Album törlése** / **Mégse**), és az Enter a
-  Mégse. Lásd [Emberek és arcok](features/emberek.md).
-- A személy albumának fejléce az eredeti szerint mutatja a személy
-  arcképét és nevét, alatta az arcok sávját; a fejlécben **Eltávolítás**
-  gomb és indexkép-beállító gomb is van.
-- A bal hasábon a mellőzött arcok sora (**Figyelmen kívül hagyva
-  (N)**) csak a mellőzött nézetben látszik, a Névtelenek helyén; a
-  csoport fejlécének száma a látható sorokat számolja.
-- A Név nélküliek nézetének fejléce, címe és névmezője az eredeti
-  kinézetét kapta, a nézet szürke háttérrel jelenik meg, és első
-  megnyitáskor sem csúszik a bal hasáb alá.
-- A Névtelenek és a mellőzött arcok csempéi akkor is betöltődnek, ha a
-  kép nem a megnyitott albumban van.
+- **Delete People Album** no longer removes the person from the list of names; it only removes that name from the person's faces. The confirmation window now matches the original Picasa (**Delete Album** / **Cancel**), and Enter activates Cancel. See [People and faces](features/emberek.md).
+- The header of a person's album now shows the person's portrait and name as in the original, with a strip of faces below. The header also has **Remove** and a thumbnail-setting button.
+- The ignored-face row (Ignored people) appears only in the ignored view, in place of Unnamed. The count in the group header now includes only visible rows.
+- The Unnamed view's header, title, and name field now match the original. The view has a gray background and no longer slips under the left pane the first time it opens.
+- Tiles for Unnamed and ignored faces now load even if the picture is not in the open album.
 
-**Mozgófilm**
+### Movies
 
-- Az arcokból készülő filmben minden klip az arcra van keretezve, és a
-  **Kis felbontású arcok eltávolítása** jelölő kihagyja a túl kicsi
-  arcokat. Lásd [Mozgófilm](features/mozgofilm.md).
-- **A legjobb átmenetek** rendezés a képeket a felvételük ideje szerint
-  teszi egymás után, ahogy az eredeti Picasa.
+- In a movie made from faces, every clip is framed around the face. **Remove Low Resolution Faces** skips faces that are too small. See [Movies](features/mozgofilm.md).
+- The **Best Transitions** sort now puts pictures in capture-time order, as in the original Picasa.
 
-**Diavetítés**
+### Slideshow
 
-- A diavetítés **Pásztázás és nagyítás** mozgásának kivágásai közelebb kerültek az
-  eredeti Picasáéhoz.
+- Cropping during **Pan and Zoom** in the slideshow is now closer to the original Picasa.
 
 ## 2026-10-19
 
-**Mozgófilm**
+### Movies
 
-- A Mozgófilm-készítő már nem külön ablakban nyílik, hanem a főablak
-  saját lapján (**Mozgófilmkészítés**), a Könyvtár mellett, ahogy a
-  kollázs. Bal oldalt a beállítások három fülön, jobbra az előnézet,
-  alul a lejátszósor és a filmcsík. A **Klipek** fül **Továbbiak...**
-  gombjával a könyvtárba lépsz képeket gyűjteni, a tálca fölötti
-  **Vissza a Mozgófilmkészítés párbeszédpanelhez** gomb visz vissza.
-  Lásd [Mozgófilm](features/mozgofilm.md).
-- Az előnézet valódi méretű (1:1) megjelenítése alapból be van
-  kapcsolva, és a program megjegyzi, ha kikapcsolod.
-- Hangsáv nélkül a **Törlés** gomb és a hang-beállítások listája szürke.
+- Movie Maker now opens as a tab in the main window beside the Library, like the collage page, instead of in a separate window. The tab is called **Movie Maker**. Settings are on three tabs at the left, with the preview on the right, and the player controls and filmstrip at the bottom. Use **Get more...** on the Clips tab to collect pictures in the library; the button above the tray, **Back to Movie Maker**, returns you to the movie. See [Movies](features/mozgofilm.md).
+- The preview's actual-size (1:1) mode is now on by default, and the program remembers if you turn it off.
+- Without an audio track, the **Delete** button and audio settings list are disabled.
 
-**Emberek és arcok**
+### People and faces
 
-- A **Név nélküliek** névmezőjének ajánlólistájában egy személyre
-  kattintva az arc azonnal az ő nevét kapja. Lásd
-  [Emberek és arcok](features/emberek.md).
-- A mellőzött arcok nézetének fejléce **Mellőzött emberek** címet és
-  arcszámot mutat; a **Mellőzés visszavonása** gomb csak akkor látszik,
-  ha kijelöltél arcot.
-- A bal hasábon a mellőzött arcok száma a mellőzés után azonnal frissül.
-- A Név nélküliek fejlécgombjai az eredeti Picasa betűméretével
-  jelennek meg, és szürkék, amikor nem használhatók.
-- Egy személy albumát kiválasztva a tálcán a személy arcképe és a
-  kiválasztott album képszáma látszik, ahogy a többi albumnál.
+- In the **Unnamed** name suggestions, clicking a person now immediately assigns that name to the face. See [People and faces](features/emberek.md).
+- The ignored-faces view header says **Ignored people** and shows the number of faces. **Stop ignoring** appears only when a face is selected.
+- The number of ignored faces in the left pane updates immediately after you ignore one.
+- The Unnamed header buttons now use the original Picasa font size and are gray when unavailable.
+- When you select a person's album, the tray shows the person's portrait and the selected album's picture count, as it does for other albums.
 
-**Szerkesztés és effektek**
+### Editing and effects
 
-- A régi Picasában készült **irányított** fényerő-, élesség- és
-  telítettség-állítások (a képhez mentett szerkesztésekből) már
-  megjelennek a képen.
-- Ha egy kép mentett szerkesztései között a program által nem ismert
-  effekt van, az utána következő szerkesztések sem futnak le, ahogy az
-  eredeti Picasában.
-- A régi Picasa **szivárvány** színsávos effektje (ha egy képre az
-  eredetiben tetted rá) most megjelenik a képen.
-- A **Polaroid** keret átlátszó részén a háttérszín látszik, ha előtte
-  olyan effekt futott, amely átlátszó területet hagyott.
+- Brightness, sharpness, and saturation adjustments saved by the old Picasa as directed edits now appear on the picture.
+- If a picture's saved edits contain an effect the program does not recognize, later edits are no longer applied, as in the original Picasa.
+- The old Picasa's rainbow-bar effect now appears on the picture when it was applied there.
+- The background color shows through transparent parts of the **Polaroid** frame if an earlier effect left a transparent area.
 
-**Egyéb**
+### Other
 
-- A program mindenhol **PicasaPy** néven nevezi magát; ahol az eredeti
-  Picasára utal (például az adatok átvételénél), ott továbbra is Picasa
-  áll. Több nyelven a név ragozott alakja is javult.
-- A Helyek panel térképének betöltése közben az eredeti Picasa
-  betöltésjelző képe látszik.
-- Az állapotsoron a kijelölés mérete a nagyságához illő egységben
-  jelenik meg (bájt, KB, MB, GB vagy TB).
+- The program now calls itself **PicasaPy** everywhere. References to the original Picasa, such as when importing data, still say Picasa. The inflected form of the name was also fixed in several languages.
+- The map in the Places panel now shows the original Picasa loading indicator while it loads.
+- The size of the current selection in the status bar now uses a suitable unit: bytes, KB, MB, GB, or TB.
 
 ## 2026-10-18
 
-**Emberek és arcok**
+### People and faces
 
-- A jobb oldali **Emberek** panelen egy már meglévő névre az **Enter**
-  ismét azonnal elnevezi az arcot; a személyek kezelése ablak csak új
-  névnél nyílik meg. A **Név nélküliek** albumban továbbra is mindig az
-  ablak jön elő. Lásd [Emberek és arcok](features/emberek.md).
-- A Név nélküliek **szétnyitott csoportjainál** a fejlécben is van
-  **Név hozzáadása** mező és **Kijelöltek mellőzése** gomb, így egyszerre
-  több kijelölt arcot elnevezhetsz vagy félretehetsz.
-- Az üdvözlő ablak **További információ...** gombja a böngészőben
-  megnyitja az eredeti Picasa súgójának címét, a felület nyelvén.
-- Egy hibás arcbejegyzés már nem rejti el a fotó többi arcát, és a
-  megnevezett arc nem jelenik meg még egyszer névtelenként.
-- Az **Arcok alaphelyzetbe állítása** Shift+kattintásos változata minden
-  névadást töröl, és az arcokat a Név nélküliek közé teszi; a mellőzött
-  arcok mellőzve maradnak.
-- A régi Picasa névjegyei minden felületen ugyanazzal a névvel
-  jelennek meg.
-- A személyek kezelése ablakban a keresés leveszi a kijelölést arról, aki
-  kiesett a szűrésből.
+- In the **People** panel on the right, pressing Enter on an existing name assigns it to the face immediately; the People Manager... window opens only for a new name. In the **Unnamed** album, the window still opens every time. See [People and faces](features/emberek.md).
+- Expanded groups in Unnamed now have a **Type a name** field and an **Ignore Selected** button in the header, so you can name or set aside several selected faces at once.
+- The **Learn more...** button in the welcome window opens the original Picasa help page in your browser, in the interface language.
+- A broken face entry no longer hides the picture's other faces, and a named face no longer appears a second time as unnamed.
+- Shift-clicking **Reset Faces** now clears every name and puts the faces back in Unnamed. Faces you ignored remain ignored.
+- Contacts from the old Picasa now show the same name throughout the interface.
+- Searching in People Manager... now clears the selection from people who are removed by the filter.
 
-**A régi Picasa adatainak átvétele**
+### Importing old Picasa data
 
-- Az átvétel azokat az arcokat is hozza, amelyeket a régi Picasa nem
-  tudott senkihez kötni: ezek a Név nélküliek közé kerülnek. A képen
-  hiányzó arcokat akkor is pótolja, ha a képnek már van arcadata. Lásd
-  [Importálás](features/importalas.md).
+- The import now includes faces that the old Picasa could not link to a person; they go into Unnamed. It also fills in faces missing from a picture even when that picture already has face data. See [Import](features/importalas.md).
 
-**Diavetítés és Mozgófilm**
+### Slideshow and movies
 
-- A diavetítés átmenet-választója az eredeti Picasa hét átmenetét
-  kínálja: Kivágás, Pásztázás és nagyítás, Szétoszlás, Törlés, Kör,
-  Tolás, Négyszög. A **Pásztázás és nagyítás** két véletlen kivágás
-  között mozog, nem mindig középre nagyít. Lásd
-  [Nézegetés](features/nezegetes.md).
-- A Mozgófilm **A legjobb átmenetek** sorrendje figyelembe veszi a képek
-  készítési idejét, és új filmnél ez az alapérték. Lásd
-  [Mozgófilm](features/mozgofilm.md).
+- The slideshow transition selector now offers the original seven Picasa transitions: Cut, Pan and Zoom, Dissolve, Wipe, Circle, Push, and Square. **Pan and Zoom** now moves between two random crops instead of always zooming toward the center. See [Viewing photos](features/nezegetes.md).
+- **Best Transitions** in Movie Maker now takes picture capture times into account and is the default for a new movie. See [Movies](features/mozgofilm.md).
 
-**Mentés és visszaállítás**
+### Saving and restoring
 
-- A **Fájl ▸ Visszaállítás** közben folyamatjelző látszik (**Fájlok
-  visszaállítása**), lemezhibánál pedig hibaüzenet jön. A tétel mentés
-  után azonnal használható. Lásd [Mentés](features/mentes.md).
-- Windowson a mentés akkor sem bukik el, ha a képet egy pillanatra más
-  folyamat (például a bélyegkép-készítés) tartja nyitva.
+- A progress indicator (**Reverting Files.**) now appears during **File** ▸ **Revert**. A disk error displays an error message. The command is available as soon as saving finishes. See [Saving](features/mentes.md).
+- On Windows, saving no longer fails if another process, such as thumbnail generation, briefly has the picture open.
 
-**Könyvtár, keresés, fájlok**
+### Library, search, and files
 
-- A kereső a mappák mellett **albumokat** is javasol; a lista a mező
-  alatt, a mező szélességében nyílik, a találatok sora pedig az Albumok
-  csoportba került. Lásd [Keresés](features/kereses.md).
-- A programon kívül törölt mappa eltűnik a bal hasábból (Windowson is).
-  Lásd [A könyvtár](features/konyvtar.md).
-- Az **Átnevezés** ablakban az Enter elfogadja, az Esc megszakítja.
-- A kép helyi menüjében a **Társítás** Linuxon almenüvé vált, amely
-  felsorolja a képtípushoz társított programokat. A helyi menü két
-  tétele az eredeti feliratot kapta: **Összes szerkesztés visszavonása**
-  és **Feltöltés tiltása** (ez utóbbi megszűnt szolgáltatás, szürke
-  marad). Lásd [Fájlműveletek](features/fajlmuveletek.md).
+- Search now suggests albums as well as folders. The list opens below the field at the same width, and album matches are grouped under Albums. See [Search](features/kereses.md).
+- A folder deleted outside the program now disappears from the left pane, including on Windows. See [The Library](features/konyvtar.md).
+- In the **Rename** window, Enter accepts the change and Esc cancels it.
+- On Linux, **Open With** in a picture's context menu is now a submenu listing the programs associated with that picture type. Two context menu commands now use their original labels: **Undo all Edits** and **Block from Uploading**. The latter refers to a discontinued service and remains disabled. See [File operations](features/fajlmuveletek.md).
 
-**Egyéb**
+### Other
 
-- Az első induláskori nyelvfelajánlás az eredeti angol kérdést és a
-  program ikonját mutatja; igen esetén a felület ezután is a rendszer
-  nyelvét követi. Lásd [Beállítások](features/beallitasok.md).
-- A webkamerás felvételnél a **Beállításokban** választott méret valóban
-  érvényesül. Lásd [Importálás](features/importalas.md).
+- The first-run language prompt now uses the original English question and the program icon. If you choose Yes, the interface continues to follow the system language. See [Settings](features/beallitasok.md).
+- The size selected in **Settings** for webcam capture is now actually applied. See [Import](features/importalas.md).
 
 ## 2026-10-17
 
-**Emberek és arcok**
+### People and faces
 
-- A **Név nélküliek** album az eredeti Picasa szerint épül fel: első
-  megnyitáskor üdvözlő ablak fogad, minden arc alatt saját névmező van,
-  amely gépelés közben arcképpel együtt ajánlja a meglévő személyeket, a
-  fejléc és a bal hasáb pedig az arcok számát mutatja. A bal hasáb Emberek
-  csoportjában a Névtelenek sor áll legelöl. Lásd
-  [Emberek és arcok](features/emberek.md).
-- Névadáskor - a Névtelenek albumban és az Emberek panelen is - mindig a
-  személyek kezelése ablak nyílik meg; ha már van ilyen nevű személy, ő
-  lesz kijelölve, és a **Kiválasztás** gomb adja hozzá az arcot.
-- Egy névtelen arcképet az Emberek panelen egy megnevezett ember sorára
-  húzva is elnevezhetsz.
-- Működik a **Beállítás az Emberek album indexképeként**: a személy neve
-  mellett álló arcképet te választhatod ki.
-- Az Emberek album helyi menüjében új tétel a **Kiválasztás
-  megfordítása** és az **Indexképek frissítése**, és a kijelölő tételek
-  mellett a gyorsbillentyű is látszik.
+- The **Unnamed** album now follows the original Picasa layout. The first time you open it, a welcome window appears. Each face has its own name field, which suggests existing people with their portraits as you type. The header and left pane show the number of faces, and Unnamed appears first in the People group. See [People and faces](features/emberek.md).
+- Naming a face, whether in Unnamed or in the People panel, always opens People Manager... If a person with that name already exists, it is selected; click **Choose** to assign the face.
+- You can also name an unnamed face by dragging it onto a named person in the People panel.
+- **Set as People Album Thumbnail** now works: you can choose the portrait shown beside the person's name.
+- The People album context menu has new **Invert Selection** and **Refresh Thumbnails** commands. Selection commands now show their keyboard shortcuts too.
 
-**Könyvtár, mappák, albumok**
+### Library, folders, and albums
 
-- A **Mappa felosztása itt...** működik: a kijelölt képtől a mappa végéig
-  minden kép új testvérmappába költözik. Lásd [A könyvtár](features/konyvtar.md).
-- Az **Album rendezésének alapja...** működik: az album képei egyszer
-  sorba rakhatók dátum, név vagy méret szerint, és ez a sorrend megmarad.
-- A mappa helyi menüjének **Mappa rendezésének alapja** almenüje most
-  egyszer rendezi a mappa képeit, és a sorrendet kézi sorrendként
-  megjegyzi; a név szerinti rendezés a számokat számként kezeli.
-- A **Mappa ▸ Rendezés ▸ Legutóbbi változtatások** tétel újra
-  kattintható.
-- **Húzás egérrel:** a kijelölt képek a bal hasáb mappájára húzva
-  átkerülnek oda (a fanézetben is), albumra húzva az albumba kerülnek, a
-  tálcára húzva a tálcán maradnak. Mappát egy másik mappára húzva
-  áthelyezheted, az album képeit húzással átrendezheted. A saját helyükre
-  visszaejtett képek sorrendje nem változik. Lásd
-  [Fájlműveletek](features/fajlmuveletek.md).
-- A fanézetben a mappa melletti nyíl újra kinyitja és becsukja az ágat.
-- **Ctrl+Alt** nyomva tartásakor a kijelölt kép nagy előnézete jelenik
-  meg egy külön ablakban (elég széles képrácsnál).
-- A **Nézet ▸ Keresési opciók** működik: ugyanazt a panelt nyitja és
-  csukja, mint a keresőmező melletti gomb. Lásd [Keresés](features/kereses.md).
-- A **Tulajdonságok** panel új sorai: **Fájl dátuma**, **CCD
-  szélessége**, **Rekesz**, **JPEG minőség** és **Személycímkék**.
-- A **Dátum és idő beállítása** a fájl lemezen látható időbélyegeit már
-  nem módosítja. Videóknál és más, dátumírásra alkalmatlan fájloknál az
-  új dátumot a program a saját katalógusában jegyzi meg, és újraindítás
-  után is ezt mutatja.
-- A Csillagozott képek albumából törölt kép csak a csillagát veszíti el,
-  a fájl a lemezen marad.
+- **Split Folder Here...** now works: every picture from the selected one to the end of the folder moves to a new sibling folder. See [The Library](features/konyvtar.md).
+- **Sort Album By** now works: you can sort an album's pictures once by date, name, or size, and the order is saved.
+- **Sort Folder By** in a folder's context menu now sorts the folder's pictures once and saves that order as the manual order. Sorting by name treats numbers as numbers.
+- **Folder** ▸ **Sort by recent changes** can be clicked again.
+- Dragging works across the interface: drag selected pictures onto a folder in the left pane to move them there, even in Tree View; onto an album to add them; and onto the tray to keep them there. You can move a folder onto another folder and rearrange an album's pictures by dragging. Pictures dropped back in their original position keep their order. See [File operations](features/fajlmuveletek.md).
+- In Tree View, the arrow beside a folder once again expands or collapses its branch.
+- Hold Ctrl+Alt to show a large preview of the selected picture in a separate window, when the grid is wide enough.
+- **View** ▸ **Search Options** now works. It opens and closes the same panel as the button beside the search field. See [Search](features/kereses.md).
+- The **Properties** panel now has rows for **File Date**, **CCD Width**, **Aperture**, **JPEG Quality**, and **People Tags**.
+- Adjust Date and Time... no longer changes the file's on-disk timestamps. For movies and other files that cannot store a date, the program records the new date in its own catalog and shows it after a restart.
+- Removing a picture from **Starred photos** only removes its star; the file stays on disk.
 
-**Nézegetés**
+### Viewing
 
-- A nézőben a **Ctrl+F9** folyamatosan léptet a mappa végéig. Lásd
-  [Nézegetés](features/nezegetes.md).
-- Ha az egykattintásos kilépés ki van kapcsolva, az **Enter** az
-  állóképről visszavisz a könyvtárba.
-- A fotó helyi menüjében és a nézőben az **Összes szerkesztés
-  visszavonása** újra működik.
+- In the viewer, `Ctrl+F9` keeps moving through pictures to the end of the folder. See [Viewing photos](features/nezegetes.md).
+- When single-click exit is off, Enter returns from a still picture to the library.
+- **Undo all Edits** now works again in the photo context menu and in the viewer.
 
-**Szerkesztés és film**
+### Editing and movies
 
-- A **Retusálás** a folt környezetéhez igazítja a világosságot és a
-  színt, így a javított hely nem üt el. Lásd
-  [Szerkesztés](features/szerkeszto.md).
-- Az **Egyéni méretarány hozzáadása** ablakban a tört érték
-  tizedesvesszővel is beírható.
-- A filmben a **Jó napom van**, a **Gördülő stáblista** és a
-  **Képfelirat - Írógép** stílusú szöveges dia mozog. Lásd
-  [Mozgófilm](features/mozgofilm.md).
-- Több effekt (például a **Filmszemcse** és a **Szegély**) kimenete még
-  pontosabban követi az eredeti Picasát.
+- **Retouch** now matches the brightness and color of the area around a blemish, so the repair blends in. See [The editor](features/szerkeszto.md).
+- In **Add Custom Aspect Ratio**, you can enter a fractional value with a decimal comma.
+- The **I'm Feeling Lucky**, **Scrolling Credits**, and **Caption - Typewriter** text slides now move in movies. See [Movies](features/mozgofilm.md).
+- Several effects, including **Film Grain** and **Border**, now match the original Picasa more closely.
 
-**Importálás**
+### Import
 
-- Az **Import a Picasából** a mappák és albumok kézi képsorrendjét, a
-  videók módosított dátumát és helyét is átveszi. Lásd
-  [Importálás](features/importalas.md).
+- **Import from Picasa** now also brings in the manual picture order of folders and albums, and the modified dates and locations of movies. See [Import](features/importalas.md).
 
-**Beállítások és felület**
+### Settings and interface
 
-- A **Beállítások ▸ Hálózat** fülön működik a naplózási szint. Lásd
-  [Beállítások](features/beallitasok.md).
-- Mind a 41 nyelven teljes a felület, és a párbeszédek szabványos gombjai
-  is a választott nyelven jelennek meg.
-- A **Gombok konfigurálása** ablakban újra látszik és kattintható a
-  négy gomb.
-- A Súgó témalistájában a címek újra látszanak, a témára kattintva
-  átvált a tartalom, és mindig a tetejéről indul.
-- Indításkor a hálózati mappák ellenőrzése közben is használható a
-  főablak, és látszik, melyik lépésnél tart az indulás.
+- The logging level now works on **Settings** ▸ **Network**. See [Settings](features/beallitasok.md).
+- The interface is now complete in all 41 languages, including standard buttons in dialogs.
+- The four buttons in **Configure Buttons** are visible and clickable again.
+- Titles are visible in the Help topic list again. Clicking a topic switches its content and starts at the top.
+- The main window remains usable while startup checks network folders, and shows which step is in progress.
 
 ## 2026-10-13
 
-**Rejtett mappák**
+### Hidden folders
 
-- Az elrejtett mappa a mappa saját `.picasa.ini` fájljába kerül, mint a
-  Picasában: rejtett marad akkor is, ha a program újraolvassa a
-  könyvtárat, és a Picasában elrejtett mappák itt is rejtve jelennek
-  meg.
-- A rejtett mappák képei a mappán kívül sem látszanak: a keresés, a
-  szűrők, az Emberek nézet, az idővonal, az albumok, a térkép, a
-  diavetítés, a képernyővédő és a képtálca is kihagyja őket — kivéve, ha
-  a **Nézet ▸ Rejtett képek** be van kapcsolva. Lásd
-  [A könyvtár](features/konyvtar.md).
-- Az **Import a Picasából** a régi Picasa rejtett-mappa jelszavát is
-  átveszi, ha itt még nincs saját jelszavad. Lásd
-  [Importálás](features/importalas.md).
+- Hidden folders are recorded in the folder's own <code>.picasa.ini</code>, as in Picasa. They stay hidden when the program rescans the library, and folders hidden in Picasa appear hidden here too.
+- Pictures in hidden folders stay hidden elsewhere too. Search, filters, People view, Timeline, albums, the map, slideshow, screensaver, and Picture Tray all leave them out unless **View** ▸ **Hidden Pictures** is turned on. See [The Library](features/konyvtar.md).
+- **Import from Picasa** also brings in the old Picasa hidden-folder password if you have not set one here. See [Import](features/importalas.md).
 
-**Fájlműveletek**
+### File operations
 
-- Tömeges átnevezésnél a **Dátum** a felvétel dátumát és idejét is a
-  névbe teszi, a tiltott jelek helyén kötőjellel; a névmezőbe nem írható
-  tiltott fájlnév-karakter, és a két jelölőnégyzet állása megmarad. Lásd
-  [Fájlműveletek](features/fajlmuveletek.md).
-- A nézőben albumból vagy Emberek albumból megnyitott képen a
-  **Ctrl+Delete** és a helyi menü tétele már nem a lemezről töröl, hanem
-  csak az albumból veszi ki a képet. Lásd [Nézegetés](features/nezegetes.md).
+- When renaming several files, **Date** now adds both the capture date and time to the name, replacing forbidden characters with hyphens. The name field rejects characters that are not allowed in filenames, and the two check boxes keep their settings. See [File operations](features/fajlmuveletek.md).
+- In the viewer, **Ctrl+Delete** and the context menu command for a picture opened from an album or People album now remove it from the album instead of deleting it from disk. See [Viewing photos](features/nezegetes.md).
 
-**Könyvtár**
+### Library
 
-- A bal hasáb mappáinak kis indexképei induláskor gyorsabban jelennek
-  meg.
+- Small thumbnails beside folders in the left pane now appear faster at startup.
 
 ## 2026-10-12
 
-**Billentyűk**
+### Keyboard shortcuts
 
-- Az **F3** a kereső mezőre ugrik (mint a Ctrl+F), az **F4** csillagot ad
-  a kijelölt képekre, vagy elveszi róluk. Lásd
-  [Billentyűparancsok](features/billentyuk.md).
+- `F3` moves to the search field (like Ctrl+F). `F4` adds a star to the selected pictures or removes their stars. See [Keyboard shortcuts](features/billentyuk.md).
 
-**Importálás és exportálás**
+### Import and export
 
-- Az importálás forrása most **egyes fájlok** is lehetnek: a **Tallózás…**
-  gomb menüjében a **Mappa…** és a **Fájlok…** közül választhatsz. Lásd
-  [Importálás](features/importalas.md).
-- A HTML-oldal exportálásakor egyetlen méretválasztó van (alapból 640
-  képpont), és a mozgófilmek **első képkockaként** vagy **teljes
-  mozgófilmként** kerülhetnek az oldalra. Az árnyékolás két
-  jelölőnégyzete megszűnt, az árnyékot a sablon adja. Lásd
-  [Exportálás](features/exportalas.md).
+- You can now import individual files too. Choose **Folder...** or **Files...** from the menu on the **Browse...** button. See [Import](features/importalas.md).
+- HTML export now has one size selector, set to 640 pixels by default. Movies can appear on the page as a **First frame** or as a **Full movie**. The two shadow check boxes are gone; the template supplies the shadow. See [Export](features/exportalas.md).
 
-**Szerkesztés**
+### Editing
 
-- Az effektek fülén a Shift lenyomására a kétféle effektet adó csempék
-  kis előnézete is átvált. Lásd [Effektek listája](features/effektek.md).
-- Az **Egyéni méretarány hozzáadása** ablak az eredeti feliratait kapta;
-  a saját arányok az **Egyéni méretarányok** cím alatt állnak, és a
-  lista melletti kukával törölhetők. Lásd [A szerkesztő](features/szerkeszto.md).
-- A szerkesztő fülsávjának ikonjai az eredeti méretét és rajzát követik.
+- On the Effects tab, pressing Shift now switches the small preview for tiles that have two effects. See [Effects](features/effektek.md).
+- The **Add Custom Aspect Ratio** window now uses the original labels. Custom ratios appear under **Custom Aspect Ratios**, and you can remove one with the trash button beside the list. See [The editor](features/szerkeszto.md).
+- The icons on the editor tab bar now match the original size and design.
 
-**Emberek és film**
+### People and movies
 
-- Az Emberek panel fejléce mutatja, ha a háttérben még tart az
-  arckeresés a kijelölt képeken, és hány fájl ellenőrizetlen még. Lásd
-  [Emberek](features/emberek.md).
-- A filmkészítő előnézete a kiválasztott **átmenet** mozgását is
-  lejátssza, és a szöveges dia gépelés közben frissül. Lásd
-  [Mozgófilm](features/mozgofilm.md).
+- The People panel header shows when face search is still running in the background on selected pictures and how many files remain unchecked. See [People](features/emberek.md).
+- Movie Maker's preview now plays the selected transition, and text slides update while you type. See [Movies](features/mozgofilm.md).
 
 ## 2026-10-11
 
-**Néző és diavetítés**
+### Viewer and slideshow
 
-- Nagyított képen a sarokban **navigátorablak** mutatja, a kép melyik
-  része látszik; a kék keretet húzva máshová lépsz. Lásd
-  [Nézegetés](features/nezegetes.md).
-- A diavetítés átmenet-választója az eredeti Picasa mind a **22
-  átmenetét** kínálja (Törlés, Tolás, Kör, Négyszög, Gyorsítás és a
-  többi).
-- A nézőben megnyitott videó magától elindul.
-- Windowson és macOS-en a **Klip exportálása** gomb a vágott szakaszt
-  MP4-fájlba menti; Linuxon továbbra sem támogatott.
+- When you zoom in, a navigator window in the corner shows which part of the picture is visible. Drag its blue frame to move around. See [Viewing photos](features/nezegetes.md).
+- The slideshow transition selector now offers all 22 transitions from the original Picasa, including Wipe, Push, Circle, Square, and Accelerate.
+- A video opened in the viewer starts playing automatically.
+- On Windows and macOS, **Export Clip** saves the trimmed segment as an MP4 file. Linux is still unsupported.
 
-**Szerkesztés**
+### Editing
 
-- A szerkesztő gombjaira és effektcsempéire mutatva az eredeti Picasa
-  súgóbuborékai jelennek meg. Lásd [A szerkesztő](features/szerkeszto.md).
-- A szöveg, a körvonal és az effektek színe **szabad színválasztóból** is
-  megadható, és a szövegeszköznél is ott vannak a legutóbbi színek.
-- A **Vörösszem** az automatikusan javított szemek köré is négyzetet
-  rajzol; ezek egyenként visszavonhatók, és az **Alaphelyzet** az
-  automatikus javítást is visszaveszi.
-- A **Vágás** paneljéről eltűnt három gyorsvágás-gomb, ami az eredetiben
-  nem volt meg; a javasolt vágások maradtak.
-- A **Képregény** csúszkái az eredeti nevükön: **Színes ecset**,
-  **Pontsűrűség**, **Ponthalványítás**. Lásd
-  [Effektek listája](features/effektek.md).
+- The editor buttons and effect tiles now show the original Picasa tooltips when you point to them. See [The editor](features/szerkeszto.md).
+- You can choose colors for text, outlines, and effects from a full color picker. Recent colors are available for the Text tool too.
+- **Redeye** now draws a box around eyes fixed automatically. You can undo these fixes one by one, and **Reset** also undoes the automatic fixes.
+- Three quick crop buttons that were not in the original have been removed from **Crop**. Suggested crops remain.
+- The **Comicize** sliders now have their original names: **Color Brush**, **Dot Density**, and **Dot Fade**. See [Effects](features/effektek.md).
 
-**Emberek, helyek, címkék**
+### People, places, and tags
 
-- Az Emberek panelen a névtelen arc **javasolt neve** a **✓** gombbal
-  elfogadható, a **✗** gombbal elvethető, és megjelent a **Személy kézi
-  hozzáadása** gomb útmutatóval. Lásd [Emberek és
-  arcok](features/emberek.md).
-- Az üres Névtelenek gyűjteménynél az Emberek panel az eredeti
-  útmutatót mutatja.
-- A **Helyek** térképén a jelölők bélyegképet mutatnak, és kattintásra
-  buborék nyílik (**Ezen fotók keresése a Picasában**, **Helyadatok
-  törlése**). A rácsból a térképre húzott képek megerősítés után helyet
-  kapnak. Betöltés közben „Térkép betöltése..." látszik, internet nélkül
-  hibaüzenet. Lásd [Helyek](features/helyek.md).
-- A Címkék panel **+** és fogaskerék-gombja buboréksúgót kapott, a
-  gyorscímke-sor felirata **Gyorscímkék:**. Lásd [Csillagok, feliratok,
-  címkék](features/csillag-felirat-cimke.md).
-- A Tulajdonságok panel **Kulcsszavak** gombja a **Címkék** ablakot
-  nyitja; videónál a panel a formátumot, a képkockasebességet és a hosszt
-  is mutatja. Lásd [A könyvtár](features/konyvtar.md).
+- In the People panel, you can accept a suggested name for an unnamed face with the ✓ button or dismiss it with ✗. A **Add a person manually** button and instructions are now available too. See [People and faces](features/emberek.md).
+- When there are no unnamed faces, the People panel shows the original instructions.
+- Markers on the **Places** map now show thumbnails and open a popup when clicked, with Find these photos in Picasa and **Erase location info**. After confirmation, you can drag pictures from the grid to the map to assign a location. The panel shows “Loading map...” while it loads and an error if you are offline. See [Places](features/helyek.md).
+- The **+** and gear buttons in the Tags panel now have tooltips, and the quick-tag row says **Quick Tags:**. See [Stars, captions, and tags](features/csillag-felirat-cimke.md).
+- The **Keywords** button in the Properties panel opens the **Tags** window. For movies, the panel also shows their format, frame rate, and duration. See [The Library](features/konyvtar.md).
 
-**Könyvtár és menük**
+### Library and menus
 
-- Az album helyi menüjében működik az **Album törlése**: megerősítés után
-  az album minden mappából kikerül, a képek megmaradnak.
-- A **Mappa tulajdonságai** **Dátum** mezője mellől naptár nyílik, és a
-  dátum a nyelvi beállítás szerinti alakban látszik.
-- A **Nézet ▸ Mappanézet** (és a ▾ gomb) menüjében ott van a három
-  személyrendezés és a **Gyorsbillentyűk** almenü.
-- A kép helyi menüjének **Társítás** tétele programot választ, és azzal
-  nyitja meg a képet. Lásd [Fájlműveletek](features/fajlmuveletek.md).
-- A képtálca kimeneti gombsorán jobbgombbal elérhető a **Gombok
-  konfigurálása…**.
+- **Delete Album** now works in an album's context menu. After confirmation, the album is removed from every folder, while the pictures remain.
+- A calendar opens beside the **Date** field in **Folder Properties**, and the date is shown in your language's format.
+- The **View** ▸ **Folder View** menu (and the ▾ button) now includes the three People sorting options and the **Shortcuts** submenu.
+- **Open With** in a picture's context menu lets you choose a program to open the picture. See [File operations](features/fajlmuveletek.md).
+- You can right-click the Picture Tray's output buttons to open **Configure Buttons...**.
 
-**Importálás, e-mail, nyomtatás, régi adatok**
+### Import, email, printing, and old data
 
-- Az importálás a csatolt memóriakártyát és USB-meghajtót is felkínálja
-  forrásként (**Cserélhető meghajtók**). Kézi mappanévnél név nélkül nem
-  indul az importálás, és a név csak egyetlen mappanév lehet. Lásd
-  [Importálás](features/importalas.md).
-- Az **Import a Picasából** kézzel megadott Picasa2-adatmappából,
-  meghajtó-leképezéssel is működik.
-- Windowson az e-mail a képeket mellékletként csatolja a levelezőprogram
-  szabványos felületén át. Lásd [Küldés e-mailben](features/email.md).
-- A Nyomtatás ablak a tartalomhoz igazodik, a **Nyomtatás** és a
-  **Bezárás** gomb mindig látszik; nyomtató nélküli gépen az ablak
-  megmondja, mi a teendő. Lásd [Nyomtatás](features/nyomtatas.md).
-- A régi, **Picasa.ini** nevű fájl tartalma az első mentéskor átkerül az
-  új `.picasa.ini`-be, és a biztonsági mentés meg az áthelyező importálás
-  is megőrzi.
-- Forrásból indítva a program a felület fordításait maga készíti el.
-  Lásd [Első lépések](getting-started.md).
+- Import can use a connected memory card or USB drive as a source (**Removable drives**). Import does not start if you enter a folder name but leave it empty, and the name can contain only one folder name. See [Import](features/importalas.md).
+- **Import from Picasa** works with a Picasa 2 data folder you select manually, including one accessed through a mapped drive.
+- On Windows, email now attaches pictures through the standard interface of your email program. See [Email](features/email.md).
+- The Print window now fits its contents. **Print** and **Close** are always visible, and on a computer without a printer the window explains what to do. See [Printing](features/nyomtatas.md).
+- The old file named <code>Picasa.ini</code> is migrated into the new <code>.picasa.ini</code> the first time you save. Backup and move-and-import operations preserve it too.
+- When launched from source, the program now builds interface translations on its own. See [Getting started](getting-started.md).
 
 ## 2026-10-10
 
-**Új funkciók**
+### New features
 
-- **Visszaállítás a biztonsági mentésből**: az **Eszközök ▸ Képek
-  biztonsági mentése…** panelen a **Visszaállítás...** gombbal egy
-  mentési mappából vagy ISO-lemezkép-készletből a programon belül
-  visszaállíthatod a képeket. Meglévő fájlt nem ír felül. Lásd [Képek
-  biztonsági mentése](features/biztonsagi-mentes.md).
-- A weboldal-export a saját `.tpl`-sablonjaidat is felajánlja. Lásd
-  [Exportálás](features/exportalas.md).
-- A **Szöveg** eszközzel egy képre több szövegdoboz is felvehető; a
-  meglévőre kattintva kijelölöd és átszerkesztheted. A betűtípus-lista a
-  gépre telepített betűcsaládokat kínálja. Lásd [A
-  szerkesztő](features/szerkeszto.md).
+- Pictures can now be restored from a backup folder or ISO image set inside the program. Choose Restore from **Tools** ▸ Back Up Pictures...; existing files are not overwritten. See [Backing up pictures](features/biztonsagi-mentes.md).
+- Web export now offers your own <code>.tpl</code> templates too. See [Export](features/exportalas.md).
+- You can add several text boxes to one picture with the **Text** tool. Click an existing box to select and edit it. The font list now shows the font families installed on your computer. See [The editor](features/szerkeszto.md).
 
-**Néző**
+### Viewer
 
-- Az **F11** teljes képernyőre váltja a nézőt, újra megnyomva visszaáll.
-  Lásd [Nézegetés](features/nezegetes.md).
-- A **◀** és **▶** gombot nyomva tartva a néző folyamatosan léptet.
-- A filmszalag hét férőhelyes, az éppen látott képet mindig középen
-  tartja, kétszínű kerettel.
-- Videónál a bal oldalon a fülsáv helyén a **videópanel** áll: a vágás
-  visszaállítása (megerősítéssel), a pillanatfelvétel és a klip
-  exportálása.
-- Az **Eszközök ▸ Fotómegjelenítő beállítása…** **Teljes képernyős
-  indítás** jelölője most már hat, újraindítás nélkül. Lásd
-  [Beállítások](features/beallitasok.md).
+- `F11` switches the viewer to full screen; press it again to return. See [Viewing photos](features/nezegetes.md).
+- Hold `◀` or `▶` to keep moving through pictures.
+- The filmstrip has seven slots and keeps the picture you are viewing in the center, outlined with two colors.
+- For a video, a video panel replaces the tab bar on the left. It has commands to restore the trim (with confirmation), take a snapshot, and export a clip.
+- The full-screen startup option in **Tools** ▸ **Configure Photo Viewer...** now takes effect without a restart. See [Settings](features/beallitasok.md).
 
-**Szerkesztés és effektek**
+### Editing and effects
 
-- A **Vörösszem** panel figyelmeztet, ha a képet a Kiegyenesítés
-  elforgatta; az automatikus vörösszem-javítás nem akad el egy hibás
-  szemhelyen.
-- A **Vágás** méretarány-listája kiírja a keret és a kép pixelméretét.
-- A **Retusálás** ecsetköre a kurzornál, a célnál és a forrásnál is
-  látszik a képen.
-- A szöveg igazítógombjain három külön jel áll.
-- A **Shift + Ragyogás** csúszkás panelt nyit (**Intenzitás**,
-  **Sugár**). A **Színátmenet** **Lágy perem** alapértéke 0,25, a
-  **Fókuszos FF** csúszkája **Méret**; a Polaroid, a 60-as évek és a
-  Kerekített élek színmintája **Háttérszín**. Lásd
-  [Effektek listája](features/effektek.md).
-- Egy effekt alkalmazása után az effektcsempék a frissített képet
-  mutatják.
+- **Redeye** warns when a picture has been rotated with Straighten. Automatic redeye correction no longer gets stuck on an invalid eye location.
+- The **Crop** aspect-ratio list now shows the pixel dimensions of the frame and picture.
+- The **Retouch** brush circle now appears on the picture at the cursor, target, and source.
+- The text alignment buttons now have three distinct symbols.
+- Holding Shift on the Glow tile opens a separate slider panel with **Intensity** and **Radius**. **Graduated Tint** now uses 0.25 for **Feather** by default; **Focal BW** has a **Size** slider. The color swatches for Polaroid, 1960s, and Rounded Edges are called **Background Color**. See [Effects](features/effektek.md).
+- Effect tiles now show the updated picture after you apply an effect.
 
-**Emberek és helyek**
+### People and places
 
-- A nézőben a felismert, névtelen arcra kattintva keret és **Írjon be
-  egy nevet** mező nyílik. Lásd [Emberek és arcok](features/emberek.md).
-- Az Emberek-album helyi menüjében működik **Az Emberek album törlése**
-  (megerősítéssel) és **Az Emberek album szerkesztése…**.
-- A mappa és az album helyi menüjének **Névcímkék hozzáadása** tétele
-  csak annak a képein keres arcot.
-- Windowson is működik a személyalbum javaslatainak kijelölése.
-- A **Helyek** panelen a jelölőre kattintva a rács a helyhez kötött
-  képeket mutatja; a keresőmező felirata **Keresés**. Lásd
-  [Helyek](features/helyek.md).
+- Click a recognized, unnamed face in the viewer to open a frame and a **Type a name** field. See [People and faces](features/emberek.md).
+- The People album context menu now has **Delete People Album** (with confirmation) and **Edit People Album...**.
+- **Add name tags** in a folder or album context menu now searches for faces only in that folder or album's pictures.
+- Selecting suggestions in a person's album now works on Windows too.
+- Click a marker in **Places** to show pictures connected to that location in the grid. The search field says **Search**. See [Places](features/helyek.md).
 
-**Könyvtár, keresés, menük**
+### Library, search, and menus
 
-- A keresősáv javaslatai billentyűzettel is kezelhetők (**↓**/**↑**,
-  **Enter**, **Esc**); keresés után a zöld sáv **Vissza az összes
-  megtekintéséhez** gombja kilép a keresésből. Lásd
-  [Keresés](features/kereses.md).
-- A szűrősáv csak az aktív szűrőt mutatja bekapcsoltnak, a kor-szűrő
-  nézetváltáskor alaphelyzetbe áll, és a működés nélküli „▤" jel
-  eltűnt.
-- Fanézetben a képes mappasoron a jobb gomb a teljes mappa-menüt adja.
-  Lásd [A könyvtár](features/konyvtar.md).
-- A **Nézet** menü indexkép-tételei pipával jelzik az aktuális nézetet.
-- Album- és személynézetben a **Mappa ▸ Elrejtés** és **Megjelenítés**
-  szürke.
-- A **További lehetőségek…** a ki nem férő gombokat függőleges oszlopban
-  kínálja; a tálca ★ gombjának súgója a ★ fölött jelenik meg.
-- A Tulajdonságok panel jobbgombos menüjéből a Címkék panel nyílik.
-- A régi, **Picasa.ini** nevű fájlból is beolvasódnak a csillagok és a
-  feliratok. Lásd [Csillagok, feliratok, címkék](features/csillag-felirat-cimke.md).
-- A **Kép ▸ Csoportos szerkesztés** az eredeti sorrendet követi, első
-  tétele az **Átnevezés…** (F2). Lásd [Csoportos
-  szerkesztés](features/csoportos-szerkesztes.md).
-- Az **Eszközök ▸ Kísérleti** almenü tételei az eredeti sorrendben
-  állnak.
-- A PicasaPy saját menüparancsai kék jelölést kapnak. Lásd [Első
-  lépések](getting-started.md).
-- A **Súgó ▸ Billentyűkódok** a működő gyorsbillentyűk listáját nyitja;
-  a **Súgó ▸ Frissítések keresése** szürke, mert megszűnt szolgáltatás.
-  Lásd [Billentyűparancsok](features/billentyuk.md).
+- You can use the keyboard to navigate suggestions under the search bar (`↓`/`↑`, `Enter`, `Esc`). After searching, click **Back to View All** in the green bar to leave the search. See [Search](features/kereses.md).
+- Only active filters are now shown as enabled. The age filter resets when you switch views, and the nonfunctional “▤” icon has been removed.
+- In Tree View, right-clicking a folder row with pictures opens the full folder menu. See [The Library](features/konyvtar.md).
+- Check marks in the **View** menu now show which thumbnail options are active.
+- In Album and People views, **Folder** ▸ **Hide** and **Unhide** are disabled.
+- More... shows buttons that do not fit in a vertical column. The Picture Tray's ★ button tooltip now appears above the star.
+- Right-clicking the Properties panel opens the Tags panel.
+- Stars and captions are now read from the old <code>Picasa.ini</code> file too. See [Stars, captions, and tags](features/csillag-felirat-cimke.md).
+- **Picture** ▸ **Batch Edit** now follows the original order, with **Rename...** (F2) first. See [Batch editing](features/csoportos-szerkesztes.md).
+- Commands in **Tools** ▸ **Experimental** are now in their original order.
+- PicasaPy's own menu commands now have a blue marker. See [Getting started](getting-started.md).
+- **Help** ▸ **Keyboard Shortcuts** opens a list of working shortcuts. **Help** ▸ **Check for Updates** is disabled because that service has ended. See [Keyboard shortcuts](features/billentyuk.md).
 
-**Film, képernyővédő, háttérkép, e-mail**
+### Movies, screensaver, wallpaper, and email
 
-- A filmkészítő előnézete mutatja az átmenetet és a szöveges diát, és a
-  hangsáv is szól, hangerő-csúszkával. A mappafejlécben a kollázs-gomb
-  mellett filmgomb áll. Az album zenéje szól az album diavetítésében és
-  filmjében. Lásd [Mozgófilm](features/mozgofilm.md).
-- Albumnézetben a képernyővédőhöz adás előbb rákérdez. Lásd
-  [Képernyővédő](features/kepernyovedo.md).
-- A háttérkép a szerkesztett, helyesen álló képből készül. Lásd [Asztali
-  háttérkép](features/hatterkep.md).
-- Az e-mailhez készült ideiglenes képmásolatokat a program indításkor
-  törli. Lásd [Küldés e-mailben](features/email.md).
+- Movie Maker's preview now shows the transition and text slide, and plays the audio track with a volume slider. A movie button now appears beside the collage button in a folder header. Album music plays during the album's slideshow and movie. See [Movies](features/mozgofilm.md).
+- In an album view, the program asks before adding pictures to the screensaver. See [Screensaver](features/kepernyovedo.md).
+- The desktop wallpaper is now made from the edited picture in its correct orientation. See [Desktop wallpaper](features/hatterkep.md).
+- Temporary picture copies made for email are deleted when the program starts. See [Email](features/email.md).
 
 ## 2026-10-09
 
-**Szerkesztés és effektek**
+### Editing and effects
 
-- A pontra összpontosító effekteknél (Lágy fókusz, Fókuszos FF,
-  Színátmenet, Sugaras árnyalás, Fókusznagyítás, Képpontnövelés) a
-  fókuszpontot **a képen húzhatod**, a Középpont csúszkák követik. Lásd
-  [Effektek listája](features/effektek.md).
-- Az **Árnyalás** színe választható (**Tinta színe**), alapból
-  világoskék, ahogy az eredetiben.
-- A **Ceruzarajz** panelje a **Sugár**, **Erősség** és **Fokozat**
-  csúszkát mutatja.
-- **Kép ▸ Csoportos szerkesztés**: új tétel a **Szépia** és a
-  **Fekete-fehér**. Lásd [Csoportos
-  szerkesztés](features/csoportos-szerkesztes.md).
-- Szerkesztőnézetben a **Ctrl+9** elrejti és előhozza a bal oldali
-  panelt.
+- For effects that focus on a point - Soft Focus, Focal BW, Graduated Tint, Radial Tint, Focal Zoom, and Focal Pixelate - you can drag the focus point on the picture, and the Center sliders follow it. See [Effects](features/effektek.md).
+- You can choose a color for **Tint** with **Tint Color**. The default is light blue, as in the original.
+- The **Pencil Sketch** panel has **Radius**, **Strength**, and **Fade** sliders.
+- New commands in **Picture** ▸ **Batch Edit**: **Sepia** and **BW**. See [Batch editing](features/csoportos-szerkesztes.md).
+- In Edit View, `Ctrl+9` hides or shows the panel on the left.
 
-**Néző és menük**
+### Viewer and menus
 
-- Nyitott nézőben a **Fájl**, **Szerkesztés** és **Kép** menü a
-  megnyitott képre hat, és nem szürke. Lásd
-  [Nézegetés](features/nezegetes.md).
-- A **Nézet ▸ Könyvtárnézet** a nézőből visszavisz a könyvtárba.
-- Windowson a dupla kattintás az egykattintásos kilépés mellett is
-  bezárja a nézőt, és az nem nyílik meg újra; mentés után a néző a
-  mentett képet mutatja.
-- Albumnézetben a **Mappa** menü helyén **Album** menü áll, az
-  **Albumleírás szerkesztése…** tétellel. Lásd [A
-  könyvtár](features/konyvtar.md).
-- A **Kép ▸ Elrejtés** a kijelölésben már rejtett képeket nem hozza elő.
-- **F5**: frissíti a megnyitott mappát és a keresés eredményét.
-- A **Ctrl+Enter** kijelölés nélkül a megnyitott mappát mutatja a
-  fájlkezelőben, a **Ctrl+Shift+P** kijelölés nélkül a mappa indexképes
-  nyomtatását nyitja. Lásd [Billentyűparancsok](features/billentyuk.md).
-- **Eszközök ▸ Kísérleti ▸ Keresés…**: hetedik tételként megjelent a
-  **Fekete-fehér** színkeresés. Lásd [Keresés](features/kereses.md).
+- In the open viewer, **File**, **Edit**, and **Picture** menus now act on the open picture and are enabled. See [Viewing photos](features/nezegetes.md).
+- **View** ▸ **Library View** returns from the viewer to the library.
+- On Windows, double-clicking closes the viewer even when single-click exit is enabled, and the viewer does not reopen. After saving, the viewer shows the saved picture.
+- In Album view, the **Folder** menu is replaced by **Album**, with **Edit Album Description...**. See [The Library](features/konyvtar.md).
+- **Picture** ▸ **Hide** no longer reveals pictures that are already hidden in the selection.
+- `F5` refreshes the open folder and search results.
+- With nothing selected, `Ctrl+Enter` shows the open folder in the file manager, and `Ctrl+Shift+P` opens contact-sheet printing for the folder. See [Keyboard shortcuts](features/billentyuk.md).
+- **Tools** ▸ **Experimental** ▸ Search for... now has a seventh command, **BW** color search. See [Search](features/kereses.md).
 
-**Emberek és arcok**
+### People and faces
 
-- Az Emberek panelen a névadás új név esetén a személyek kezelése
-  ablakot nyitja; az új személy csak jóváhagyás után jön létre.
-- **Kép ▸ Arcok alaphelyzetbe állítása** Ctrl- vagy Shift-kattintással
-  az egész könyvtárra hat, előtte figyelmeztet. Windowson a kijelölt
-  képekre is helyesen működik. Lásd [Emberek](features/emberek.md).
-- Az arckeresés után a program bekapcsolt javaslatok mellett magától
-  csoportosítja az arcokat.
-- Az **Arcinformációk írása XMP-adatokba…** előbb megkérdezi, mire hasson:
-  a kijelölt képekre, az arcos képekre vagy az összesre.
-- A személyalbum fejlécének új gombja egyszerre kijelöli a javaslatos
-  képeket.
+- Naming a face in the People panel now opens People Manager... for a new name. The new person is created only after confirmation.
+- Ctrl-clicking or Shift-clicking **Picture** ▸ **Reset Faces** now affects the whole library and shows a warning first. On Windows, it also works correctly for selected pictures. See [People](features/emberek.md).
+- After face search, the program groups faces automatically when suggestions are enabled.
+- Write faces to XMP... first asks whether to apply to selected pictures, pictures with faces, or all pictures.
+- A new button in a person's album header selects all pictures with suggestions at once.
 
-**Mozgófilm**
+### Movies
 
-- **Létrehozás ▸ Mozgófilm ▸ Az Emberek albumból…** — film az összes
-  személyalbum képeiből. Lásd [Mozgófilm](features/mozgofilm.md).
-- Ha ugyanabban az ablakban újra filmet készítesz, a program megkérdezi:
-  cserélje a meglévőt, vagy készítsen újat.
-- A **Képfeliratok megjelenítése** a PicasaPy-ban írt képfeliratot
-  mutatja; a fájlba írt leírás csak akkor kerül a filmre, ha nincs
-  képfelirat.
+- **Create** ▸ **Movie** ▸ **From People Albums...** makes a movie from pictures across all People albums. See [Movies](features/mozgofilm.md).
+- If you make another movie in the same window, the program asks whether to replace the existing one or create a new one.
+- **Show Captions** uses captions written in PicasaPy. A description in the file is used only when there is no picture caption.
 
-**Nyomtatás, poszter, háttérkép, e-mail**
+### Printing, posters, wallpaper, and email
 
-- A nyomtatás és a poszter a **szerkesztett**, helyesen álló képből
-  készül. Lásd [Nyomtatás](features/nyomtatas.md) és
-  [Poszter](features/poszter.md).
-- Az asztali háttérkép KDE Plasmán és labwc/Sway asztalon is beáll. Lásd
-  [Asztali háttérkép](features/hatterkep.md).
-- Az e-mail küldés szól, ha nincs beállított levelezőprogram. A
-  **Címzett** mező helyi menüjének **Automatikus kitöltés** tétele pipás
-  kapcsoló lett, és a program megjegyzi. Lásd [Küldés
-  e-mailben](features/email.md).
+- Printing and posters now use the edited picture in its correct orientation. See [Printing](features/nyomtatas.md) and [Posters](features/poszter.md).
+- Desktop wallpaper now works on KDE Plasma and labwc/Sway desktops. See [Desktop wallpaper](features/hatterkep.md).
+- Email now reports when no email program is configured. **Auto-Complete** in the To field's context menu is now a checkable option, and the program remembers your choice. See [Email](features/email.md).
 
-**Könyvtár**
+### Library
 
-- **Eszközök ▸ Dátum és idő beállítása…** most az eredeti szerint a
-  képfájl EXIF-dátumát és a fájl idejét írja át (JPEG képeken), így más
-  program is az új dátumot látja. Lásd [A könyvtár](features/konyvtar.md).
-- A mappák gyűjteménybe sorolása a mappa `.picasa.ini` fájljába kerül,
-  tehát a mappával együtt költözik.
-- Windowson a csak kis- és nagybetűben eltérő mappaátnevezést is észreveszi
-  a program.
-- Indulási gond esetén a hibanapló megmutatja, meddig jutott a program.
-  Lásd [Gyakori kérdések](faq.md).
+- **Tools** ▸ **Adjust Date and Time...** now updates the picture file's EXIF date and file time, as in the original, for JPEG pictures. Other programs see the new date too. See [The Library](features/konyvtar.md).
+- A folder's collection assignment is stored in its <code>.picasa.ini</code>, so it moves with the folder.
+- On Windows, the program now detects a folder rename that changes only uppercase or lowercase letters.
+- If startup runs into trouble, the error log now shows how far the program got. See [Frequently asked questions](faq.md).
 
 ## 2026-10-08
 
-**Új funkciók**
+### New features
 
-- **Létrehozás ▸ Poszter készítése…** — a képet lapokra vágja, hogy
-  nagyban kinyomtathasd. Lásd [Poszter](features/poszter.md).
-- **Létrehozás ▸ Hozzáadás a képernyővédőhöz…** és **Eszközök ▸
-  Képernyővédő konfigurálása…** — Linuxon is. Lásd
-  [Képernyővédő](features/kepernyovedo.md).
-- **Fájl ▸ E-mail…** (Ctrl+E) levélszerkesztővel: címzett, tárgy,
-  mellékletek. Az eredeti méretű melléklet is a szerkesztett képet viszi,
-  videónál választhatod az első képkockát vagy a teljes filmet. Lásd
-  [Küldés e-mailben](features/email.md).
-- **Fájl ▸ Fájl(ok) megnyitása szerkesztőben** (Ctrl+Shift+O) — a rendszer
-  alapértelmezett programjában nyitja a képeket. Lásd
-  [Fájlműveletek](features/fajlmuveletek.md).
-- **Eszközök ▸ Dátum és idő beállítása…** — átállítja a kijelölt képek
-  dátumát; az új dátum az exportba is átkerül. Lásd [A
-  könyvtár](features/konyvtar.md).
-- Webkamerás felvétel az eszköztár **◉** gombjáról. Lásd
-  [Importálás](features/importalas.md).
-- A **Mozgófilm** készítője három füllel, átmenetekkel, méretekkel,
-  hangsávval, szöveges diával és filmszalag-szerkesztővel; a kézi diák
-  elvesztése előtt rákérdez. Lásd [Mozgófilm](features/mozgofilm.md).
+- **Create** ▸ **Make a Poster...** splits a picture across several pages so you can print it large. See [Posters](features/poszter.md).
+- **Create** ▸ **Add to Screensaver...** and **Tools** ▸ **Configure Screensaver...** now work on Linux too. See [Screensaver](features/kepernyovedo.md).
+- **File** ▸ **E-Mail...** (Ctrl+E) opens an email composer with fields for recipients, subject, and attachments. Full-size attachments use the edited picture too. For a video, you can attach its first frame or the whole movie. See [Email](features/email.md).
+- **File** ▸ **Open File(s) in an Editor** (Ctrl+Shift+O) opens pictures in the system's default program. See [File operations](features/fajlmuveletek.md).
+- **Tools** ▸ **Adjust Date and Time...** changes the selected pictures' dates. The new date is also used in exports. See [The Library](features/konyvtar.md).
+- You can capture from a webcam with the `◉` button on the toolbar. See [Import](features/importalas.md).
+- Movie Maker now has three tabs, transitions, sizes, an audio track, text slides, and a filmstrip editor. It asks before discarding manually added slides. See [Movies](features/mozgofilm.md).
 
-**Beállítások**
+### Settings
 
-- A **Beállítások** nyolc füléből hat működik: **Általános**,
-  **Fájltípusok**, **E-mail**, **Diavetítés**, **Névcímkék** és
-  **Nyomtatás**. Lásd [Beállítások](features/beallitasok.md).
-- A nyelvválasztó mind a 41 nyelvet kínálja, és első induláskor a program
-  felajánlja a rendszer nyelvét.
-- Új: **Eszközök ▸ Fotómegjelenítő beállítása…** a **Színkezelés
-  használata** kapcsolóval.
-- Az importálás a beállításokban megadott célmappát ajánlja fel. Lásd
-  [Importálás](features/importalas.md).
+- Six of the eight **Settings** tabs now work: **General**, **File Types**, **E-Mail**, **Slideshow**, **Name Tags**, and **Print**. See [Settings](features/beallitasok.md).
+- The language selector now offers all 41 languages, and the program offers the system language on first launch.
+- New: **Tools** ▸ **Configure Photo Viewer...**, with a **Use Color Management** option.
+- Import now suggests the destination folder set in Settings. See [Import](features/importalas.md).
 
-**Emberek és arcok**
+### People and faces
 
-- A jobb oldali **Emberek** panel arcképekkel mutatja a kijelölt kép
-  arcait, a névtelen arcot onnan is megnevezheted. Lásd
-  [Emberek](features/emberek.md).
-- Az **Eszközök ▸ Személyek kezelése…** megnyílik.
-- A **Kép ▸ Arcok alaphelyzetbe állítása** működik: a kijelölt képek arcait
-  törli, majd újra megkeresi őket.
-- Az arcfelismerő a programmal együtt települ, letöltés nélkül működik, és
-  a háttérben alapból fut. Tájképen nem jelöl téves arcot.
-- A személyalbum filmgombja és a **Létrehozás ▸ Mozgófilm** almenü arcos
-  tétele a Filmkészítőt nyitja.
-- Megszűnt a „database is locked” hiba: ha az adatbázis épp foglalt, a
-  program szól, és később magától újrapróbálja. Lásd [Gyakori
-  kérdések](faq.md).
+- The **People** panel on the right shows faces from the selected picture, and you can name an unknown face there. See [People](features/emberek.md).
+- **Tools** ▸ People Manager... now opens.
+- **Picture** ▸ **Reset Faces** now works: it removes faces from selected pictures and then searches for them again.
+- Face recognition is installed with the program, works without a download, and runs in the background by default. It no longer mistakes landscape features for faces.
+- The movie button in a People album and the face-based command under **Create** ▸ **Movie** open Movie Maker.
+- The “database is locked” error is gone. If the database is busy, the program tells you and retries on its own. See [Frequently asked questions](faq.md).
 
-**Könyvtár**
+### Library
 
-- A **Mappa tulajdonságai** ablakban a **Név** mezővel át is nevezheted a
-  mappát, és zenét választhatsz a mappa diavetítéséhez és filmjéhez. Lásd
-  [A könyvtár](features/konyvtar.md).
-- **Nézet ▸ Kis képek**: alapból csak a nagy képek látszanak, ahogy az
-  eredeti Picasában.
-- **Mappa ▸ Elrejtés** és **Megjelenítés**, valamint **Kép ▸
-  Megjelenítés** működik.
-- A bal hasáb helyi menüjében működik az **Indexképek megjelenítése a
-  könyvtárban** és a **Gyorsbillentyűk ▸ Asztal**.
-- A rácsból vagy a tálcáról kihúzott képek fájlként kerülnek más
-  programba.
-- Albumnézetben a **Mappa** menü törlése, áthelyezése és eltávolítása
-  szürke, így nem hathat véletlenül a korábban nézett mappára.
-- **Nézet ▸ Szerkesztési nézet** és **Kép ▸ Megjelenítés és szerkesztés**
-  (Ctrl+3) megnyitja a kijelölt képet a nézőben.
+- You can rename a folder in **Folder Properties** by changing its **Name**. You can also choose music for the folder's slideshow and movie. See [The Library](features/konyvtar.md).
+- **View** ▸ **Small Pictures** hides small pictures by default, as in the original Picasa.
+- **Folder** ▸ **Hide Folder** and **Unhide Folder**, as well as **Picture** ▸ **Unhide**, now work.
+- The left pane's context menu now has **Show Thumbnails in Library** and **Shortcuts** ▸ **Desktop**.
+- Pictures dragged from the grid or tray into another program are sent as files.
+- In Album view, delete, move, and remove commands in the **Folder** menu are disabled, so they cannot accidentally affect the folder you viewed earlier.
+- **View** ▸ **Edit View** and **Picture** ▸ **View and Edit** (Ctrl+3) open the selected picture in the viewer.
 
-**Nézegetés**
+### Viewing
 
-- Kettős nézetben a lapozás, a felirat, a törlés és a tükrözés a
-  kijelölt oldal képére hat. Lásd [Nézegetés](features/nezegetes.md).
-- Bekapcsolt egykattintásos kilépésnél állóképről is egy kattintással
-  visszajutsz a könyvtárba.
-- A diavetítés követi a törölt vagy átrendezett képet.
-- Videónál **tényleges méret** és **teljes képernyő** gomb van, a vágósáv
-  **Kezdőpont** / **Végpont** feliratot kap.
-- **Nézet ▸ Megjelenítési mód ▸ 16 bites (szemcsézett)** működik.
+- In side-by-side view, paging, captions, deleting, and mirroring apply to the selected side's picture. See [Viewing photos](features/nezegetes.md).
+- With single-click exit on, you can return to the library from a still picture with one click.
+- The slideshow follows a picture when it is deleted or reordered.
+- Videos now have **Display Photo at actual size** and **Play full screen** buttons, and the trimming bar says **Start Point** and **End Point**.
+- **View** ▸ **Display Mode** ▸ **16-bit (dithered)** now works.
 
-**Szerkesztő**
+### Editor
 
-- A **Kiegyenesítés** négyzethálót mutat, **ALKALMAZ** és **MÉGSE**
-  gombja van, és csak az Alkalmazra ment. Lásd [A
-  szerkesztő](features/szerkeszto.md).
-- **Nézet ▸ Szerkesztési vezérlők megjelenítése**: elrejti vagy mutatja a
-  bal panelt, a választás megmarad.
-- A színválasztó megjegyzi az öt legutóbbi színt.
-- Az automatikus vörösszem-javítás csak a felismert arcok szemén javít.
-- **Kép ▸ Csoportos szerkesztés ▸ Szöveg megjelenítése / elrejtése**
-  működik. Lásd [Csoportos szerkesztés](features/csoportos-szerkesztes.md).
-- Az effektek az eredeti Picasához még hűbben néznek ki.
+- **Straighten** now shows a grid and has **APPLY** and **CANCEL** buttons. Changes are saved only when you click Apply. See [The editor](features/szerkeszto.md).
+- **View** ▸ **Show Edit Controls** hides or shows the left panel, and the program remembers your choice.
+- The color picker remembers the five most recent colors.
+- Automatic redeye correction now works only on the eyes of recognized faces.
+- **Picture** ▸ **Batch Edit** ▸ **Show Text** now works. See [Batch editing](features/csoportos-szerkesztes.md).
+- Effects now look even closer to the original Picasa.
 
-**Feliratok, címkék, fájlok**
+### Captions, tags, and files
 
-- A **Szöveg beillesztése** rákérdez, mielőtt lecserélné egy kép meglévő
-  feliratát. Lásd [Csillagok, feliratok, címkék](features/csillag-felirat-cimke.md).
-- 30 képnél többre a program a címkézés előtt rákérdez.
-- A fájlmozgatás soha nem ír felül létező célfájlt; a kötegelt átnevezés
-  részleges hibája megnevezi az elkészült fájlokat. Lásd
-  [Fájlműveletek](features/fajlmuveletek.md).
-- A mentés, a visszaállítás és a mentés visszavonása frissíti a nézetet,
-  hiba esetén hibaablakot ad. Lásd [Mentés](features/mentes.md).
+- **Paste Text** asks before replacing an existing picture caption. See [Stars, captions, and tags](features/csillag-felirat-cimke.md).
+- Before tagging more than 30 pictures, the program asks for confirmation.
+- Moving files never overwrites an existing destination file. If batch renaming partly fails, the program names the files it did rename. See [File operations](features/fajlmuveletek.md).
+- Save, restore, and undoing a save refresh the view; errors now open an error window. See [Saving](features/mentes.md).
 
-**Nyomtatás és export**
+### Printing and export
 
-- Minőségellenőrzés: **Legjobb / Jó / Gyenge** minőség soronként, és a túl
-  kicsi képeknél eltávolítás, nyomtatás vagy méretváltás. Lásd
-  [Nyomtatás](features/nyomtatas.md).
-- A méretlista a rendszer területi beállítása szerint metrikus vagy
-  hüvelykes; új a 3 × 4, a 4 × 5 hüvelykes és a 15 × 20 cm-es méret.
-- Exportnál a **Maximum** minőség teljes színfelbontással ment, és az exportált
-  kép frissített adatokat és bélyegképet kap. Lásd
-  [Exportálás](features/exportalas.md).
+- Quality is shown beside each picture as Best, Good, or Bad. If a picture is too small, you can remove it, print it anyway, or choose another size. See [Printing](features/nyomtatas.md).
+- The size list now uses metric or inch units according to your system locale. New sizes include 3 × 4 and 4 × 5 inches, and 15 × 20 cm.
+- **Maximum** export quality saves full color resolution. Exported pictures now get updated metadata and a thumbnail. See [Export](features/exportalas.md).
 
-**Keresés és helyek**
+### Search and places
 
-- A keresőmező melletti panelen **Csak az arcokat ábrázoló fotók** és
-  **Csak a másodpéldányok mutatása** gomb van. Lásd [Keresés és
-  szűrés](features/kereses.md).
-- A Helyek panelen **Cím keresése** mező és térképtípus-választó van. Lásd
-  [Helyek és geocímkék](features/helyek.md).
+- The panel beside the search field now has **Show only photos with faces** and **Show duplicate files only** buttons. See [Search and filters](features/kereses.md).
+- The Places panel now has a **Search for an address:** field and a map type selector. See [Places and geotags](features/helyek.md).
 
-**Billentyűk**
+### Keyboard
 
-- Gépelés közben egyik gyorsbillentyű sem sül el; új a Ctrl+E és a
-  Ctrl+H. Lásd [Billentyűparancsok](features/billentyuk.md).
+- Keyboard shortcuts no longer fire while you are typing. Ctrl+E and Ctrl+H are new. See [Keyboard shortcuts](features/billentyuk.md).
 
 ## 2026-09-28
 
-**Új: Útlevélkép**
+### New: passport photos
 
-- Az **Eszközök ▸ Kísérleti ▸ Útlevélkép…** parancs megkeresi az arcot a
-  kijelölt képen, négyzetre vágja körülötte — fölé fejtérrel, alá
-  vállnyi ráhagyással —, és megnyitja vele a nyomtatási nézetet
-  **Útlevél** nyomatmérettel (2 × 2 hüvelyk). A kép maga **nem
-  változik**: a kivágás ideiglenes fájlba készül. Ha nincs arc a képen,
-  vagy egynél több van, a program szól. Lásd
-  [Útlevélkép](features/utlevelkep.md).
+- **Tools** ▸ **Experimental** ▸ **Passport photo...** finds the face in a selected picture and crops a square around it, leaving space above the head and room for the shoulders below. It opens the print view with the **Passport** print size (2 × 2 inches). The picture itself is not changed; the crop is made in a temporary file. The program tells you if there is no face or more than one face. See [Passport photos](features/utlevelkep.md).
 
-**Nyomtatás**
+### Printing
 
-- A **Nyomatméret** és az **Indexképek** mostantól **egyetlen lista**: a
-  külön **Elrendezés** választó megszűnt, mert az eredeti Picasában sem
-  volt ilyen. Az indexkép a lista utolsó tétele; ha kiválasztod,
-  megjelenik mellette az **Oszlopok** mező, és eltűnik a példányszám, a
-  kis előnézet és a képminőség két sora — indexképnél ezeknek nincs
-  értelme.
-- A lista magyar felületen **hat metrikus méretet** kínál (5 × 8, 9 × 13,
-  10 × 15, 13 × 18, 20 × 25 cm és a FullPage), angolon a hüvelykes
-  hatost. Eddig a hüvelykes lista ötös volt, és kimaradt belőle a teljes
-  oldal.
-- A párbeszéd **alapból a FullPage** méreten nyílik, mint az eredeti.
-- Az indexkép-mód **nem ragad meg**: bezárás után a következő Ctrl+P
-  megint méret szerinti nyomtatással nyílik. Lásd
-  [Nyomtatás](features/nyomtatas.md).
+- Print sizes and **Contact Sheet** are now in a single list. The separate layout selector has been removed because the original Picasa did not have one. Contact Sheet is the last item. When you choose it, a column-count field appears, and the number-of-copies, small preview, and two picture-quality rows disappear because they do not apply to contact sheets.
+- The list offers six metric sizes in the Hungarian interface (5 × 8, 9 × 13, 10 × 15, 13 × 18, and 20 × 25 cm, plus FullPage), or six inch sizes in English. The inch list used to have five sizes and was missing full page.
+- The dialog opens at **FullPage** by default, as in the original.
+- Contact Sheet mode is no longer sticky: after you close it, the next Ctrl+P opens size-based printing again. See [Printing](features/nyomtatas.md).
 
-**Néző: két kép egymás mellett**
+### Viewer: two pictures side by side
 
-- A **Két különböző kép megjelenítése** módba lépve **bal oldalon az
-  eddig látott kép** áll, jobb oldalon a **következő**, és a bal oldal a
-  kijelölt. Eddig ez fordítva volt.
-- A **kijelölt oldal** mostantól mindenben a kijelölt: a nagyítás, az
-  arckeretek, a szerkesztő eszközei és az alsó **kék információs sáv** is
-  az ő képéről szól. Fókuszt a szegmens mellett úgy is váltasz, hogy
-  **rákattintasz a másik képre**.
-- Ha egy nyitott eszközben (vágás, retusálás, szöveg, vörösszem) már
-  dolgoztál, a program **nem dobja el szó nélkül**: megjelenik a
-  **Szerkesztés jóváhagyása** kérdés — *Módosítások alkalmazása* vagy
-  *Módosítások elvetése* —, és „Ne kérdezzen újból" pipával elnémítható.
-  A kérdés a kettős nézetbe lépéskor és fókuszváltáskor is előjön;
-  fókuszváltásnál **Mégse** is van.
-- A finomhangoló csúszkáinak **élő előnézete álló képnél is látszik**, és
-  kettős nézetben a **fókuszban lévő félre** rajzol.
-- Az **1:1 nagyítás elforgatott képnél** is pontos.
-- A kettős nézet gombsora és a **Kijelölve** jelvénye, a nagyító-csúszka
-  vastagsága és fogantyúja, a felső eszköztár és az alsó sáv az eredeti
-  Picasa rajza szerint áll; a rács görgetősávja a jobb szélre került.
-  Lásd [Nézegetés](features/nezegetes.md).
+- In side-by-side mode, **Show two different pictures** now puts the picture you were viewing on the left and the next picture on the right. The left picture is selected. This used to be reversed.
+- The selected side is now used throughout: zoom, face frames, editor tools, and the blue information strip at the bottom all belong to the selected picture. You can switch focus by clicking the other picture beside the segment control.
+- If you have started work in an open tool (Crop, Retouch, Text, or Redeye), the program no longer discards it silently. A **Confirm Edit** prompt asks whether to apply or discard changes; you can silence it with “Don't ask me again.” The prompt also appears when entering side-by-side mode or switching focus. When switching focus, there is a **Cancel** option too.
+- The live preview on the fine-tuning sliders now appears for portrait pictures too, and in side-by-side mode it is drawn on the focused side.
+- 1:1 zoom is now accurate for rotated pictures too.
+- The side-by-side buttons and **Selected** marker, zoom slider thickness and handle, top toolbar, and bottom bar now match the original Picasa design. The grid scrollbar has moved to the right edge. See [Viewing photos](features/nezegetes.md).
 
-**Képek biztonsági mentése**
+### Backing up pictures
 
-- Amíg a mentés-panel nyitva van, **az egész könyvtár** csak a még el nem
-  mentett tartalmat mutatja: a **bal hasáb** a mentetlen mappákra szűkül
-  (a fanézeten a szülőmappáikkal együtt, kinyitva), a **képrács** pedig a
-  mentetlen fájlokra. Eddig ehhez egy külön mappasáv jelent meg a panel
-  fölött. A panel bezárása után minden visszaáll, a görgetési helyzet is.
-- A mentés **terve háttérszálon** készül: amíg a program megszámolja, mi
-  menne át, **az ablak nem fagy le**. A **Megszakítás** ilyenkor is hat:
-  a másolás nem indul el.
-- A mentést indító gomb felirata **Biztonsági mentés**, készlet nélkül
-  **Írás**; a futó másolást a **Megszakítás** gomb állítja le.
-- Windowson megbízhatóvá lett a mentetlen mappák felismerése: a
-  meghajtóbetű eltérő írásmódja (`C:` vagy `c:`) már nem téveszti meg a
-  programot. Lásd [Képek biztonsági
-  mentése](features/biztonsagi-mentes.md).
+- While the backup panel is open, the whole library shows only content that has not been backed up yet. The left pane is narrowed to folders that still have unbacked files (and their expanded parent folders in Tree View), while the grid shows only those files. A separate folder strip used to appear above the panel. Closing the panel restores everything, including the scroll position.
+- The backup plan is prepared in a background thread, so the window no longer freezes while the program counts what will be copied. **Cancel** still works during this step; copying does not start.
+- The button that starts a backup is called **Backup**, or **Burn** when there is no set. **Cancel** stops a copy already in progress.
+- On Windows, detection of folders with unbacked files is now reliable. A different capitalization of a drive letter (C: or c:) no longer confuses the program. See [Backing up pictures](features/biztonsagi-mentes.md).
 
-**Emberek**
+### People
 
-- A **mellőzés** mostantól a kép melletti `.picasa.ini` fájlba is
-  bekerül, ugyanazzal a jelöléssel, amit az eredeti Picasa használ. Így a
-  **Mellőzött emberek** albumban megjelennek azok az arcok is, amiket
-  korábban az eredeti Picasában mellőztél, és amit itt mellőzöl, azt a
-  Picasa is mellőzöttnek látja. Lásd [Emberek és
-  arcok](features/emberek.md).
+- Ignoring a face is now also written to the picture's <code>.picasa.ini</code>, with the same marker as the original Picasa. The **Ignored people** album now includes faces you ignored in Picasa, and Picasa sees faces you ignore here as ignored too. See [People and faces](features/emberek.md).
 
-**Törlés és eltávolítás**
+### Deleting and removing
 
-- Az **Eltávolítás az albumból** mostantól **rákérdez** (*Elemek
-  eltávolítása*), és a kérdés a **Beállítások ▸ Általános** lapon
-  kikapcsolható — a kapcsoló eddig szürke volt.
-- A **Törlés lemezről** kérdése megmondja, hova kerül a fájl: a Kukába,
-  vagy — ha oda nem tehető, például hálózati megosztáson — **véglegesen**.
-  Ez utóbbinál a kérdés ki is mondja, hogy a művelet nem vonható vissza.
-  Lásd [Fájlműveletek](features/fajlmuveletek.md).
+- **Remove from Album** now asks for confirmation (**Remove Items**). You can turn this off on **Settings** ▸ **General**; the option used to be disabled.
+- The **Delete from Disk** prompt now says where the file will go: the Trash, or permanently if it cannot be moved there, for example on a network share. In the latter case, it also says that the action cannot be undone. See [File operations](features/fajlmuveletek.md).
 
-**Beállítások**
+### Settings
 
-- Keskeny ablakban a nyolc **fül** nem szorul össze olvashatatlanra: a
-  fülsor vízszintesen görgethető, a szélein **‹** és **›** nyíllal. A
-  hosszú magyar jelölő-feliratok pedig tördelődnek, nem tolják ki a
-  lapot. Lásd [Beállítások](features/beallitasok.md).
+- The eight tabs no longer squeeze together until their labels are unreadable in a narrow window. The tab bar scrolls horizontally with `‹` and `›` arrows at its edges. Long Hungarian check-box labels now wrap instead of pushing the page wider. See [Settings](features/beallitasok.md).
 
-**Effektek: az eredetihez illeszkedő színek és geometria**
+### Effects: colors and geometry now match the original
 
-Ezek az effektek most olyan képet adnak, amilyet az eredeti Picasa adott.
-Ugyanaz a beállítás tehát másképp nézhet ki, mint a korábbi
-PicasaPy-változatokban:
+The following effects now produce the same picture as the original Picasa. The same settings can therefore look different from earlier PicasaPy versions:
 
-- **Filmszemcse** — a szemcse rögzített mintázatú (ugyanaz a beállítás
-  mindig ugyanazt a képet adja), és a keverése az eredetit követi;
-- **Éjjellátó**, **Holga-szerű**, **Kinemaszkóp**, **60-as évek** — a
-  zajrétegük az eredeti véletlenszám-sorozatát használja, és a bennük
-  futó automatikus kontraszt-igazítás a képnek csak egy **ritkított
-  pontmintáját** nézi, ahogy az eredeti. Emiatt egy-egy vékony sötét
-  vagy világos részlet már nem húzza el az egész kép tónusát. Ugyanez a
-  kontraszt-igazítás áll a **Ceruzarajz** mögött is;
-- **Felpörgetés**, **Lomo-szerű**, **Áttűnés** — a fényerő a kontraszt
-  **előtt** adódik a képhez, mint az eredetiben;
-- **Orton-szerű** — a fényerő-csúszka a leírásnak megfelelő, kisebb
-  lépéssel mozdít;
-- **Szegély** — a sarka koncentrikus ívekből áll, a feliratsáv magassága
-  pedig az eredeti számításmódját követi;
-- **Polaroid** — az árnyék eltolása, a körülötte lévő margó és a forgatás
-  az eredeti szerint;
-- **Képpontnagyítás** és **Fókusznagyítás** — a kockákra bontás az
-  eredeti Picasa kicsinyítő eljárásával készül, ezért a kockák széle és
-  színe is az eredetit követi.
+- **Film Grain** now uses a fixed pattern, so the same settings always produce the same picture, and its blending matches the original.
+- **Night Vision**, **Holga-ish**, **Cinemascope**, and **1960s** now use the original random sequence for their noise layers. Their automatic contrast adjustment samples only a sparse set of pixels, as the original did. A thin dark or light detail therefore no longer shifts the tone of the whole picture. **Pencil Sketch** uses this contrast adjustment too.
+- **Boost**, **Lomo-ish**, and **Cross Process** now apply brightness before contrast, as the original did.
+- The **Orton-ish** brightness slider now moves in smaller steps, as its description says.
+- **Border** now uses concentric curves at the corners, and the caption strip height follows the original calculation.
+- **Polaroid** now uses the original shadow offset, surrounding margin, and rotation.
+- **Pixelate** and **Focal Zoom** now break the picture into blocks using the original Picasa downsampling method, so the block edges and colors match too.
 
-Emellett az arcokat leíró `.picasa.ini` sorok mostantól pontosan olyan
-alakúak, amilyeneket az eredeti Picasa ír — egy fölösleges pontosvessző
-sem marad a végükön.
+Face-data lines written to <code>.picasa.ini</code> now also match the original Picasa exactly, with no extra semicolon at the end.
 
 ## 2026-09-27
 
-**Nyomtatás**
+### Printing
 
-- A **nyomatméret** mostantól valóban nyomatméret: a program ekkora
-  helyeket rak a papírra **rácsban**, és ha a lapon elfér több, akkor
-  többet tesz rá — egy A4-esre például két 10×15 cm-es képet is.
-  Ami nem fér el, az a következő lapra kerül. Eddig minden képnek külön
-  lapot adott. Az előnézet a valódi lapot mutatja, és több lapnál
-  lapozható, tehát előre látod, hány lapot fogsz elhasználni.
-- **Automatikus** tájolásnál a papír álló marad, és a program a nyomatot
-  fordítja el, ha úgy kevesebb lap kell. Eddig a papírt forgatta el.
-- A képminőség két sorát az eredeti Picasa szövegével írja ki, és ha a
-  beállításokból nem jön ki érvényes nyomtatás, a hibát is **magyarul**
-  mondja meg. Lásd [Nyomtatás](features/nyomtatas.md).
+- The print-size list now works as expected: the program places pictures in a grid on the paper, and fits as many as possible. For example, an A4 page can hold two 10 × 15 cm pictures. Pictures that do not fit move to the next page. Previously, each picture got its own page. The preview shows the actual page and can be paged through when there are several, so you can see how many sheets will be used.
+- With **Auto** orientation, the paper stays in portrait orientation. The program rotates the print if that uses fewer pages. Previously, it rotated the paper.
+- The two picture-quality rows use the original Picasa wording. If the settings do not result in valid printing, the error is now explained in Hungarian. See [Printing](features/nyomtatas.md).
 
-**Képek biztonsági mentése**
+### Backing up pictures
 
-- A mentés **nem külön ablakban**, hanem a **könyvtár alján kicsúszó
-  panelen** dolgozik — ugyanott, ahol az Ajándék CD. A két panel közül
-  egyszerre csak az egyik lehet nyitva.
-- Új lépés: **melyik mappa menjen át**. A panel fölött megjelennek azok a
-  mappák, amelyekből még nem mentettél el mindent, mindegyik előtt egy
-  pipával. Alapból egy sincs bepipálva, és amíg nincs, a mentés nem
-  indul; az **Az összes kijelölése** gombbal egy kattintással
-  megjelölöd mindet. A lista a háttérben készül el, addig
-  **Számítás…** áll a helyén.
-- A mentést indító gomb neve **Lemezre írás** (ez indítja a mappába
-  másolást is), és a záró üzenet mindig **A mentés elkészült**.
-- A **Készlet törlése** kérdésében ott van a **készlet neve**. Az
-  egyetlen készletet — ahogy az eredetiben — nem lehet törölni, csak
-  módosítani. Lásd [Képek biztonsági
-  mentése](features/biztonsagi-mentes.md).
+- Backups now run in a panel that slides out from the bottom of the library instead of a separate window, in the same place as Gift CD. Only one of these panels can be open at a time.
+- New step: choose which folders to back up. Folders with files that have not been backed up appear above the panel, each with a check box. None is selected by default, so the backup does not start until you choose folders. Use **Select All Pictures** to select them with one click. The list is prepared in the background; Calculating... appears while it is being built.
+- The button that starts a backup is now **Burn Disc**; it also starts a copy to a folder. The final message is always **Backup Complete**.
+- The **Delete Set** prompt now includes the set's name. As in the original, you cannot delete the only set; you can only change it. See [Backing up pictures](features/biztonsagi-mentes.md).
 
-**Néző: ugyanaz a kép kétszer**
+### Viewer: the same picture twice
 
-- A kettős nézet „ugyanaz a kép kétszer" módja **két önálló
-  szerkesztés** lett: mindkét oldal a kép mostani állapotával indul, és
-  **külön-külön szerkesztheted** őket — két változatot próbálhatsz ki
-  egymás mellett. Eddig a bal oldal a szerkesztés előtti képet mutatta,
-  és csak a jobb oldalt lehetett alakítani.
-- Kilépéskor a program megkérdezi, melyik változatot tartsa meg
-  (**Bal**/**Jobb**, illetve **Fent**/**Lent**), és a **Mégse** nem dob
-  el semmit. A kérdés minden kilépési úton előjön: módváltás, lapozás, a
-  néző bezárása, a program bezárása — így egyik oldal munkája sem veszik
-  el némán.
-- **Fókuszváltásnál a félbehagyott festés az oldalánál marad.** Ha
-  ecsettel ráfestettél egy effektet, és átváltasz a másik oldalra, a
-  festés ott marad, ahol hagytad. Lásd
-  [Nézegetés](features/nezegetes.md).
+- The “show the same picture twice” mode in side-by-side view now gives you two independent edits. Both sides start from the picture's current state, and you can edit them separately to compare two versions. Previously, the left side showed the unedited picture and only the right side could be changed.
+- When you exit, the program asks which version to keep (**Left** or **Right**, or **Top** or **Bottom**). **Cancel** does not discard anything. The question appears on every way out: changing modes, paging, closing the viewer, or exiting the program. Neither side's work is silently lost.
+- An unfinished brush stroke stays with its side when you switch focus. If you have painted an effect with a brush and switch to the other side, the stroke remains where you left it. See [Viewing photos](features/nezegetes.md).
 
-**Emberek**
+### People
 
-- Egy személy albumának fejlécében új váltópár: a csempék vagy **az arcra
-  közelítve**, vagy **a teljes képet** mutatják. Kis arcnál a program az
-  eredeti fájlból olvassa ki a kivágást, hogy ne legyen elmosódott.
-- Az **Emberek panel** egy fejlécet és egy listát mutat, ahogy az
-  eredetiben: a kijelölt képek megnevezett embereit. A korábbi külön
-  „Szintén ezeken a fotókon:" szakasz megszűnt, a fejléc szövege pedig
-  ahhoz igazodik, hol állsz. Lásd [Emberek és
-  arcok](features/emberek.md).
+- A new pair of controls in a person's album header switches between tiles zoomed in on the face and the whole picture. For a small face, the crop is read from the original file to keep it sharp.
+- The **People** panel now has one header and one list, as in the original: the named people in the selected pictures. The separate “Also in these photos:” section is gone, and the header text changes to match the current view. See [People and faces](features/emberek.md).
 
-**Szerkesztő**
+### Editor
 
-- A **Képpontnövelés** (a Képpontnagyítás Shift-párja) végre **saját
-  csúszkapanelt nyit**: **Hatás**, **Sugár**, **Élkeménység**,
-  **Fokozat** és egy **Megfordítás** jelölő, a korong pedig a képen
-  húzható. Eddig csak a program alapértékeivel került a képre.
-- Öt olyan csúszka, aminek a felső vége a képmérethez igazodik (a
-  Képpontnövelés **Sugár**, a Fókusznagyítás **Fókuszméret**, a
-  Kerekített élek és a Szegély **Sarok sugara**, a Szegély **Képfelirat
-  magassága**), a `.picasa.ini`-be mostantól a tartomány **százalékát**
-  írja, ahogy az eredeti Picasa. Ettől az eredetiben készült
-  szerkesztések helyesen jelennek meg — viszont ha ezeket a csúszkákat
-  egy **korábbi PicasaPy-változatban** állítottad be, az a néhány kép
-  másképp nézhet ki; húzd meg újra a csúszkát. Lásd
-  [Effektek listája](features/effektek.md).
+- **Focal Pixelate**, the Shift counterpart to Pixelate, now opens its own slider panel with **Strength**, **Radius**, **Edge Hardness**, and **Fade**, plus an Invert check box. You can drag the circle on the picture. Previously, it used only the program defaults.
+- Five sliders whose maximum depends on picture size - Focal Pixelate's **Radius**, Focal Zoom's **Focal Size**, the **Corner Radius** for Rounded Edges and Border, and Border's **Caption Height** - are now stored in <code>.picasa.ini</code> as a percentage of their range, as in the original Picasa. This makes edits from the original display correctly. If you set these sliders in an earlier version of PicasaPy, those pictures may look different; adjust the sliders again. See [Effects](features/effektek.md).
 
-**Effektek az eredetihez igazítva**
+### Effects matched to the original
 
-Ezeknél a kép látványa változik. A képeidhez korábban felvett beállítások
-érintetlenek — csak az kerül másképp a képre, amit a program kirajzol
-belőlük.
+The settings you already saved for these effects are unchanged; only the way they are rendered changes.
 
-- Az **Árnyalás**, az **Áttűnés** és a **Neon** színezése az eredeti
-  Picasa módszerét követi: a program máshogy számol szürkét, és a színt
-  egy saját táblából veszi. Telített kék és sárga területeken a
-  különbség jól látszik.
+- **Tint**, **Cross Process**, and **Neon** now color pictures using the original Picasa method. The program calculates gray differently and uses a custom lookup table, so saturated blue and yellow areas show a clear difference.
 
-**Nyelvválasztás**
+### Language selection
 
-- A **Nyelv** választó (és az **Eszközök ▸ Nyelv** menü) az eredeti
-  Picasa szerint működik: a lista az **Alapértelmezett
-  rendszerbeállítás** tétellel kezdődik, a nyelvek a **saját nyelvükön**
-  állnak (**English (US)**, **Magyar**), és a program **rákérdez** a
-  váltásra. A változás **a következő indításnál** lép életbe — futás
-  közben a felület nem vált nyelvet. Lásd
-  [Beállítások](features/beallitasok.md).
+- The **Language** selector and **Tools** ▸ **Language** menu now work like the original Picasa. The list starts with **System Default**, and languages appear in their own languages, such as English (US) and Magyar. The program asks before switching. The change takes effect the next time you start it; the running interface does not change language. See [Settings](features/beallitasok.md).
 
-**Képadatok**
+### Picture details
 
-- A **Tulajdonságok** panel **Objektív** sora először a képbe írt
-  **XMP-adatot** olvassa; ott szokta hagyni a nevet a legtöbb
-  szerkesztőprogram. Csak ha ott nincs, jön a fényképezőgép
-  azonosítójának feloldása.
-- A **Tömörítés** sor 4 helyett **36 formátumot** ismer fel — a nyers
-  (RAW) formátumok tömörítését is —, és ha a kód ismeretlen, a számot
-  írja ki. A **Fehéregyensúly** sor ugyanígy: eddig eltűnt, ha a
-  fényképezőgép szokatlan kódot írt bele.
-- A panel néhány értéke (**Tájolás**, **Exponálási program**) magyar
-  felületen is angolul állt — például „Normal" a „Normál" helyett. Ez
-  rendbe jött, ahogy az infósáv és a kor-szűrő felirata is. Lásd [A
-  könyvtár](features/konyvtar.md).
+- The **Lens** row in the **Properties** panel now checks XMP data written to the picture first. Most editing programs store the lens name there. The camera identifier is resolved only if no name is present in the XMP data.
+- The **Compression** row now recognizes 36 formats instead of four, including compression types for raw files. It shows the number for an unknown code. **White balance** works the same way; previously the row disappeared when the camera stored an unusual code.
+- Some **Properties** values, such as **Orientation** and **Exposure Program**, appeared in English in the Hungarian interface - for example, “Normal” instead of “Normál.” This is fixed, as are the information strip and age filter labels. See [The Library](features/konyvtar.md).
 
-**Feliratok és üzenetek**
+### Captions and messages
 
-- Huszonöt megerősítő és figyelmeztető üzenet az eredeti Picasa **saját
-  szövegét** mondja. Ahol ez a súgót is érinti: a mentés utáni gomb neve
-  **Mentés visszavonása** (eddig „Utolsó mentés visszavonása"); a
-  szerkesztések eldobása előtti kérdés a képet **név szerint** említi, ha
-  vörösszem-javítás van rajta; a nem betölthető fájlokról szóló kérdés
-  **felsorolja a fájlneveket**; a kollázs-csere kérdése elmondja, hogy a
-  kollázsok a **Kollázsok** albumba mentődnek.
-- A **Beállítások** ablak 39 felirata szintén a hivatalos szövegre
-  cserélődött, és a **Mappakezelő** jobb oldalán az eredeti útmutató
-  mondat áll. Lásd [Mentés](features/mentes.md) és
-  [Mappakezelő](features/mappakezelo.md).
+- Twenty-five confirmation and warning messages now use the original Picasa wording. Changes that affect the help include: after saving, the button is **Undo Save** (formerly “Undo Last Save”); the prompt before discarding edits names the picture if redeye correction was applied; the prompt for files that cannot be loaded lists their filenames; and the collage replacement prompt explains that collages are saved in the Collages album.
+- Thirty-nine labels in **Settings** now use the official wording too. The right side of **Folder Manager** also has its original instructions. See [Saving](features/mentes.md) and [Folder Manager](features/mappakezelo.md).
 
-**Apróságok**
+### Other
 
-- A **Nyomtatás**, a **Mappakezelő**, a **Beállítások**, az
-  **Importálás forrásból** és az **Exportálás weboldalként** ablakban a
-  **Shift+F1** a párbeszéd saját fejezetét nyitja meg, az **F1** a
-  tartalomjegyzéket — a súgó a párbeszéd előtt, külön ablakban jelenik
-  meg. Lásd [A beépített súgó](features/sugo.md).
-- A **Névtelenek** album fejléce alatt az eredeti útmutató szövegei
-  állnak, és a csoportosítás számolása alatt a „kérjük, várjon" sor.
-- A „Továbbiak" gyűjtősáv üzenete és gombjai a sáv **közepén** állnak,
-  nem a jobb szélére tapadva.
+- In **Print**, **Folder Manager**, **Settings**, **Import from Source**, and Export as HTML Page windows, Shift+F1 opens the relevant help chapter; F1 opens the table of contents. Help appears in a separate window in front of the dialog. See [Built-in help](features/sugo.md).
+- The **Unnamed** album now shows the original instructions under its header, including a “please wait” message while grouping is being calculated.
+- The message and buttons in the “Get more” collection bar are now centered rather than aligned to the right edge.
 
 ## 2026-09-26
 
-**Ajándék CD**
+### Gift CD
 
-- Megvan a **Létrehozás ▸ Ajándék CD készítése…** menüpont. A képtálcára
-  összegyűjtött képekből egyetlen lemezkép-fájlt készít: adsz neki nevet
-  (legfeljebb 16 karakter) és képméretet, a program pedig a
-  szerkesztéseiddel együtt beteszi a képeket egy **Képek** nevű mappába a
-  lemezen. A filmek változatlanul kerülnek rá. **Lemezt nem ír** — a kész
-  `.iso`-t bármelyik lemezíró programmal égetheted ki, vagy egyszerűen
-  felcsatolhatod. A végén a **CD kész** ablak **CD megjelenítése** gombja
-  megnyitja a fájl helyét. Lásd [Ajándék CD](features/ajandek-cd.md).
+- **Create** ▸ Create a Gift CD... is now available. It makes one disc image from the pictures collected in the Picture Tray. Choose a name (up to 16 characters) and picture size; the program puts the pictures, including their edits, in a folder called <code>Pictures</code> on the disc. Movies are copied unchanged. It does not burn a disc; you can burn the finished <code>.iso</code> with any disc-burning program or mount it. The **CD Done** window has a **Show CD** button that opens the file's location. See [Gift CD](features/ajandek-cd.md).
 
-**Biztonsági mentés**
+### Backup
 
-- Az **Új készlet…** párbeszédben megjelent a **Mentés típusa**:
-  **Lemezről lemezre mentés** (a képek mappába másolódnak) vagy **Mentés
-  CD-re vagy DVD-re** (lemezkép-fájlok készülnek). Korábban ezt a Mentés
-  gomb melletti választó döntötte el; mostantól a készlethez tartozik,
-  tehát nem kell minden futásnál újra beállítani. A CD/DVD-típusnál a
-  program adja a lemezképek helyét (a Képek mappádban a *Picasa
-  biztonsági másolat ▸ ISO-k* alatt).
-- **A Mentés gomb újra elindítja a mentést.** Egy ideig egyáltalán nem
-  történt semmi, ha rákattintottál. Lásd [Képek biztonsági
-  mentése](features/biztonsagi-mentes.md).
-- A célmappát választó gomb felirata **Kiválasztás…** (a hivatalos
-  szöveg).
+- **New Set...** now lets you choose a backup format: **CD or DVD backup** creates disc image files, while the other type copies pictures into a folder. The choice is saved with the set, so you do not have to select it every time. For a CD/DVD backup, the program sets the destination for the disc images to <code>Pictures/Picasa Backup/ISO</code>.
+- The **Backup** button starts the backup again. For a while, clicking it did nothing at all. See [Backing up pictures](features/biztonsagi-mentes.md).
+- The button for choosing the destination folder is now called **Choose...**, the official wording.
 
-**Effektek az eredetihez igazítva**
+### Effects matched to the original
 
-Ezeknél a kép látványa változik. A képeidhez korábban felvett beállítások
-érintetlenek — csak az kerül másképp a képre, amit a program kirajzol
-belőlük.
+The settings you already saved for these effects are unchanged; only the way they are rendered changes.
 
-- A **Lágyítás**, az **Orton-szerű**, a **Ceruzarajz**, a
-  **Holga-szerű**, a **Lomo-szerű** és az **Infravörös film**
-  elmosása mostantól ugyanaz az elmosás, amit az eredeti Picasa használt.
-  A hatás szemmel is más lehet, főleg a kép kontúrjain.
-- A **Lágyítás** nulla erősségnél **nem változtat a képen**. Eddig
-  minden képpontot egy hajszállal sötétített, pedig lágyítania sem
-  kellett volna.
-- Ahol egy effekt két képet **egymásra kever** (például a Lágyítás vagy a
-  Képpontnagyítás), ott a számolás az eredeti Picasa képletét követi, így
-  a végeredmény egy-két árnyalatnyival máshol áll — pontosan ott, ahol az
-  eredetiben.
+- **Soft Focus**, **Orton-ish**, **Pencil Sketch**, **Holga-ish**, **Lomo-ish**, and **Infrared Film** now use the same blur as the original Picasa. The result can look different, especially around the edges of the picture.
+- **Soft Focus** no longer changes the picture at zero strength. It used to darken every pixel slightly even though no blur was needed.
+- Where an effect blends two pictures together, such as Soft Focus or Pixelate, the calculation now follows the original Picasa formula. The result can differ by a shade or two, exactly as it did in the original.
 
-**Gyorsabb lett**
+### Faster
 
-- Az **Áttűnés** előnézete a háttérben készül el, ezért az ablak nem
-  akad meg, amíg számol. Lásd [A szerkesztő](features/szerkeszto.md).
+- The **Cross Process** preview is now prepared in the background, so the window does not freeze while it calculates. See [The editor](features/szerkeszto.md).
 
-**Tulajdonságok**
+### Properties
 
-- A **Tulajdonságok** panel **Objektív** sora **Nikon-gépek képein** is a
-  valódi objektívnevet mutatja, nem csak az azonosítót — ahogy eddig a
-  Canonoknál. Ha az objektív nem szerepel a listában, a gyújtótávolságból
-  és a rekeszből összeállított név áll ott (például `18-55mm f/3.5-5.6`).
-  Lásd [A könyvtár](features/konyvtar.md).
+- The **Lens** row in **Properties** now shows the real lens name for pictures from Nikon cameras too, not just the identifier, as it already did for Canon. If a lens is not in the list, the row shows a name built from its focal length and aperture, for example, 18-55mm f/3.5-5.6. See [The Library](features/konyvtar.md).
 
-**Menük és feliratok**
+### Menus and labels
 
-- A **szürke menütétel most már valóban szürkén látszik** akkor is, ha
-  csak épp nem használható (mondjuk kijelölés nélkül). Eddig ugyanolyan
-  feketén állt, mint az élő tételek, és nem volt látható, hogy nem fog
-  reagálni.
-- Több felirat az eredeti Picasa hivatalos szövegére cserélődött. Ahol ez
-  a súgót is érinti: a diavetítés vezérlősávján a diaidő felirata
-  **Megjelenítési idő**, és a szám mellett kiírva áll a „másodperc"; a
-  Címkék panel beíró mezője az **„Írjon be egy hozzáadandó címkét:"**
-  szöveget mutatja; az importálás célmappa-választása a **Mappa nevének
-  megadása**, a **Készítés dátuma** és a mai dátum közül választ.
-- Az arc kézi felvételekor a képernyőn megjelenő útmutató most azt is
-  kimondja, hogy a nevet **Enterrel** vagy a felajánlott névre kattintva
-  kell lezárni. A vörösszem-javítás sikerüzenete szintén bővebb: elmondja,
-  hogy a keretbe kattintva visszavonható a változás, és hogy a kimaradt
-  vörös szemeket kézzel is bejelölheted.
+- Disabled menu commands now actually look gray, even when they are unavailable only because nothing is selected. Previously they looked black like active commands, so it was not clear that they would not respond.
+- More labels now use the official Picasa wording. Changes that affect the help include: the slideshow bar says **Display Time** and shows “seconds” beside the number; the entry field in the Tags panel says “Enter a tag to add:”; and import destination selection offers **Enter Folder Title**, Date Created, and today's date.
+- When adding a face manually, the on-screen instructions now say to finish by pressing Enter or clicking a suggested name. The redeye success message now explains that you can undo a change by clicking its box and select missed red eyes manually.
 
 ## 2026-09-25
 
-**Emberek**
+### People
 
-- Egy személy albumában a javaslatokat mostantól **egyenként is
-  eldöntheted**: jelöld ki a rácsban azokat a képeket, amelyekről dönteni
-  akarsz, és a jóváhagyó gomb **Jóváhagyás**-ra vált — innentől csak a
-  kijelölt képek javaslataira hat. Ugyanez áll az **Eltávolítás**-ra.
-  Kijelölés nélkül mindkettő az összes javaslatot kezeli, mint eddig. Lásd
-  [Emberek és arcok](features/emberek.md).
+- You can now decide which suggestions to accept in a person's album one by one. Select pictures in the grid; the accept button changes to **Confirm** and applies only to suggestions for selected pictures. **Remove** works the same way. With nothing selected, both commands still apply to all suggestions. See [People and faces](features/emberek.md).
 
-**Effektek az eredetihez igazítva**
+### Effects matched to the original
 
-Ezeknél a kép látványa változik. A képeidhez korábban felvett beállítások
-érintetlenek — csak az kerül másképp a képre, amit a program kirajzol
-belőlük.
+The settings you already saved for these effects are unchanged; only the way they are rendered changes.
 
-- **Poszterizálás**: a program nem előre megszabott színekre vált, hanem
-  **a képen található színek közül** választ néhányat, és azokra cseréli a
-  képpontokat. Ezért ugyanaz a beállítás más képen más színeket ad. A
-  színfoltok széle is lágyabb, ahogy az eredetiben.
-- **Képregény**: a hatás felépítése az eredetit követi, ezért a kontúrok és
-  a rácspontok máshogy ülnek a képen.
-- **Árnyékvetés**: az árnyék átlátszósága egy hajszállal eltért az
-  eredetitől, ez rendbe jött. A képen alig észrevehető.
-- Ha egy régi képed szerkesztésében olyan **simítás** van, amihez a
-  felületen nincs gomb — mert még a régi Picasából maradt ott —, a program
-  mostantól úgy rajzolja ki, ahogy az eredeti.
+- **Posterize** now chooses a few colors from the picture itself instead of replacing pixels with a fixed set of colors. The same setting can therefore produce different colors in different pictures. Edges between color patches are softer, as in the original.
+- **Comicize** now follows the original effect, so the contours and halftone dots fall in different places.
+- **Drop Shadow** transparency now matches the original. The difference in the picture is small.
+- The program now renders smoothing left in an old picture's edits as the original did, even if there is no button for it in the current interface.
 
-**Gyorsabb lett**
+### Faster
 
-- Az **Automatikus kontraszt**, a **Színhőmérséklet**, a **Jó napom van** és
-  a **Melegítés** érezhetően hamarabb végez: a kép szinte azonnal követi a
-  csúszkát, illetve a kattintást. A kép ugyanaz marad, csak előbb készül el.
+- **Auto Contrast**, **Color Temperature**, **I'm Feeling Lucky**, and **Warmify** now finish much sooner. The picture follows the slider or click almost immediately. The result is the same; it is just ready sooner.
 
-**Apróságok**
+### Other
 
-- A néző **Vissza a könyvtárhoz** gombja eddig súgó nélkül állt; most
-  elárulja, mit tesz.
-- Három további buboréksúgó — a nagyítón, a mappanézet-beállítások
-  gombján és a „Továbbiak” művelet megszakító gombján — az eredeti Picasa
-  saját szövegét mondja.
+- **Back to Library** in the viewer now has a tooltip that explains what it does.
+- Three more tooltips - the magnifier, the folder-view settings button, and the cancel button for “Get more” - now use the original Picasa wording.
 
 ## 2026-09-24
 
-**Rejtett mappák**
+### Hidden folders
 
-- A **Rejtett mappák** jelszavát mostantól **be lehet állítani a felületről**:
-  a bal hasáb **Rejtett mappák** fejlécén jobb gombbal kattintva a **Jelszó
-  megadása/módosítása…** pont él. Eddig a jelszó-kapu megvolt a programban,
-  de nem vezetett hozzá út. Lásd [A könyvtár](features/konyvtar.md).
+- You can now set the Hidden Folders password in the interface: right-click the Hidden Folders header in the left pane and choose **Set/Change Password...**. The password lock existed before, but there was no way to open it. See [The Library](features/konyvtar.md).
 
-**Szerkesztő**
+### Editor
 
-- Ha ecsettel **ráfested** valamelyik festhető effektet a képre
-  (Felpörgetés, Képpontnagyítás, Lágyítás, Árnyalás), a **mentett fájlban**
-  mostantól tényleg csak ott lesz a hatás, ahová festetted — elforgatott és
-  tükrözött képen is. Eddig a mentett kép az effektet az egész képen kapta
-  meg. (Az exportálás és a rácsbeli bélyegkép egyelőre továbbra is az egész
-  képre mutatja.)
-- A **Képpontnagyítás** **Keverési mód** csúszkája mostantól tényleg hat a
-  képre: eddig el lehetett húzni, de a kimenet nem változott tőle.
+- When you paint a paintable effect onto a picture with a brush (Boost, Pixelate, Soft Focus, or Tint), the saved file now shows the effect only where you painted it, including on rotated and mirrored pictures. Previously, the saved picture showed the effect across the whole image. (Export and the grid thumbnail still show it across the whole picture for now.)
+- The **Pixelate** **Blend Mode** slider now changes the result. Previously, you could move it but the output did not change.
 
-**Effektek az eredetihez igazítva**
+### Effects matched to the original
 
-Ezeknél a kép látványa változik. A képeidhez korábban felvett beállítások
-érintetlenek — csak az kerül másképp a képre, amit a program kirajzol
-belőlük.
+The settings you already saved for these effects are unchanged; only the way they are rendered changes.
 
-- **Polaroid**: a kerete **fehér**, ahogy az eredetiben. A **Külső szín**
-  ezentúl a megdöntött kép mögötti hátteret festi, nem a keretet. A
-  **Forgatás** csúszka pozitív értékénél a kép az óramutató járása szerint
-  dől — eddig az ellenkező irányba.
-- **Infravörös film**: a zöld ragyogás másképp keveredik a képre, és így a
-  végeredmény már alig tér el az eredeti Picasáétól.
-- **60-as évek**: a színgörbék az eredeti értékeit követik, ezért a kép
-  melegebb, fakóbb alapot kap.
-- **Áttűnés**: a záró sárgás színezés megtartja a kép fényességét, ahogy az
-  eredetiben.
-- **Sugaras árnyalás** (a Színátmenet Shift-párja): ugyanazt a sugaras
-  átmenetet használja, mint a **Lágy fókusz** és a **Fókuszos FF**, tehát a
-  lágy szél szélessége is az eredetit követi.
+- **Polaroid** now has the original white frame. **Outer Color** now colors the background behind the rotated picture instead of the frame. Positive values on the **Rotate** slider now rotate clockwise; they used to rotate the other way.
+- **Infrared Film** now blends its green glow differently, so its result is much closer to the original Picasa.
+- **1960s** now uses the original color curves, giving the picture a warmer, more faded base.
+- **Cross Process** now preserves the picture's brightness during the final yellow tint, as the original did.
+- **Radial Tint**, the Shift counterpart to Graduated Tint, now uses the same radial transition as **Soft Focus** and **Focal BW**, so the width of the soft edge matches the original.
 
 ## 2026-09-23
 
-**Emberek**
+### People
 
-- Egy személy albuma mostantól **a még el nem döntött javaslatokat is
-  mutatja**, nem csak azokat a képeket, amelyekre a nevet már ráírtad. Így
-  egy helyen látod, mi kész és mi vár még rád.
-- A fejlécben új, benyomható gomb: **Csak a javaslatok megjelenítése**.
-  Benyomva a rácsban csak az eldöntetlen képek maradnak. Az album minden
-  megnyitása szűrő nélkül indul.
+- A person's album now shows suggestions that have not been decided yet, not only pictures that already have a name assigned. You can see what is done and what still needs your attention in one place.
+- A new toggle button in the header, Show only suggestions (when toggled on), filters the grid to undecided pictures. Each time you open the album, the filter starts off.
 
-**Szerkesztő**
+### Editor
 
-- A **Művészi** fül **Képpontnagyítás** csempéjének is lett Shift-párja:
-  **Képpontnövelés**. Ez nem az egész képet bontja képpontokra, hanem a kép
-  egy pontja körüli foltot élesen hagyja, és kifelé haladva képpontosít.
-  Ezzel már tíz csempének van rejtett párja.
-- Több effekt **csempéjének kis előnézete** eddig a változatlan fotót
-  mutatta; mostantól azt, amit az effekt tényleg csinál.
-- A **Szegély** és a **Múzeumi matt** keretének vastagsága a szerkesztő
-  előnézetében és az effekt-csempéken is a képhez **arányosan** jelenik meg,
-  tehát az előnézet a mentett képpel egyezik.
-- **Árnyékvetés**: az árnyék elmosódása képpontra ugyanolyan lágy, mint az
-  eredeti Picasában.
+- The **Artistic** tab now has a Shift counterpart for the **Pixelate** tile: **Focal Pixelate**. Instead of pixelating the whole picture, it keeps a spot around one point sharp and pixelates more as you move away from it. Ten tiles now have a hidden counterpart.
+- Small previews on several effect tiles used to show the unchanged picture. They now show what the effect actually does.
+- The frame thickness for **Border** and **Museum Matte** is now proportional to the picture in both the editor preview and effect tiles, so the preview matches the saved picture.
+- **Drop Shadow** now blurs the shadow by the same amount per pixel as the original Picasa.
 
-**Képadatok**
+### Picture details
 
-- A **Tulajdonságok** panel **Objektív** sora **Canon-gépek képein** a valódi
-  objektívnevet mutatja akkor is, ha a fájl csak egy azonosítót tárol — az
-  eredeti Picasáéval azonos listából. Más gyártóknál egyelőre az marad, amit
-  a fájl ír.
+- The **Lens** row in the **Properties** panel now shows the real lens name for pictures from Canon cameras, even when the file stores only an identifier. It uses the same list as the original Picasa. For other makers, the name in the file is still used for now.
 
-**Apróságok**
+### Other
 
-- A kollázs mentésekor megjelenő folyamatjelző doboz belső elrendezése az
-  eredeti Picasáét követi, és a vászon területén kívülre nem lóg ki.
-- Az eredeti Picasában **Elhomályosítás** lépéssel szerkesztett régi képek
-  most ugyanúgy jelennek meg nálunk is, mint az eredetiben. (Ennek az
-  effektnek a felületen nincs gombja; csak régi képek szerkesztésében
-  fordul elő.)
+- The progress window shown while saving a collage now follows the original Picasa layout and stays inside the canvas area.
+- Old pictures edited with the **Blur** step in the original Picasa now appear here as they did there too. This effect has no button in the current interface; it occurs only in edits made to older pictures.
 
 ## 2026-09-22
 
-**Menük**
+### Menus
 
-- A menükben a gyorsbillentyűk (például **Ctrl+Delete**) a sor jobb
-  szélén, egymás alá igazított oszlopban állnak, mint az eredeti
-  Picasában — nem tapadnak a felirat végére.
-- A kép helyi menüjében mappanézetben nem marad üres rés ott, ahol az
-  album- és személy-tételek állnának. Ezek csak album-, illetve
-  Emberek-nézetben jelennek meg, máshol a menü összezár.
+- Keyboard shortcuts in menus, such as Ctrl+Delete, now line up in a column at the right edge of each row, as in the original Picasa, instead of sticking to the end of the label.
+- In Folder view, a picture's context menu no longer has empty space where album and People commands would be. Those commands appear only in Album and People views; elsewhere the menu closes up.
 
-**Effektek — pontosabban egyeznek az eredetivel**
+### Effects: closer to the original
 
-- **Hőtérkép**: a színei már nem fakulnak szürkésre; a kép ugyanazokat
-  az élénk hőtérkép-színeket kapja, mint az eredeti Picasában.
-- **Kéttónusú**: a két szín közti átmenet ugyanúgy oszlik el a képen,
-  mint az eredetiben.
-- **Árnyékvetés**: a kép az árnyék miatt pontosan annyival nő meg, és az
-  árnyék ugyanott, ugyanakkora elmosással jelenik meg, mint az
-  eredetiben.
-- **Finomhangolás**: a **Kiemelések** és az **Árnyékok** csúszka hatása
-  megegyezik az eredeti Picasáéval. Ez a régebben, az eredeti Picasában
-  szerkesztett képeken is látszik.
+- **Heat Map** no longer fades to gray. It now uses the same vivid heat-map colors as the original Picasa.
+- **Duo-Tone** now distributes the transition between its two colors across the picture as the original did.
+- **Drop Shadow** now enlarges the picture by exactly the amount needed for the shadow, which appears in the same place with the same blur as in the original.
+- The **Highlights** and **Shadows** sliders in **Fine Tuning** now match the original Picasa. This is also visible on pictures edited earlier in Picasa.
 
 ## 2026-09-21
 
-**Nyers (RAW) fényképek**
+### Raw photos
 
-- A `.cr2`, `.nef`, `.arw`, `.dng` és a többi nyers fájlból **végre
-  megjelenik a kép**: a rácson, a nagy nézőben, a mappaborítókon és a
-  szerkesztő előnézetén. Nyers fájlt mostantól exportálhatsz,
-  kereshetsz benne duplikátumot vagy színt, tehetsz kollázsba,
-  diavetítésbe és webes mentésbe. A szerkesztés **mentése** nyers
-  fájlra továbbra sem megy — ott hibaüzenetet kapsz. Lásd [A
-  könyvtár](features/konyvtar.md).
+- Pictures from .cr2, .nef, .arw, .dng, and other raw files now appear in the grid, large viewer, folder covers, and editor preview. You can export a raw file, find duplicates or colors in it, and use it in a collage, slideshow, or web export. Saving edits back to a raw file is still unsupported; the program shows an error. See [The Library](features/konyvtar.md).
 
-**Rendezés és mappák**
+### Sorting and folders
 
-- **Kézi sorrend**: a képeket egérrel át lehet rendezni a rácson. A
-  sorrend a mappa mellé kerül, tehát megmarad, és a mappával együtt
-  másik gépre is átvihető.
-- A rács görgetősávjának két végén **album-ugró nyíl**: a következő
-  vagy az előző címsorra ugrasz vele, nyomva tartva ismétel.
-- A **Nézet ▸ Mappanézet** almenüben végre kiválasztható, honnan
-  induljon a mappafa: **Sajátgép**, **Képek**, **Dokumentumok**,
-  **Asztal**. A Mappák felirata megmondja, hol állsz, és a választás
-  megmarad a következő indításig.
-- Az **Új album** nem kérdez nevet, hanem azonnal létrehoz egy
-  **Névtelen** albumot — ahogy az eredeti Picasa. Az album neve, dátuma,
-  helye és leírása utólag szerkeszthető az **Albumleírás szerkesztése…**
-  paranccsal.
+- **Manual order**: you can rearrange pictures in the grid with the mouse. The order is saved beside the folder, so it remains there and moves with the folder to another computer.
+- A **Previous album** and **Next album** arrow at either end of the grid scrollbar jumps to the previous or next header. Hold it down to repeat.
+- You can now choose where the folder tree starts in **View** ▸ **Folder View**: **My Computer**, **Pictures**, **My Documents**, or **Desktop**. The Folders label tells you where you are, and the choice is remembered until the next start.
+- **New Album...** no longer asks for a name. It immediately creates an **Untitled** album, as in the original Picasa. You can edit the album's name, date, place, and description later with **Edit Album Description...**.
 
-**A nézőben**
+### In the viewer
 
-- Működik a **Két különböző kép megjelenítése**: két felvétel egymás
-  mellett, válogatáshoz. Új gomb váltja a vízszintes és a függőleges
-  elrendezést, és **minden parancs a kijelölt oldalra hat** — a
-  szerkesztés és az albumba tétel is.
-- **A videó megvágható**: kezdő- és végpont állítható a vezérlősávról,
-  és a vágás vissza is állítható. A videófájlhoz nem nyúlunk; a
-  vágáspontok abban az alakban íródnak ki, amit az eredeti Picasa is
-  használ.
-- **Képkocka menthető a videóból**: az éppen látott kocka JPEG-ként
-  kerül a **Rögzített videoklipek** mappába, a videó saját
-  felbontásában.
-- A diavetítés vezérlősávja nem tűnik el a kezed alól, a diaidő **−** és
-  **+** gombja pedig nyomva tartva ismétel.
+- **Show two different pictures** now works for comparing two photos side by side. A new button switches between horizontal and vertical layout, and every command - including editing and adding to an album - acts on the selected side.
+- You can now trim a video by setting its start and end points from the control bar, and restore the original trim. The video file itself is not changed; the trim points are saved in the same format used by the original Picasa.
+- You can save the current video frame as a JPEG in the Captured Videos folder, at the video's own resolution.
+- The slideshow control bar no longer disappears while you are using it, and the - and + buttons for slide time repeat while held down.
 
-**Szerkesztés**
+### Editing
 
-- **Ecset**: a Felpörgetés, a Képpontnagyítás, a Lágyítás és az Árnyalás
-  esetén felfestheted, hol érvényesüljön a hatás; a Radírral vissza is
-  veheted. (A festés egyelőre csak az élő előnézetben látszik — a
-  mentett kép az egész képen mutatja az effektet.)
-- A szerkesztések **abban a sorrendben futnak, ahogy felraktad őket**:
-  egy keret utáni szépia mostantól a keretet is színezi, ahogy az
-  eredetiben. Amit a szerkesztőben látsz, az kerül mentéskor a fájlba
-  is.
-- A **kiegyenesítés** csúszkája a kép fölé költözött; a vágás, a
-  retusálás, a szöveg és a vörösszem Alkalmaz/Mégse gombja a saját
-  paneljében maradt.
-- A **Fókusznagyítás** két csúszkája az eredeti nevét kapta (**Suhanás**,
-  **Fókuszméret**), és a fókuszméret a kép méretéhez igazodik.
-- Szebb lett a **Lomo** és a **Holga** sötét pereme, a
-  **Színhőmérséklet** az eredeti számítását követi, az erősen
-  világosított kép pedig nem csíkosodik. A **forgatás és a tükrözés**
-  együtt is jó irányban áll.
+- You can paint **Boost**, **Pixelate**, **Soft Focus**, and **Tint** onto a picture with a brush to choose where each effect applies. Use the eraser to take it back. (For now, painting appears only in the live preview; the saved picture still shows the effect over the whole image.)
+- Edits now run in the order you applied them. For example, sepia after a frame now colors the frame too, as in the original. What you see in the editor is what is saved to the file.
+- The **Straighten** slider has moved above the picture. **Crop**, **Retouch**, **Text**, and **Redeye** keep their Apply/Cancel buttons in their own panels.
+- The **Focal Zoom** sliders now use the original names, **Zoominess** and **Focal Size**, and focal size now follows the picture's dimensions.
+- **Lomo-ish** and **Holga-ish** now have better dark edges. **Color Temperature** follows the original calculation, strongly brightened pictures no longer show stripes, and rotation and mirroring work together in the right direction.
 
-**Emberek**
+### People
 
-- A személy albumának fejlécéből **jóváhagyhatod az összes
-  névjavaslatot**, vagy eldobhatod őket.
-- A **További javaslatok keresése** gomb egyszer lejjebb viszi a
-  felismerési küszöböt, hogy több névre kapj tippet — a tárolt
-  beállítás nem változik.
+- From a person's album header, you can now approve all name suggestions or discard them.
+- **Find more suggestions** lowers the recognition threshold once to find more possible names; it does not change the saved setting.
 
-**Ki- és bevitel**
+### Import and export
 
-- **Eszközök ▸ Import a Picasából…**: a régi Picasa adatbázisából
-  átvehetők a nevek, a kulcsszavak és a helyek. Meglévő adatot soha nem
-  ír felül, és bármikor megismételhető.
-- A **biztonsági mentés lemezképbe is mehet** (CD- vagy DVD-ISO). Ha a
-  gyűjtemény nem fér el egy lemezen, több, sorszámozott lemezkép
-  készül. A programnak nem kell lemezíró: a lemezképet bármelyik
-  íróprogrammal lemezre teszed.
-- A **nyomtatásnál** beállítható a felirat forrása és helye, a betű, a
-  színek, a tördelés és a szegély. Nyomtatás közben látszik, hányadik
-  lapnál tart.
+- **Tools** ▸ **Import from Picasa...** can bring names, keywords, and locations from the old Picasa database. Existing data is never overwritten, and you can repeat the import at any time.
+- Backups can now be disc images in CD or DVD ISO format. If a collection does not fit on one disc, the program creates several numbered images. You do not need a disc burner; use any burning program to write the images to discs.
+- When printing, you can set the caption source and position, font, colors, wrapping, and border. The current page number is shown while printing.
 
-**A felület**
+### Interface
 
-- **Eszközök ▸ Gombok konfigurálása…**: eldöntheted, mely gombok
-  látszanak a képek fölötti fejlécsávon, és milyen sorrendben.
-- **Háttérművelet-jelző** a jobb felső sarokban: csak akkor látszik, ha
-  a program a háttérben dolgozik, és a futó munka meg is állítható róla.
-- A **megjelenítési mód** (fekete-fehér, szépia, projektor, gamma) immár
-  a **teljes felületre** hat, nem csak a fotókra.
-- A program **~1 másodperccel gyorsabban indul**: a kollázs-szerkesztő
-  csak az első megnyitásakor épül fel.
-- Buboréksúgók sok új helyen, egységes megjelenéssel, az eredeti
-  Picasáéval egyező 0,6 másodperces késleltetéssel.
+- **Tools** ▸ **Configure Buttons...** lets you choose which buttons appear in the header above pictures and in what order.
+- A background-task indicator appears in the upper-right corner only while the program is working. You can stop the current task there too.
+- Display modes (black and white, sepia, projector, and gamma) now affect the whole interface, not just the photos.
+- Startup is about one second faster: the collage editor is built only when you first open it.
+- Tooltips now appear in many more places, with a consistent look and the same 0.6-second delay as the original Picasa.
 
-**Adatbázis**
+### Database
 
-- Az **adatbázis áthelyezése** a következő indításkor történik meg: a
-  gomb csak előjegyzi a költözést (ez vissza is vonható), a másolás a
-  következő induláskor fut le, és utána nem kell újraindítani. A régi
-  példány a Lomtárba kerül.
+- Moving the database now happens on the next start. The button schedules the move and can be undone; the copy runs at the next startup and does not require another restart. The old copy goes to the Recycle Bin.
 
 ## 2026-09-13
 
-**Két kép egymás mellett a nézőben**
+### Two pictures side by side in the viewer
 
-- A néző alsó sávjában három kis szegmens jelent meg. Az **Ugyanazon kép
-  megjelenítése kétszer** a szerkesztés összehasonlítására való: balra a
-  **szerkesztés előtti** kép, jobbra a mostani. A negyedik szegmenssel
-  (**Fókusz váltása a képek között**) váltasz a két oldal közt; az
-  aktívon **Kijelölve** felirat áll.
-- A **Két különböző kép megjelenítése** szegmens látszik, de **még nem
-  működik** — szándékosan tiltott, hogy ne tűnjön úgy, mintha elromlott
-  volna. Lásd [Nézegetés](features/nezegetes.md).
+- Three small segments now appear in the viewer's bottom bar. **Show the same picture twice** compares edits: the picture before editing is on the left and the current version is on the right. Use the fourth segment, **Switch focus between the pictures**, to switch sides. The active one says **Selected**.
+- **Show two different pictures** is visible but disabled for now, so it does not look broken. See [Viewing photos](features/nezegetes.md).
 
-**Színkezelés használata**
+### Use Color Management
 
-- Új, működő kapcsoló a **Nézet** menüben: figyelembe veszi a képbe
-  beágyazott színprofilt (például az Adobe RGB-t), és eszerint alakítja
-  át a képet a képernyőre. Alapból ki van kapcsolva, és megmarad a
-  következő indításig. A képfájljaidhoz nem nyúl. Lásd
-  [Beállítások](features/beallitasok.md).
-- A **Mac gamma (1.6)** és a **Lineáris gamma (2.2)** megjelenítési mód
-  eddig egymás eredményét adta. Megjavult.
+- A new working option in **View** uses the color profile embedded in a picture, such as Adobe RGB, to adjust it for your screen. It is off by default, and your choice is remembered until the next start. Your picture files are unchanged. See [Settings](features/beallitasok.md).
+- **Mac Gamma (1.6)** and **Linear Gamma (2.2)** used to produce the same result. This is fixed.
 
-**Egyszerűsített fanézet**
+### Simplified Tree View
 
-- A **Nézet ▸ Mappanézet ▸ Egyszerűsített fanézet** mostantól tényleg
-  szűkít: csak a **figyelt mappáid** ágait mutatja, ahogy az eredeti
-  Picasa tette. Eddig csak a hosszú útvonalakat vonta össze, mappát sosem
-  rejtett el. Ha a program még nem tudja, melyek a figyelt mappáid, a
-  teljes fa marad. Lásd [A könyvtár](features/konyvtar.md).
+- **View** ▸ **Folder View** ▸ **Simplified Tree View** now actually filters the tree to show only branches with watched folders, as the original Picasa did. Previously, it only combined long paths and never hid a folder. Until the program knows which folders you watch, it keeps the whole tree. See [The Library](features/konyvtar.md).
 
-**Biztonsági mentés**
+### Backup
 
-- A másolás a **háttérben** fut: az ablak közben használható marad.
-- Haladásjelző csík és „Másolás (12/340) fájl" alakú számláló mutatja,
-  hol tart.
-- Új **Megszakítás** gomb. A megszakítás nem veszít el munkát: a
-  következő futás pontosan a hiányzókkal folytatja.
-- A mentés indításakor a program azt is kiírja, **hány CD-re vagy
-  DVD-re** férne az adat. Lemezt továbbra sem ír. Lásd [Képek biztonsági
-  mentése](features/biztonsagi-mentes.md).
+- Copying now runs in the background, so the window remains usable.
+- A progress bar and a counter such as “Copying files (12/340)” show how far it has got.
+- A new **Cancel** button stops a backup without losing work. The next run continues with the missing files.
+- When you start a backup, the program now estimates how many CDs or DVDs would be needed. It still does not burn discs. See [Backing up pictures](features/biztonsagi-mentes.md).
 
-**Szerkesztő**
+### Editor
 
-- A sok számolást igénylő effektek (Élesítés, Filmszemcse, Ragyogás,
-  Képregény, Árnyékvetés, HDR-szerű, Holga-szerű, Lomo-szerű, Neon,
-  Orton-szerű, Ceruzarajz, Poszterizálás) mostantól **csúszkahúzás közben
-  is a háttérben** számolnak: az ablak nem fagy be, a kép a számolás
-  végén frissül, és az alsó kék sávon látszik, hogy dolgozik.
-- Az előnézet azoknál az effekteknél, amelyek csak teljes felbontáson
-  helyesek, a kép **eredeti méretén** készül el, és csak utána
-  kicsinyedik le — így azt látod, ami a kimentett fájlba is kerül.
-- A **Neon** effektnek **színválasztója** lett: te adod meg, milyen
-  színnel világítsanak a kontúrok. Eddig egy „Intenzitás" csúszka volt a
-  helyén, ami valójában a hatás erejét állította.
-- A **Lágyítás** két csúszkája a helyes nevet kapta (a lágyítás
-  erőssége és a hatás ereje). Az egyik csúszka eddig „Sugár" néven mást
-  állított, mint amit a felirata ígért. A csempe neve is **Lágyítás** — a
-  súgó eddig tévesen „Lágy fókusz"-ként írta.
+- Effects that take a lot of calculation - Sharpen, Film Grain, Glow, Comicize, Drop Shadow, HDR-ish, Holga-ish, Lomo-ish, Neon, Orton-ish, Pencil Sketch, and Posterize - now calculate in the background while you drag a slider. The window does not freeze; the picture updates when the calculation finishes, and the blue bar at the bottom shows that work is in progress.
+- For effects that require full resolution, the preview is now made at the picture's original size before being reduced. You see the same result that will be saved.
+- **Neon** now has a color picker so you can choose the glow color. It used to have an “Intensity” slider that actually controlled the strength of the effect.
+- The two **Soft Focus** sliders now have accurate names: blur strength and effect strength. One was called “Radius” even though it changed something else. The tile is now named **Soften**; the help used to call it “Soft Focus” (translated from a different name).
 
-**Kollázs**
+### Collage
 
-- A **bepattintó forgatás-igazítás** (a bal oldali kis gombsor és a
-  **Forgatás igazítása** almenü) mostantól **minden elrendezésnél**
-  működik, nem csak a Képkupacnál — eddig a rácsos típusoknál szürke
-  volt. Lásd [Kollázs](features/kollazs.md).
+- Snap rotation alignment - the small button row on the left and **Align Rotation** submenu - now works in every layout, not just Picture Pile. It used to be disabled for grid layouts. See [Collages](features/kollazs.md).
 
-**Jobb oldali fiók**
+### Right-hand drawer
 
-- A fiók **becsúszva** nyílik és záródik, csukott állapotban pedig
-  visszaadja a helyét a könyvtárnak.
-- A fiók széle mentén egy **nem látszó, keskeny sáv** is billenti — így
-  egérrel is nyitható-zárható, nem csak a menüből, a tálcáról vagy a
-  **Ctrl+0** billentyűvel.
+- The drawer now slides open and closed, returning its space to the library when closed.
+- A narrow, invisible strip along its edge also toggles it, so you can open or close it with the mouse as well as from the menu, tray, or Ctrl+0.
 
-**Apróbb változás**
+### Minor change
 
-- A nézetváltó gombok, az eszköztár szűrői, a szerkesztő fülei és a
-  néző léptető gombjai **a gomb lenyomásakor** hatnak, nem a felengedéskor
-  — ahogy az eredeti Picasában.
+- View buttons, toolbar filters, editor tabs, and viewer navigation buttons now take effect when pressed, not released, as in the original Picasa.
 
-**Telepítés Windowsra**
+### Windows installer
 
-- Minden kiadáshoz készül **telepítő** (`PicasaPy-Setup-<verzió>.exe`):
-  letöltöd, elindítod, kész — Pythont nem kell telepítened hozzá. Start
-  menü bejegyzést és kérésre asztali ikont készít, és a Programok és
-  szolgáltatások alól eltávolítható. Lásd [Első
-  lépések](getting-started.md).
+- Every release now has a setup program, <code>PicasaPy-Setup-&lt;version&gt;.exe</code>. Download and run it; you do not need to install Python. It adds a Start menu entry and, if you choose, a desktop shortcut. You can uninstall it from Programs and Features. See [Getting started](getting-started.md).
 
 ## 2026-09-12
 
-**Képek biztonsági mentése — új fejezet**
+### Backing up pictures: a new chapter
 
-- Az **Eszközök ▸ Képek biztonsági mentése…** mostantól **működik**.
-  Nevesített **mentés-készletet** hozol létre: hova mentsen, és mit
-  vigyen át (minden fájltípus / minden kép videók nélkül / csak
-  fényképezőgép-adatos JPEG-ek). A készlet megjegyzi, mit mentett már el,
-  ezért a második futás csak az újat és a megváltozottat másolja.
-- A képek mellé a `.picasa.ini` fájlok is átmennek, a cél gyökerébe pedig
-  egy `files.txt` lista kerül arról, mi került át. CD-re és DVD-re nem
-  tud írni a program: a cél mindig egy mappa. Lásd
-  [Képek biztonsági mentése](features/biztonsagi-mentes.md).
+- **Tools** ▸ Back Up Pictures... now works. Create a named backup set that says where to save and what to include: all file types, all pictures without movies, or only JPEGs with camera data. The set remembers what it has copied, so later runs copy only new or changed files.
+- The backup includes <code>.picasa.ini</code> files beside the pictures and puts a <code>files.txt</code> list in the destination root. The program cannot write to CDs or DVDs; the destination is always a folder. See [Backing up pictures](features/biztonsagi-mentes.md).
 
-**Diavetítés**
+### Slideshow
 
-- A vetítés mostantól a **teljes ablakot** kitölti: a menüsor, az
-  eszköztár és a képtálca a vetítés idejére eltűnik.
-- A vezérlősávon **átmenet** választható: Kivágás, Szétoszlás, Szétoszlás
-  feketén át, Szétoszlás fehéren át, valamint **Pásztázás és nagyítás**.
-- A **Diaidő** a sáv **−** és **+** gombjával 1 és 30 másodperc közt
-  állítható.
-- Egy gomb körbejárja a feliratmód három állását: a felirat, a fájlnév,
-  vagy semmi.
-- Mindhárom választás megmarad a következő vetítésre.
-- Az áttűnés a **közvetlenül előző** képet mutatja, és a kimenő kép
-  átveszi a dia nagyítását és elfordulását.
+- The slideshow now fills the whole window; the menu bar, toolbar, and Picture Tray disappear while it plays.
+- You can choose a transition in the control bar: Cut, Dissolve, Dissolve Through Black, Dissolve Through White, or **Pan and Zoom**.
+- Use the - and + buttons to set **Slide Duration:** from 1 to 30 seconds.
+- A button cycles through three caption modes: show the caption, show the filename, or show neither.
+- The program remembers all three choices for the next slideshow.
+- A transition now shows the picture that was immediately before it, and the incoming picture inherits the outgoing slide's zoom and rotation.
 
-**Egy jobb oldali fiók négy hasáb helyett**
+### One right-hand drawer replaces four panes
 
-- A Címkék, az Emberek, a Helyek és a Tulajdonságok panel mostantól
-  **ugyanabban a fiókban** vált, közös fejléccel. A fejléc közepén annak
-  a panelnek a neve áll, amelyik látszik; balra a **Váltás a kis és a
-  nagy oldalpanel közt** gomb, jobbra az **Oldalpanel bezárása**.
-- Eddig mind a négy panelnek külön szélessége és külön fejléce volt.
+- The Tags, People, Places, and Properties panels now switch inside the same drawer with one shared header. The header shows the current panel's name in the middle, **Switch between small/large side panel** on the left, and **Close this side panel** on the right.
+- Previously, each of the four panels had its own width and header.
 
-**Tükrözés**
+### Mirroring
 
-- Két új billentyű: **Ctrl+Shift+H** vízszintesen, **Ctrl+Shift+V**
-  függőlegesen tükrözi a kijelölt képeket (a nézőben azt, amit látsz).
-  Ugyanaz a billentyű vissza is fordítja. Menüpontja nincs — az eredeti
-  Picasában sem volt.
-- A tükrözés a kép melletti `.picasa.ini` fájlba kerül, és látszik a
-  bélyegképen, a mentésben, az exportált fájlban, a levélmellékletben és
-  a weboldal-exportálásban is.
+- Two new shortcuts: `Ctrl+Shift+H` mirrors selected pictures horizontally, and `Ctrl+Shift+V` mirrors them vertically (in the viewer, the picture as you see it). Press the same shortcut again to undo the mirror. There is no menu command, as in the original Picasa.
+- Mirroring is saved in the picture's <code>.picasa.ini</code>. It appears in thumbnails, saved pictures, exports, email attachments, and web exports.
 
-**Rendezés szín szerint**
+### Sort by color
 
-- A **Mappa rendezése** almenü negyedik szempontja a **Szín**: a színes
-  képek jönnek elöl, a szivárvány sorrendjében, utánuk a színtelenek.
+- **Sort Folder By** now has a fourth option, **Color**: colored pictures come first in rainbow order, followed by colorless ones.
 
-**Weboldal-exportálás**
+### Web export
 
-- Egy sablon helyett **hét** van: három háttérszín (fehér, szürke,
-  fekete), mindegyik kétféle csempével — sima és passzpartus keretes —,
-  valamint egy **XML (gépi)** sablon, ami nem weboldalt, hanem egyetlen
-  adatfájlt ír.
-- A választó **kis előnézeti rajzot** mutat mindegyikhez.
-- A célmappa előre ki van töltve: a képmappádon belüli **Picasa HTML
-  exportok**.
+- There are now seven templates instead of one: three background colors (white, gray, black), each with plain and mat-framed tiles, plus a new XML template that writes one data file instead of a web page.
+- Each template has a small preview illustration.
+- The destination folder is filled in for you: Picasa HTML Exports inside your Pictures folder.
 
-**Szerkesztő**
+### Editor
 
-- A **Vörösszem** eszközben egyetlen keretet is ki lehet venni: kattints
-  bele. Átfedő kereteknél a később felvett esik ki.
-- A **Shift** billentyű most már **élesben is** átváltja az
-  effekt-csempéket: elég lenyomni, miközben az effekt-fülön állsz.
-- A Vágás, a Vörösszem és a Retusálás panelén az útmutató szövege
-  teljesebb lett — a retusálásnál kiderül, hogy nagyított képen a
-  **Ctrl** lenyomva tartásával lehet pásztázni.
-- A szépia, az életlen maszk, a vignetta és a vetett árnyék a
-  visszafejtett eredeti számítást követi, tehát közelebb kerül ahhoz,
-  amit a Picasa adott.
+- In **Redeye**, you can now remove one frame by clicking inside it. If frames overlap, the most recently added one is removed.
+- Hold `Shift` while you are on the Effects tab to switch effect tiles immediately.
+- The instructions in **Crop**, **Redeye**, and **Retouch** are now more complete. Retouch instructions explain that you can hold `Ctrl` and pan over a zoomed picture.
+- Sepia, unsharp mask, vignette, and drop shadow now use the original Picasa calculations, so they look closer to the original.
 
-**Biztonság és figyelmeztetések**
+### Security and warnings
 
-- Kilépéskor a program **rákérdez**, ha még fut valamilyen háttérmunka —
-  például exportálás vagy arcfelismerés. Ez az ablak „X" gombjára is
-  vonatkozik, és nem lehet kikapcsolni.
-- Az importálás **Minden törlése a kártyáról** választása részletes
-  figyelmeztetést ad: hány fájl törlődik, hány marad ki másodpéldány
-  miatt, és hányat nem ismer fel a program. Ha a forrást még nem
-  pásztázta végig, azt mondja meg — számot nem találgat.
-- A **Címkék** panel **előre szól**, ha a kijelölésben írásvédett kép
-  van, és nem engedi elkezdeni a gépelést.
+- When you exit, the program asks if background work, such as export or face search, is still running. This also applies to the window's X button, and cannot be disabled.
+- Choosing **Delete everything on card** during import now gives a detailed warning: how many files will be deleted, how many skipped as duplicates, and how many the program does not recognize. If the source has not been fully scanned yet, the program says so instead of guessing a number.
+- The **Tags** panel now warns you before editing if the selection includes a write-protected picture.
 
-**Beállítások**
+### Settings
 
-- Az **Általános** fülön élő lett a **Gyorsítótár ürítése…** gomb:
-  rákérdez, majd megmondja, mennyi helyet szabadított fel. A bélyegképek
-  szükség szerint újra elkészülnek.
-- A bélyegképek több méretben készülnek, ezért a kisebb indexkép-méretek
-  **érezhetően gyorsabban** jelennek meg.
+- The cache-clearing command on the **General** tab now works: the program asks first, then tells you how much space it freed. Thumbnails are recreated as needed.
+- Smaller thumbnails now appear noticeably faster because they are generated at several sizes.
 
-**Videók**
+### Videos
 
-- Öt kiterjesztés eddig némán kimaradt a beolvasásból: `.tp`, `.ts`,
-  `.m2v`, `.ogg` és `.ogv`. Ezek fájljai ott voltak a mappában, de a
-  rácson nem jelentek meg. A **Fájl hozzáadása…** választója is ismeri
-  már ugyanazt a listát.
-- Ha egy videóhoz a régi Picasában kezdő- és végpontot adtál meg, a
-  lejátszás **érvényesíti**: a kezdőpontra ugrik, a végpontnál megáll. A
-  pontokat a PicasaPy felületén ma még nem lehet megadni.
+- Five extensions used to be silently missed during scanning: .tp, .ts, .m2v, .ogg, and .ogv. Their files were in the folder but did not appear in the grid. The file chooser for adding videos now recognizes the same list.
+- Playback now honors start and end points set for a video in the old Picasa: it jumps to the start and stops at the end. You still cannot set those points in the PicasaPy interface.
 
-**Javítások**
+### Fixes
 
-- Az **asztali háttérkép** Windowson is beáll.
-- Wayland-asztalon a program megmondja, hogy a `qt6-wayland` csomag
-  hiányzik, ahelyett hogy angol hibaüzenettel megállna.
-- Az **álló tájolású** fényképek megjelenített mérete számít: helyesen
-  kapnak helyet a kollázsban, helyes az 1:1 nagyítás és a felbontás
-  felirata.
-- A bal hasáb mappasorain **egyetlen** bélyegkép áll a kupac helyett, és
-  a fanézetben mindig látszik — ott ezért a menüpont szürke.
-- A **Szöveg beillesztése** egyszerre, egy menetben adja a feliratot a
-  teljes kijelölésnek, így egyetlen kép sem marad ki.
-- Az effekt-csempék jelvényéről eltűnt a mindig „1"-et mutató szám, és a
-  jelvény a csempe sarkába került.
-- A hisztogram melletti felvételi adatok rövidebb, fotós alakban állnak
-  (`6.7 mm`, `f/1.7`, `2.5 s`), és a vaku adata csak a Tulajdonságok
-  panelen szerepel — ahogy az eredeti Picasában is.
-- A jobb oldali fiók a jobb szélhez igazodik, ezért a méretváltó gomb
-  mindkét irányban működik.
+- Desktop wallpaper now works on Windows too.
+- On a Wayland desktop, the program now explains that the <code>qt6-wayland</code> package is missing instead of stopping with an English error.
+- Portrait orientation is now taken into account when displaying pictures. They fit correctly in a collage, 1:1 zoom is accurate, and the resolution label is correct.
+- Folder rows in the left pane now show one thumbnail instead of a stack, and always show it in Tree View. The menu command is disabled there.
+- **Paste Text** now applies a caption to the entire selection in one pass, so no picture is missed.
+- The effect tile badge no longer shows the number “1” all the time; it is now in the corner of the tile.
+- Capture details beside the histogram now use shorter, photography-style forms (6.7 mm, f/1.7, 2.5 s). Flash information appears only in Properties, as in the original Picasa.
+- The right-hand drawer now aligns to the right edge, so its size toggle works in either direction.
 
 ## 2026-09-11
 
-**Másodpéldányok: új, gyors nézet**
+### Duplicates: a new, faster view
 
-- Az **Eszközök ▸ Kísérleti ▸ Fájlok másodpéldányainak megjelenítése**
-  mostantól **nem ablakot nyit**, hanem szűrt nézetbe visz: a rács csak
-  azokat a képeket mutatja, amikből több példány van. Kilépni a zöld sáv
-  **Vissza az összes megtekintéséhez** gombjával lehet, vagy a keresősávon
-  megjelenő másodpéldány-jelvénnyel. A billentyűje **Ctrl+F6**.
-- A korábbi duplikátum-kezelő ablak megmaradt, csak külön menüpontra
-  került: **Másodpéldányok kezelése…**.
-- A kezelő **Mégse** gombja akkor sem ragad be, ha a keresés épp abban a
-  pillanatban ért véget.
+- **Tools** ▸ **Experimental** ▸ **Show Duplicate Files** now takes you to a filtered view instead of opening a window. The grid shows only pictures with duplicates. Leave with **Back to View All** in the green bar or the duplicate badge in the search bar. The shortcut is `Ctrl+F6`.
+- The old duplicate manager is still available under a separate command, **Manage Duplicates...**.
+- **Cancel** in the manager no longer gets stuck if the search finishes at that moment.
 
-**Keresés**
+### Search
 
-- Működik az eszköztár **idő-csúszkája**: jobbra húzva egyre frissebb
-  képek maradnak a rácson, és a zöld sáv kiírja, mit szűrtél („Legfeljebb
-  9 hetes képek."). A bal széle kikapcsolja.
-- Hat szín menüből is kereshető: **Eszközök ▸ Kísérleti ▸ Keresés…**
-  almenü.
-- A keresés teljes találatából album lehet: **Eszközök ▸ Kísérleti ▸
-  Keresési eredmények mentése…**.
-- A keresőmezőn már **jobbgombbal** is elérhető a Beillesztés, a Másolás
-  és a többi szövegparancs.
+- The toolbar's time slider now works: drag it to the right to keep newer pictures in the grid. The green bar says what you filtered, for example, “Pictures up to 9 weeks old.” The left edge turns it off.
+- Six colors can now be searched from a menu under **Tools** ▸ **Experimental** ▸ Search for....
+- You can turn all search results into an album with **Tools** ▸ **Experimental** ▸ Save search results....
+- You can now right-click the search field to use Paste, Copy, and other text commands.
 
-**Címkék és feliratok**
+### Tags and captions
 
-- Egy címke tartalmából rendes album készíthető: **Eszközök ▸ Kísérleti ▸
-  Címke megjelenítése albumként…**.
-- A **Szerkesztés ▸ Szöveg másolása** és **Szöveg beillesztése** működik:
-  egy képfeliratot végig lehet vinni egy egész sorozaton.
-- A képtálca fölötti kék csík kiírja, mely **címkék** szerepelnek a
-  kijelölésben és hány képen, a dátum és a méret pedig rövidebb alakot
-  kap, ha a képek egyazon napról valók.
+- You can make a regular album from a tag with **Tools** ▸ **Experimental** ▸ **Show tag as album...**.
+- **Edit** ▸ **Copy Text** and **Paste Text** now work. You can copy one picture caption across a whole series.
+- The blue strip above the Picture Tray shows which tags are in the selection and how many pictures have each. Dates and sizes use a shorter form when the pictures are from the same day.
 
-**Arcok**
+### Faces
 
-- Ha nevet adsz egy arcnak, a program magától a kép mellé írja az arc
-  helyét és nevét, hogy más fényképkezelők is felismerjék. A képfájlhoz
-  nem nyúl.
-- Egy egész mappára is kiíratható: **Eszközök ▸ Kísérleti ▸
-  Arcinformációk írása XMP-adatokba…**. Közben látszik a haladás, és
-  **Mégse** gombbal megszakítható.
+- When you name a face, the program now writes the face's location and name beside the picture so other photo programs can recognize it. The picture file itself is unchanged.
+- You can do this for a whole folder with **Tools** ▸ **Experimental** ▸ Write faces to XMP.... Progress is shown, and you can stop with **Cancel**.
 
-**Asztali háttérkép**
+### Desktop wallpaper
 
-- Új fejezet a súgóban. A **Létrehozás ▸ Beállítás háttérképként…**
-  paranccsal egy kijelölt képből, a kollázs-panel **Asztali háttérkép**
-  gombjával pedig egy kollázsból lesz háttérkép. Mindkettő másolatot
-  készít, és középre helyezi a képet.
+- A new help chapter explains this feature. **Create** ▸ Set as Desktop... sets a selected picture as your wallpaper. The **Desktop Background** button in the collage panel uses a collage instead. Both make a copy and center the picture.
 
-**Fájlműveletek**
+### File operations
 
-- Működik a **Szerkesztés ▸ Beillesztés** (**Ctrl+V**): a vágólapra tett
-  fájlok a kiválasztott mappába kerülnek. Névütközésnél új nevet kapnak,
-  tehát semmi nem íródik felül.
+- **Edit** ▸ **Paste** (Ctrl+V) now works. Files copied to the clipboard are put in the selected folder. If a name is already taken, the files get new names; nothing is overwritten.
 
-**Új billentyűk**
+### New shortcuts
 
-- **Ctrl+3** a kijelölt képet megnyitja a nézőben, **Ctrl+F6** a
-  másodpéldányok nézete, **Ctrl+F7** hasonló képeket keres, **Ctrl+F8**
-  törli a hasonlóság-mintát, **Ctrl+Shift+B** fekete-fehérré,
-  **Ctrl+Shift+E** pedig „Jó napom van"-nal javítja a kijelölt képeket.
+- `Ctrl+3` opens the selected picture in the viewer. `Ctrl+F6` opens the duplicate view, `Ctrl+F7` finds similar pictures, and `Ctrl+F8` clears the similarity sample. `Ctrl+Shift+B` converts selected pictures to black and white; `Ctrl+Shift+E` applies “I'm Feeling Lucky.”
 
-**Megjelenés**
+### Appearance
 
-- A bal hasáb bejegyzései saját ikont kaptak: a mappa **kék** (eddig
-  sárga volt), a rendes album narancs könyv, a Csillagozott képek zöld
-  könyv csillaggal, a projektmappák lila könyv csillaggal, a címke pedig
-  szürke címke.
-- Albumra kattintva — amíg nincs kijelölt képed — a képtálcán egy
-  borítókép áll a felirattal, hogy hány kép van benne.
-- A legördülő listák és a görgetősáv az eredeti Picasa rajzát kapták.
-- A szerkesztőben megnyíló kérdések mögött a felület elhalványul, hogy
-  látszódjon, mire kell válaszolni.
-- A szövegráíró panel feliratai a vezérlőik mellé kerültek; az
-  átlátszóság-csúszka felirata **Átlátszóság**.
-- A **Színinvertálás** csempéjén is ott a kék jelvény, ami az egy
-  kattintással ható effekteket jelöli.
+- Entries in the left pane now have their own icons: folders are blue instead of yellow, regular albums are orange books, Starred photos is a green book with a star, project folders are purple books with a star, and tags are gray tags.
+- When you select an album with no picture selected, the Picture Tray shows a cover picture and the number of pictures in it.
+- Drop-down lists and scrollbars now match the original Picasa design.
+- The interface fades behind questions that open in the editor, making it clear what needs an answer.
+- Labels in the text overlay panel now sit beside their controls. The transparency slider is labeled **Transparency**.
+- The **Invert Colors** tile now has the blue badge used for effects that apply with one click.
 
-**Beállítások**
+### Settings
 
-- A **Beállítások ▸ Általános** fülön a **Duplikátumok észlelése
-  importáláskor** kapcsoló működik, és ugyanazt az egy beállítást mutatja,
-  mint az importáló ablak **Duplikátumok kizárása** jelölője.
+- The **Detect duplicates while importing** check box on **Settings** ▸ **General** now works and shows the same setting as **Exclude Duplicates** in the importer.
 
-**Gyorsaság**
+### Speed
 
-- Valamivel gyorsabb az indulás: a nagy nézet néhány ritkán használt
-  ablaka csak akkor épül fel, amikor tényleg kell.
+- Startup is a little faster. Some windows in the large view are now built only when they are needed.
 
 ## 2026-09-10
 
-**Fájlműveletek: a félbemaradt áthelyezés nem hagy kárt**
+### File operations: interrupted moves no longer leave damage
 
-- Ha egy kép áthelyezése elakadt (zárolt fájl, írásvédett mappa), eddig a
-  **másolat már ott volt a célban**, az eredeti pedig a helyén — vagyis a
-  képből kettő lett, és a hibaüzenet erről nem szólt. Mostantól a program
-  visszatörli a félkész másolatot, és a kép a régi helyén marad. Ugyanez
-  a védelem működik a Kukába helyezésnél, a visszaállításnál és a
-  megőrzött eredetik költöztetésénél.
-- Ha egy **mappa** áthelyezése akadt el menet közben, a célban ott maradt
-  a félig átmásolt mappa, és a következő próbálkozás már azzal állt meg,
-  hogy „ilyen nevű mappa már létezik". Most a célban nem keletkezik
-  semmi, amíg a másolás végig nem ment.
+- If moving a picture failed because the file was locked or the folder was write-protected, the copy used to remain at the destination while the original stayed in place. You ended up with two pictures and no warning about the extra copy. The program now removes the incomplete copy and leaves the picture where it was. The same protection applies when moving a file to the Trash, restoring it, or moving preserved originals.
+- If moving a folder stopped partway through, a partly copied folder used to remain at the destination. The next attempt then stopped because a folder with that name already existed. Now nothing is created at the destination until copying has finished.
 
-**Diavetítés**
+### Slideshow
 
-- A **Nézet ▸ Megjelenítési mód** beállításai — köztük a **Projektor mód**
-  — végre a vetített képen is hatnak. Eddig csak a nagy nézőben és az
-  indexképeken látszottak, pedig a Projektor mód épp a kivetítéshez való.
+- **View** ▸ **Display Mode**, including **Projector Mode**, now affects the slideshow too. Previously it was visible only in the large viewer and thumbnails, even though Projector Mode is for projection.
 
-**Eszköztár**
+### Toolbar
 
-- A két nézetváltó gomb mellé visszakerült a **▾** gomb, ami a mappanézet
-  beállításait nyitja le. Ugyanazt a menüt adja, mint a **Nézet ▸
-  Mappanézet**, tehát a két hely nem tud szétcsúszni.
+- The `▾` button beside the two view buttons is back. It opens the folder view settings, the same menu as **View** ▸ **Folder View**, so the two locations cannot get out of sync.
 
-**Kollázs**
+### Collage
 
-- A jobbgombos menü **Forgatás igazítása** almenüje mostantól szürke
-  azoknál a típusoknál, amelyek nem forgatnak (Mozaik, Képkockamozaik,
-  Rács, Indexkép, Többszörös exponálás). Eddig a menü felkínálta a négy
-  szöget, a kattintásra viszont **némán nem történt semmi**. A program
-  viselkedése nem változott, csak látszik.
-- A **Képkupacban** a fehér szegélyes képek már nem nőnek túl a nekik járó
-  helyen: a szegély eddig kifelé nőtt, ezért ezek a képek 5–10%-kal
-  nagyobbak voltak a kelleténél. A polaroid keret és a keret nélküli eset
-  változatlan.
-- A régi Picasával **közben** készített kollázs és film néhány másodperc
-  múlva magától megjelenik. Eddig hálózati meghajtón akár percekbe telt,
-  mert a program nem kap értesítést a másik gép írásáról.
+- **Align Rotation** in the right-click menu is now disabled for layouts that do not rotate (Mosaic, Frame Mosaic, Grid, Contact Sheet, and Multiple Exposure). The menu used to offer four angles even though clicking them did nothing. The program's behavior has not changed; the menu now shows what is available.
+- In Picture Pile, pictures with white borders no longer exceed their allotted space. The border used to grow outward, making these pictures 5-10% too large. Polaroid frames and pictures without frames are unchanged.
+- Collages and movies made in the old Picasa now appear automatically after a few seconds. On a network drive, they used to take minutes because the program received no notification of changes made by another computer.
 
-**Apróságok**
+### Minor changes
 
-- Ha képeket húzol az albumok listájára, a célsor mostantól kék hátteret
-  kap fehér felirattal, mint az eredetiben — eddig csak a szöveg váltott
-  zöldre.
-- Kicsit gyorsabb az indulás: hét megerősítő kérdés-ablak csak akkor épül
-  fel, amikor tényleg kell. A felület viselkedése nem változott.
+- When you drag pictures onto the albums list, the destination row now turns blue with white text, as in the original. Previously only the text turned green.
+- Startup is slightly faster: seven confirmation windows are now built only when they are needed. The interface behavior is unchanged.
 
 ## 2026-09-09
 
-**Arcok: nincs többé fölösleges újraszkennelés**
+### Faces: no more unnecessary rescanning
 
-- Az arckeresés **megjegyzi, melyik képet nézte már át**, és a következő
-  keresés átugorja. Eddig az arc nélküli képeket minden keresés újra
-  végigvette, mert nem maradt utánuk nyom. Ha egy kép megváltozik, a
-  keresés természetesen újra megnézi.
-- Ha a **Mappakezelőben kikapcsolod egy mappára az arcfelismerést**, a
-  program az **OK** megnyomásakor rákérdez, és utána törli a mappában és
-  az alfáiban **általa talált** arcokat. A **Picasában felvett nevek és
-  arckeretek megmaradnak** — azok a te adataid.
-- A kikapcsolt mappa képei jelölést kapnak, hogy a keresés ne induljon
-  rájuk újra. A jelölés a visszakapcsolás után is megmarad; így viselkedik
-  az eredeti Picasa is.
+- Face search now remembers which pictures it has checked and skips them next time. It used to check pictures without faces again every time because it did not record that it had already scanned them. If a picture changes, it is checked again as expected.
+- If you turn off face recognition for a folder in **Folder Manager**, the program asks when you click **OK**, then deletes faces it found in that folder and its subfolders. Names and face frames added in Picasa remain; they are your data.
+- Pictures in a folder with face recognition turned off are marked so the search will not run on them again. The mark stays after you turn recognition back on, as it does in the original Picasa.
 
-**Szerkesztő**
+### Editor
 
-- A **Lineáris homályosítás** (Régi effektek fül) eddig a legtöbb képen
-  **semmit nem csinált**: az éles és a homályos rész határa mindig a kép
-  közepére esett, ahol az eredeti Picasa sem nyúl a képhez. Mostantól
-  látszik a hatása.
-- Az elmosásra épülő effektek — **Ragyogás**, **Lágy fókusz**,
-  **Lineáris homályosítás** — számítása az eredeti Picasa saját képletére
-  cserélődött. A rajzuk közelebb került az eredetihez; a különbség szabad
-  szemmel alig látható.
+- **Linear Blur** (on the Legacy Effects tab) used to do nothing for most pictures: the boundary between sharp and blurred areas always fell in the center, where the original Picasa leaves the picture alone. It now has a visible effect.
+- **Glow**, **Soft Focus**, and **Linear Blur** now use the original Picasa blur calculation. They look closer to the original, though the difference is barely visible to the eye.
 
-**Kollázs**
+### Collage
 
-- Az **Indexkép** elrendezése az eredeti Picasa mért képletét követi: a
-  cellák mérete és a képek függőleges igazítása igazodott hozzá.
+- The **Contact Sheet** layout now follows the original Picasa's measured formula for cell size and vertical picture alignment.
 
-**Mentés**
+### Saving
 
-- A mentés **nem ír többé `originhash` sort** a kép melletti
-  `.picasa.ini` fájlba. Az eddig kiírt érték olyan alakú volt, amilyet az
-  eredeti Picasa soha nem használ. A már meglévő sorokhoz a program
-  változatlanul nem nyúl.
+- Saving no longer writes an <code>originhash</code> line to the picture's <code>.picasa.ini</code>. The value written before was not in a format used by the original Picasa. Existing lines are still left untouched.
 
-**Apróságok**
+### Minor changes
 
-- A csúszkák fogantyúja átlós árnyalást kapott, mint az eredetiben, és
-  sötét témában is a hozzá illő színt.
-- A **Visszavonás** és az **Újra** gomb magassága nem függ többé a
-  rendszer betűtípusától. Ha a felirat nem fér ki, a betű kicsinyít és
-  legfeljebb két sorba tördel.
-- A Mappakezelő arctörlési kérdésében a „kizárt mappák" helyett
-  „kihagyott mappák" áll.
+- Slider handles now have diagonal shading, as in the original, and a suitable color in the dark theme.
+- The **Undo** and **Redo** buttons no longer change height based on the system font. If the label does not fit, the text shrinks and wraps to at most two lines.
+- The face-removal question in Folder Manager now says “skipped folders” instead of “excluded folders.”
 
 ## 2026-09-08
 
-**Vágás, vörösszem, arc felvétele: arány a billentyűvel**
+### Crop, redeye, and adding faces: constrain proportions with keys
 
-- Miközben új keretet húzol, a lenyomott **Shift** a fénykép saját
-  arányára köti a keretet, a **Ctrl** egy ennél egyharmaddal, az **Alt**
-  egy ennél felével szélesebb arányra. Az Alt üt mindent, a Ctrl a
-  Shiftet, és a billentyű felengedése azonnal felszabadítja az arányt.
-- A Shift **nem négyzetet ad**, hanem a kép saját arányát — ezt az
-  eredeti Picasa is így csinálta.
-- Ugyanez a három billentyű működik a vörösszem-keretnél és az arcok
-  kézi felvételénél is.
+- While drawing a new frame, hold `Shift` to constrain it to the picture's aspect ratio, `Ctrl` to make it one third wider, or `Alt` to make it half again as wide. Alt overrides everything; Ctrl overrides Shift. Releasing the key immediately frees the proportions.
+- Shift uses the picture's own aspect ratio, not a square, as in the original Picasa.
+- The same three keys work for redeye frames and when manually adding faces.
 
-**Néző: a kék információs sáv**
+### Viewer: the blue information strip
 
-- Ha a szöveg nem fér ki, mostantól **rövidül**, nem vágódik el a sáv
-  szélén: előbb elmarad a fájlnév elől a mappanév, utána a fájlnév
-  közepébe kerül három pont. A név vége — és vele a kiterjesztés —
-  megmarad.
+- Text that does not fit now shortens instead of being cut off at the edge. The folder name is first removed from the filename; then an ellipsis appears in the middle of the filename. The end of the name, including its extension, stays visible.
 
-**Effektek és képminőség**
+### Effects and picture quality
 
-- A **Színátmenet** effekt rajza az eredeti Picasáéhoz igazodott. Eddig
-  erősebb beállításokon látványosan mást adott.
-- Az **indexképek** a Picasa saját kicsinyítő eljárásával készülnek: a
-  nagy kicsinyítések kevésbé recések, a részletek tisztábbak. A már
-  elkészült indexképek viszont a régiek maradnak: az új eljárás azokon
-  csak akkor látszik, ha maga a fénykép megváltozik.
-- A **Képregény** effekt számottevően gyorsabb lett; a rajza
-  gyakorlatilag változatlan.
-- Windowson néha nem azzal a simítással jelentek meg a bélyegképek az
-  importálás, a duplikátum-kereső és a névtelen arcok ablakában, mint a
-  rácsban. Ez megszűnt.
+- **Graduated Tint** now looks like the original Picasa. Stronger settings used to produce a noticeably different result.
+- Thumbnails now use the original Picasa downsampling method, so large reductions look less jagged and show clearer details. Existing thumbnails remain as they are; the new method is visible for them only after the picture changes.
+- **Comicize** is noticeably faster, with virtually no change to its appearance.
+- On Windows, thumbnails sometimes used different smoothing in the importer, duplicate finder, and unnamed-face window than in the grid. This is fixed.
 
-**Kollázs és film**
+### Collages and movies
 
-- A kollázs vagy film mentése **nem írja át többé a mappa
-  Picasa-adatait**. Eddig egy mentés a mappa `.picasa.ini` fájljának
-  minden sorát átírhatta: a régebbi, nem Unicode fájlokban az ékezetes
-  feliratok kérdőjelekre romlottak, és a Picasa-adatok fejléce
-  megkettőződhetett a fájlban. A meglévő sorok mostantól változatlanul
-  maradnak.
+- Saving a collage or movie no longer rewrites the folder's Picasa data. It used to rewrite every line in <code>.picasa.ini</code>. In older non-Unicode files, accented captions turned into question marks, and the Picasa data header could be duplicated. Existing lines are now left unchanged.
 
 ## 2026-09-07
 
-**Néző: nagyítás**
+### Viewer: zoom
 
-- A nagyítás három vezérlője (**illesztés**, **tényleges méret**,
-  **csúszka**) az **alsó eszközsávba** került, a panelkapcsolók elé.
-- A **tényleges méret** mostantól a kép **valódi képpontjait** használja.
-  Eddig egy belső korlát miatt három-négyszeresére is nagyíthatott.
-- A csúszka **közepe pontosan a 100 %**, és meg is akad ott, hogy el
-  lehessen találni; a jobb széle a négyszeres nagyítás.
+- The three zoom controls - Fit, **Display Photo at actual size**, and the slider - have moved to the bottom toolbar, before the panel buttons.
+- **Display Photo at actual size** now uses the picture's real pixels. An internal limit used to allow zooming in three or four times too far.
+- The slider's center is exactly 100% and snaps there, making it easier to find. Its right edge is 400%.
 
-**Néző: feliratsáv és információs csík**
+### Viewer: caption bar and information strip
 
-- A **feliratsáv** a kép alján végigfut, a felirat középen, a törlő gomb
-  a jobb szélén.
-- A **be-kikapcsoló** a kép bal alsó sarkában akkor is látszik, ha a sáv
-  ki van kapcsolva — eddig gyakorlatilag nem lehetett visszahozni.
-- A kék információs csíkban megjelent a **dátum** és a **Címkék**
-  felsorolás, és visszakerült a **hányadik kép** számláló.
+- The caption bar now runs along the bottom of the picture, with the caption in the center and the delete button at the right.
+- The on/off switch stays visible in the lower-left corner even when the bar is off; previously it was almost impossible to bring it back.
+- The blue information strip now shows the date and tags, and again shows the picture's position in the sequence.
 
-**Szerkesztés közben is elérhető a jobb oldali fiók**
+### The right-hand drawer is available while editing
 
-- A **Címkék**, **Emberek** és **Helyek** panel a szerkesztőben is
-  megnyílik. Eddig a gombjuk benyomódott, de nem történt semmi.
+- The Tags, People, and Places panels now also open in the editor. Previously their buttons looked pressed but nothing happened.
 
-**Szerkesztő**
+### Editor
 
-- Kilenc effekt-csempe **másik effektet ad, ha a Shiftet lenyomva tartod
-  a fülre váltáskor** — a felirat is átvált, tehát látod, mit kapsz.
-  Ilyen pár például az Élesítés → Élesítés (régi) és a Vignetta → Matt.
-  A teljes lista: [Effektek listája](features/effektek.md).
-- A vágás **képarány-listája** az eredeti Picasáéhoz igazodott: a
-  papírképek méretei centiméterben (5×8, 9×13, 10×15, 13×18, 20×25),
-  **A4**, és a képernyő-arányok **4:3**, **16:10**, **16:9**, **5:3**.
-- A **Képregény** effekt rajza közelebb került az eredeti Picasáéhoz.
+- Nine effect tiles now switch to another effect if you hold Shift while changing tabs. The label switches too, so you can see what you will get. Examples include Sharpen → Sharpen (legacy) and Vignette → Matte. See [Effects](features/effektek.md) for the full list.
+- The crop aspect-ratio list now matches the original Picasa: paper sizes in centimeters (5×8, 9×13, 10×15, 13×18, 20×25), A4, and screen ratios 4:3, 16:10, 16:9, and 5:3.
+- **Comicize** now looks closer to the original Picasa.
 
-**Könyvtár**
+### Library
 
-- A rács **nagyítója** mostantól a teljes felbontású képből mutat egy
-  darabot 1:1-ben — eddig a kicsinyített indexképet nagyította vissza.
-- A program felismeri a `.jpe` fényképeket és az `.mpeg` videókat is.
-- A **fájl idejét** a program az első beolvasáskor jegyzi fel, és utána
-  nem frissíti. Így a felvételi idő nélküli képek nem ugrálnak a rácsban
-  minden mentés vagy másolás után.
+- The grid's magnifier now shows a 1:1 crop from the full-resolution picture. It used to enlarge a reduced thumbnail.
+- The program now recognizes .jpe pictures and .mpeg videos.
+- The program records a file's timestamp on the first scan and does not update it later. Pictures without a capture date no longer jump around in the grid after each save or copy.
 
-**Fájlok és mentés**
+### Files and saving
 
-- A mentéskor készült **biztonsági másolat együtt mozog a képpel**:
-  átnevezés, áthelyezés és másolás után is működik a
-  **Visszaállítás**.
-- A másolat többé **nem ül rá** egy másik kép ottfelejtett biztonsági
-  másolatára — eddig előfordulhatott, hogy egy frissen másolt képhez egy
-  idegen kép régi változata tartozott „eredetiként".
-- Az egymás utáni mentések pillanatképei külön helyre kerülnek, így egy
-  önálló, `…2.jpg`-féle nevű képet nem lehet többé véletlenül egy másik
-  kép régi változatával felülírni.
+- A backup copy made when saving now moves with the picture. **Restore** still works after renaming, moving, or copying it.
+- A copy no longer takes over another picture's forgotten backup. Previously, a newly copied picture could end up with an unrelated picture's old version as its “original.”
+- Snapshots from successive saves are now stored separately, so a picture whose own name ends in something like <code>…2.jpg</code> cannot accidentally be overwritten by another picture's old version.
 
-**Hibák, amik eddig némán elvesztek**
+### Errors that used to disappear silently
 
-- Ha a mappa írásvédett vagy tele a lemez, a program **kiírja a hibát**,
-  ahelyett hogy a képernyőn már a mentett állapotot mutatná. Ez a mappa
-  leírásánál, a mappa dátumánál, a kulcsszavaknál és a **Minden effekt
-  beillesztése** parancsnál egyaránt így van.
-- A régi Picasa-adatfájlok beolvasásakor a sérült vagy összekevert
-  oszlopokat a program felismeri, és megnevezi a hibát, ahelyett hogy
-  rossz értéket hozna be.
+- If a folder is write-protected or the disk is full, the program now reports the error instead of showing a saved state on screen. This applies to folder descriptions, folder dates, keywords, and **Paste All Effects**.
+- When reading old Picasa data files, the program now detects damaged or mixed-up columns and reports the problem instead of importing a wrong value.
 
-**Tesztüzem**
+### Testing
 
-- A **Súgó ▸ Napló elküldése…** mostantól **mindig megkérdezi, hova
-  mentse** a naplót, megjegyzi a választott mappát, és a fájl útvonalát
-  a vágólapra másolja. Eddig egy beégetett hálózati mappába került, amit
-  a legtöbb gépről nem is lehetett elérni.
+- **Help** ▸ **Send Log...** now always asks where to save the log, remembers the selected folder, and copies the file path to the clipboard. It used to save to a hard-coded network folder that most computers could not access.
 
-**Apróságok**
+### Minor changes
 
-- A jelölőnégyzetes menüpontok felirata nem lóg rá a négyzetre.
-- A képtálca **További lehetőségek…** gombja megkapta a hiányzó ikonját.
-- Az ablak visszaállított mérete betartja az ablak legkisebb méretét,
-  így Windowson nem jön elő minden induláskor egy figyelmeztetés.
-- A **Beállítások ▸ E-mail** fülön a felirat az eredeti Picasa szava
-  lett: **Levelezőprogram**.
+- Labels in checkable menu commands no longer overlap their check boxes.
+- The Picture Tray's More... button now has its missing icon.
+- The restored window size now respects the minimum, so Windows no longer shows a warning every time the program starts.
+- The **Settings** ▸ **E-Mail** tab now uses the original Picasa wording for the mail-program choice.
 
 ## 2026-09-05
 
-**Nyomtatás**
+### Printing
 
-- Új **Nyomtató telepítése** gomb: a kiválasztott nyomtató saját
-  lapbeállító ablakát nyitja meg (papírméret, tájolás, margók), és amit
-  ott elfogadsz, azt a következő nyomtatás használja. PDF-be
-  nyomtatásnál a gomb szürke.
-- A nyomtató neve alatt egy sor kiírja, **milyen lapra** fogsz
-  nyomtatni: a papír neve, mérete milliméterben és a tájolása.
+- A new **Printer Setup** button opens the selected printer's own page setup window for paper size, orientation, and margins. Settings you accept there are used the next time you print. The button is disabled when printing to PDF.
+- A line under the printer name tells you what paper will be used: its name, size in millimeters, and orientation.
 
-**Szöveg a képen**
+### Text on pictures
 
-- A **betűméret** mostantól az eredeti Picasa tizenhat méretéből
-  választható (8-tól 96-ig), a korábbi százalékos beállítás helyett. A
-  méret a kép magasságához igazodik.
-- **Két hiba javult a mentésnél:** eddig a program minden feliratot
-  félkövérként mentett, a körvonal vastagsága pedig mindig elveszett.
-  Mostantól mindkettő úgy kerül a fájl mellé, ahogy beállítottad. A
-  **Körvonal vastagsága** csúszka folyamatosan állítható.
+- Font size now offers the original Picasa's sixteen sizes, from 8 to 96, instead of a percentage. The size follows the picture's height.
+- Two saving problems are fixed: captions used to be saved in bold every time, and outline thickness was always lost. Both are now saved as set. The **Outline thickness** slider can be adjusted continuously.
 
-**Szerkesztő**
+### Editor
 
-- Az effekt-csempék előnézete a kép **mostani állapotára** épül: ha már
-  fekete-fehérré tetted a képet, a csempék alapja is az. Eddig minden
-  csempe a nyers fotót mutatta.
-- Hét effekt-csúszka tartománya és alapértéke az eredeti Picasáéhoz
-  igazodott. Néhányuk mostantól **negatív irányba is húzható** — az
-  ellenkező hatásig —, ami eddig a felületről elérhetetlen volt.
+- Effect tile previews now use the picture's current state. If you have made it black and white, the tiles use that picture as their base. They used to show the raw photo.
+- The range and default values of seven effect sliders now match the original Picasa. Some can now be dragged in the negative direction for the opposite effect, which was not available in the interface before.
 
-**Billentyűk**
+### Keyboard
 
-- **Ctrl+0** a jobb oldali panelt kapcsolja be és ki, és megjegyzi,
-  melyik lap volt nyitva. **Ctrl+F** a keresőmezőre ugrik, **Ctrl+K** a
-  Címkék panelt nyitja.
-- A lapok között **Ctrl+Tab**, **Ctrl+Shift+Tab**, **Ctrl+←** és
-  **Ctrl+→** léptet (körbe), a **Ctrl+W** bezárja az aktuális
-  projektlapot.
-- Csúszkán a **+** / **=** növel, a **−** / **_** csökkent.
-- A menütételek nagy részén megjelent az **aláhúzott betű**, az eredeti
-  magyar Picasa szerint: **Alt**-tal együtt nyitja a menüt.
+- `Ctrl+0` opens and closes the right-hand panel and remembers which tab was open. `Ctrl+F` moves to the search field; `Ctrl+K` opens the Tags panel.
+- `Ctrl+Tab`, `Ctrl+Shift+Tab`, `Ctrl+←`, and `Ctrl+→` move between tabs in a loop. `Ctrl+W` closes the current project tab.
+- On a slider, **+** or `=` increases the value; `-` or `_` decreases it.
+- Most menu commands now have an underlined letter, as in the original Hungarian Picasa. Press it with `Alt` to open the menu.
 
-**Menük**
+### Menus
 
-- A duplikátum-kereső az **Eszközök ▸ Kísérleti** almenübe került, az
-  eredeti nevén: **Fájlok másodpéldányainak megjelenítése**. Az
-  adatbázis-áthelyezés felirata **Adatbázis helyének kiválasztása…**
-  lett.
-- A jelölőnégyzetes menütételek pipája nem hazudik többé: eddig
-  előfordult, hogy a pipa lekapcsolt, miközben a panel nyitva maradt.
+- The duplicate finder has moved under **Tools** ▸ **Experimental** and uses its original name, **Show Duplicate Files**. The database move command is now labeled **Choose database location...**.
+- Check marks on checkable menu commands now reflect their state. A check mark used to turn off while the panel remained open.
 
-**Könyvtár**
+### Library
 
-- A **WebP**-képeket a program mostantól észreveszi és indexeli.
-- A mappasorra rámutatva buborékban megjelenik a mappa **teljes
-  útvonala** — így megkülönböztethető két azonos nevű mappa.
-- A felvételi idő nélküli képeket tartalmazó mappák is **kapnak
-  dátumot** (a fájl idejéből), így nem maradnak dátum nélkül a rácsban.
-- A bal hasáb nem húzható az eredeti Picasáéhoz igazított alsó
-  határnál keskenyebbre.
-- Ha a kimeneti gombsor nem fér ki, a végén **További lehetőségek…**
-  gomb jelenik meg, alatta a kimaradt gombokkal.
+- The program now detects and indexes WebP pictures.
+- Point to a folder row to see the folder's full path in a tooltip, which helps distinguish folders with the same name.
+- Folders containing pictures without a capture date now get a date from the file timestamp, so they are no longer undated in the grid.
+- You can no longer drag the left pane narrower than the minimum used by the original Picasa.
+- If all output buttons do not fit, a More... button appears at the end of the row, with the remaining buttons below it.
 
 ## 2026-09-04
 
-**A súgó megnyílik a programból**
+### Help opens from the program
 
-- **F1**-et nyomva vagy a **Súgó ▸ Súgó - tartalom és tárgymutató**
-  menüponttal ez a súgó nyílik meg, internet nélkül is.
-- A súgóban **Vissza** és **Tartalom** gomb segít a mozgásban, a
-  szövegben lévő **kék hivatkozások** pedig megnyitják a hivatkozott
-  fejezetet.
-- A kereső mostantól **fejezetenként egy sort** ad, a fejezet címével és
-  egy rövid részlettel; ha a szó többször is előfordul, kiírja a
-  darabszámot. Korábban ugyanaz a cím ismétlődött a listában.
+- Press `F1` or choose **Help** ▸ **Help Contents and Index** to open this help, even when offline.
+- **Back** and **Contents** buttons help you navigate. Blue links in the text open the linked chapter.
+- Search now returns one row per chapter, with its title and a short excerpt. If a word appears several times, the number of matches is shown. Previously, the same title appeared repeatedly in the list.
 
-**Bal hasáb**
+### Left pane
 
-- A három nézet-kapcsoló — a **mappanézet módja**, az **Egyszerűsített
-  fanézet** és az **Indexképek megjelenítése a könyvtárban** — mostantól
-  **megmarad a következő indításig**. Eddig minden indításnál
-  alapállapotba esett.
-- Bekapcsolt indexképeknél a mappasorokon a sárga mappaikon helyett a
-  mappa fotóiból álló kis **kupac** látszik.
-- Az **Egyszerűsített fanézet** a **Nézet ▸ Mappanézet** almenü aljára
-  került, ahogy az eredeti Picasában is.
-- Bekapcsolt indexképeknél a hasáb sorai nem maradnak üresen.
-- A **Projektek** mappái nem szerepelnek kétszer a hasábban.
+- The three view options - folder view, **Simplified Tree View**, and **Show Thumbnails in Library** - are now remembered until the next start. Previously, they reset every time you opened the program.
+- With thumbnails on, folder rows now show a small stack of pictures from the folder instead of the yellow folder icon.
+- **Simplified Tree View** has moved to the bottom of **View** ▸ **Folder View**, as in the original Picasa.
+- Folder rows no longer stay empty when thumbnails are on.
+- **Projects** folders no longer appear twice in the pane.
 
-**Mozgófilm**
+### Movies
 
-- A **Célfájl** megadása már **nem kötelező**: ha üresen hagyod, a
-  program a Képek mappád `Picasa` almappáján belüli filmek-mappába ment,
-  a forrásmappa nevével, ütközésnél sorszámozva.
+- A **Target file:** is no longer required. Leave it blank and the program saves to a movies folder in the <code>Picasa</code> subfolder of your Pictures folder, using the source folder's name and a number if needed to avoid a conflict.
 
-**Képtálca**
+### Picture Tray
 
-- A tálcának **saját kijelölése** van: a tálcán egy képre kattintva
-  kijelölöd (Ctrl és Shift is működik), és a **Kijelölés eltávolítása**
-  ezekre hat, nem a rács kijelölésére.
+- The tray has its own selection. Click a picture in the tray to select it (Ctrl and Shift work too). **Remove Selection** now acts on those pictures, not the grid selection.
 
-**Helyek**
+### Places
 
-- A program megerősítést kér, ha **húsznál több** kép helyét
-  változtatnád meg, illetve ha **ötnél több** képről törölnéd a
-  geocímkét.
-- A helyadatok pontosabban kerülnek a `.picasa.ini`-be, így a windowsos
-  Picasa ugyanoda teszi a képet a térképen.
+- The program asks before changing the location of more than twenty pictures or removing geotags from more than five.
+- Location data is now written to <code>.picasa.ini</code> more accurately, so the Windows version of Picasa places the picture at the same location on the map.
 
-**Szerkesztő**
+### Editor
 
-- A **Régi effektek** fül bevezetője már nem állítja, hogy egyik örökölt
-  szűrő sem használható: a huszonegyből tizenhat ma is alkalmazható.
-- A **Filmszemcse** és az **Árnyalás** csempe az eredeti Picasa
-  elsődleges szűrőjét hívja; a Filmszemcse ezért csúszkás panelt nyit, és
-  lekerült róla a kék jelvény.
-- A szövegeszközben a választott **betűtípus** és a **félkövér** állás is
-  bekerül a `.picasa.ini`-be — eddig minden felirat félkövérként és
-  Ariallal íródott ki.
+- The introduction on the **Legacy Effects** tab no longer claims that none of the inherited filters can be used; sixteen of the twenty-one can still be applied.
+- **Film Grain** and **Tint** now call the original Picasa primary filter. Film Grain therefore opens a slider panel, and its blue badge is gone.
+- The chosen font and bold setting in the Text tool are now saved to <code>.picasa.ini</code>. Previously, every caption was written in bold Arial.
 
-**E-mail**
+### Email
 
-- Friss telepítésen az **első küldéskor** megjelenik a **Képek küldése
-  e-mailben** kérdés a „ne kérdezze meg újra" pipával. Eddig ez a
-  párbeszéd csak annak jött elő, aki előtte megnyitotta a Beállításokat.
+- On a fresh installation, **Send pictures by email** appears on the first send, with a “Don't ask again” check box. This dialog used to appear only if you had opened Settings first.
 
 ## 2026-09-03
 
-**Kollázs**
+### Collages
 
-- A **Képfeliratok megjelenítése** kapcsoló mostantól tényleg hat a kész
-  kollázsra. Eddig kikapcsolva is a képen maradt a Polaroid-szegélyre
-  írt felirat.
-- A feliratok ékezetes betűi helyesen jelennek meg. Korábban az „Ő”, „Ű”
-  és társaik kérdőjelre cserélődtek.
-- A felirat színe a háttérhez igazodik: világos alapon sötét szürke,
-  sötét alapon fehér — így sötét hátterű kollázson is olvasható marad.
-  A felirat mérete és helye is az eredeti Picasáéhoz igazodik.
-- A **Rács vastagsága** csúszka húzása már nem akasztja meg a felületet
-  mozaiknál és képkockamozaiknál: az átrendezés akkor fut le, amikor
-  megállsz a csúszkával.
+- **Show Captions** now affects the finished collage. Previously, captions written on Polaroid borders stayed visible even after you turned it off.
+- Accented letters in captions now appear correctly. They used to be replaced by question marks.
+- Caption color now follows the background: dark gray on a light background and white on a dark one, so captions remain readable on a dark collage. Caption size and position now match the original Picasa too.
+- Moving the **Grid Spacing** slider no longer freezes the interface for Mosaic and Frame Mosaic. Rearranging happens after you stop moving the slider.
 
-## 2026-09-02 — a súgó első kiadása
+## 2026-09-02 - first help release
 
-Ez a súgó első teljes változata. Nem egy adott frissítéshez tartozik,
-hanem a program mai állapotát írja le (0.8-as sorozat).
+This is the first complete version of the help. It describes the current state of the program, rather than one specific update (the 0.8 series).
 
-Amit a PicasaPy ma tud:
+What PicasaPy can do today:
 
-- **Könyvtár** — figyelt mappák, három mappanézet, albumok,
-  gyűjtemények, projektek, rejtett képek, elérhetetlen mappák kezelése.
-- **Nézegetés** — egyképes néző összehasonlító móddal, diavetítés,
-  videólejátszás.
-- **Keresés** — fájlnév, felirat, címke és mappanév szerint, szín
-  szerinti keresés (`szín:kék`), négy szűrő az eszköztáron, hasonló
-  képek keresése.
-- **Rendszerezés** — csillagok, képfeliratok, címkék és gyorscímkék.
-- **Emberek** — arckeresés, arccsoportosítás, névadás, mellőzött arcok,
-  Emberek panel.
-- **Helyek** — térképes geocímkézés, Google Earth-export.
-- **Szerkesztő** — hét fül: gyakori javítások, finomhangolás és négy
-  effektfül, plusz a régi effektek olvasása. Vágás, kiegyenesítés,
-  vörösszem, retusálás, szövegeszköz, hisztogram.
-- **Csoportos munka** — csoportos szerkesztés, effektus-vágólap,
-  nem-destruktív forgatás.
-- **Mentés** — mentés biztonsági másolattal, mentés másként, másolat
-  mentése, visszaállítás, utolsó mentés visszavonása.
-- **Ki- és bevitel** — importálás forrásból, exportálás mappába,
-  HTML-oldal készítése, nyomtatás (papírra és PDF-be), indexkép-nyomtatás,
-  küldés e-mailben.
-- **Létrehozás** — kollázs hat elrendezéssel, mozgófilm.
-- **Karbantartás** — duplikátum-kereső, mappakezelő, adatbázis
-  áthelyezése és tömörítése.
-- **Megjelenés** — sötét téma, megjelenítési módok, magyar és angol
-  nyelv.
+- **Library** - watched folders, three folder views, albums, collections, projects, hidden pictures, and unavailable folders.
+- Viewing photos - single-picture viewer with comparison mode, slideshow, and video playback.
+- **Search** - by filename, caption, tag, or folder name; search by color (such as <code>color:blue</code>); four toolbar filters; and similar-picture search.
+- Organizing - stars, picture captions, tags, and quick tags.
+- **People** - face search and grouping, naming, ignored faces, and the People panel.
+- **Places** - map-based geotagging and Google Earth export.
+- Editor - seven tabs: common fixes, fine tuning, four effect tabs, and legacy effects. Crop, straighten, redeye, retouch, text tool, and histogram.
+- Batch work - batch editing, effect clipboard, and nondestructive rotation.
+- Saving - saving with backups, Save As, saving a copy, restoring, and undoing the last save.
+- Import and export - import from source, export to folder, create an HTML page, print to paper or PDF, print contact sheets, and send by email.
+- **Create** - collages with six layouts and movies.
+- Maintenance - duplicate finder, Folder Manager, moving and compacting the database.
+- Appearance - dark theme, display modes, and Hungarian and English languages.
 
-Amit még nem tud, azt a
-[Ami még nem érhető el](features/meg-nem-erheto-el.md) lap sorolja fel.
+See [Features not yet available](features/meg-nem-erheto-el.md) for a list of things PicasaPy cannot do yet.

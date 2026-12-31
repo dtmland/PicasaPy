@@ -50,7 +50,7 @@ from support.qt_wait import wait_for_signal
 _APP_DIR = Path(picasapy.app.__file__).parent
 _MENU_QML = _APP_DIR / "qml" / "PicasaPy" / "PicasaFileMenu.qml"
 _DIALOG_QML = _APP_DIR / "qml" / "PicasaPy" / "AddFileDialog.qml"
-_TS_PATH = _APP_DIR / "i18n" / "picasapy_hu.ts"
+_TS_PATH = _APP_DIR / "i18n" / "picasapy_en.ts"
 
 
 def _elem(root, nev):

@@ -146,13 +146,16 @@ class TestOriginalWording:
         assert 'qsTr("Move Files")' in source
 
     def test_hungarian_translation_matches_the_original_wording(self):
-        ts = (QML_DIR.parents[1] / "i18n/picasapy_hu.ts").read_text(
+        ts = (QML_DIR.parents[1] / "i18n/picasapy_en.ts").read_text(
             encoding="utf-8"
         )
-        assert "Másodpéldányok átnevezése" in ts
-        assert "Másodpéldányok kihagyása" in ts
-        assert "Ez a mappa már tartalmaz azonos nevű fájlokat." in ts
-        assert "Átnevezi vagy átugorja ezeket?" in ts
+        for source in (
+            "Rename Duplicates",
+            "Skip Duplicates",
+            "This folder already contains files with the same name.",
+            "Would you like to rename or skip these files?",
+        ):
+            assert f"<translation>{source}</translation>" in ts
 
 
 class TestQmlWiring:

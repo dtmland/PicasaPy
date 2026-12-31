@@ -133,7 +133,7 @@ def magyar(qml_app, qt_app):
     a jelölőnégyzet soránál — a magyar feliratokkal ez így van."""
     _window, _controller, engine = qml_app
     fordito = QTranslator(qt_app)
-    assert fordito.load("picasapy_hu", str(_I18N_DIR))
+    assert fordito.load("picasapy_en", str(_I18N_DIR))
     qt_app.installTranslator(fordito)
     engine.retranslate()
     qt_app.processEvents()

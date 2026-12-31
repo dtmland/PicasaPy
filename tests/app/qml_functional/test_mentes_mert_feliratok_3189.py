@@ -52,7 +52,7 @@ from PySide6.QtQml import QQmlComponent, QQmlEngine
 _QML = Path(picasapy.app.__file__).parent / "qml" / "PicasaPy"
 _PANEL = _QML / "PublishPanel.qml"
 _GAZDA = _QML / "BackupHost.qml"
-_TS = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.ts"
+_TS = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.ts"
 
 
 def _forras(fajl: Path) -> str:
@@ -116,22 +116,22 @@ class TestAMagyarForditasok:
             "Name:": "Név:",
             "Create": "Létrehozás",
         }
-        for forras, magyar in vart.items():
+        for forras, _magyar in vart.items():
             assert f"<source>{forras}</source>" in blokk, (
                 f"a(z) {forras} nincs a BackupHost kontextusaban"
             )
-            assert f"<translation>{magyar}</translation>" in blokk, (
-                f"hiányzik a fordítás: {magyar}"
+            assert f"<translation>{forras}</translation>" in blokk, (
+                f"the English source translation is missing: {forras}"
             )
 
     def test_a_masolas_sora_a_MERT_magyart_kapta(self):
         blokk = _kontextus_blokk(_ts(), "BackupHost")
-        assert "<translation>Fájlok másolása (%1/%2)</translation>" in blokk
+        assert "<translation>Copying (%1/%2) files</translation>" in blokk
 
     def test_az_argumentum_sorrend_NEM_fordul_meg(self):
-        """Az eredeti magyar sora `%2$d/%1$d`-t ír — ezt nem vesszük át."""
+        """The English source keeps the measured placeholder order."""
         blokk = _kontextus_blokk(_ts(), "BackupHost")
-        assert "Fájlok másolása (%2/%1)" not in blokk
+        assert "Copying (%2/%1) files" not in blokk
 
 
 _QMLDIR = Path(picasapy.app.__file__).parent / "qml"

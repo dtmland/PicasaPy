@@ -20,7 +20,7 @@ _TESZTEK = [f"tests/app/test_t{i}.py" for i in range(10)]
 _TARTALOM = {
     "tests/app/test_t0.py": "PhotoViewer betöltése",
     "tests/app/test_t1.py": "edit_controller.EditController",
-    "tests/app/test_t2.py": "picasapy_hu.ts fordítás",
+    "tests/app/test_t2.py": "picasapy_en.ts fordítás",
 }
 
 
@@ -44,7 +44,7 @@ def test_a_valtozott_tesztfajl_maga_is_fut():
 
 
 def test_forditas_valtozasnal_az_i18n_tesztek_futnak():
-    assert "tests/app/test_t2.py" in _valaszt(["src/picasapy/app/i18n/picasapy_hu.ts"])
+    assert "tests/app/test_t2.py" in _valaszt(["src/picasapy/app/i18n/picasapy_en.ts"])
 
 
 def test_kozos_tesztbeallitas_vagy_fuggoseg_a_teljes_keszletet_adja():

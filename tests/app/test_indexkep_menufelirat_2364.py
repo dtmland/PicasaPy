@@ -31,7 +31,7 @@ from pathlib import Path
 
 _GYOKER = Path(__file__).resolve().parents[2]
 _QML = _GYOKER / "src/picasapy/app/qml/PicasaPy/PicasaFolderMenu.qml"
-_TS = _GYOKER / "src/picasapy/app/i18n/picasapy_hu.ts"
+_TS = _GYOKER / "src/picasapy/app/i18n/picasapy_en.ts"
 
 #: az eredeti erőforrás angol szövege (az `&` gyorsítójel nélkül, ahogy a
 #: QML-ben a többi tételnél is)
@@ -57,5 +57,5 @@ def test_a_magyar_forditas_indexkepekkel_kezdodik() -> None:
         ts,
         re.S,
     )
-    assert talalat is not None, "a forrásszöveg nincs a magyar .ts-ben"
-    assert talalat.group(1) == MAGYAR
+    assert talalat is not None, "the source string is missing from the English catalog"
+    assert talalat.group(1) == FORRAS

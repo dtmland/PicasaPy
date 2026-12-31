@@ -27,7 +27,7 @@ _HU_TS = (
     / "picasapy"
     / "app"
     / "i18n"
-    / "picasapy_hu.ts"
+    / "picasapy_en.ts"
 )
 _OFFICIAL_ENGLISH = (
     "The images in the folder have been deleted, but the folder itself will not\n"
@@ -213,5 +213,3 @@ def test_hungarian_warning_uses_the_official_picasa_resource():
         assert "picasapy-origin-key: stringres:IDS_CANT_DELETE_FOLDER" in (
             message.findtext("extracomment") or ""
         ), f"{language}: hiányzik a hivatalos erőforráskulcs"
-        if language == "hu":
-            assert message.findtext("translation") == _OFFICIAL_HUNGARIAN

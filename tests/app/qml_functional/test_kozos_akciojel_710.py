@@ -110,7 +110,7 @@ class TestAUnicodeJelNemJonVISSZA:
 
 class TestASavForditasa:
     def test_a_ts_a_kulon_savfeliratokat_tartalmazza(self) -> None:
-        ts = ET.parse(_I18N / "picasapy_hu.ts")
+        ts = ET.parse(_I18N / "picasapy_en.ts")
         editor_toolbar = next(
             context
             for context in ts.findall("context")
@@ -120,14 +120,14 @@ class TestASavForditasa:
             uzenet.findtext("source"): uzenet.findtext("translation")
             for uzenet in editor_toolbar.findall("message")
         }
-        assert forditasok.get("APPLY") == "ALKALMAZ"
-        assert forditasok.get("CANCEL") == "MÉGSE"
+        assert forditasok.get("APPLY") == "APPLY"
+        assert forditasok.get("CANCEL") == "CANCEL"
 
     def test_a_forditott_qm_fajl_is_a_nagybetus_feliratot_adja(self) -> None:
         ford = QTranslator()
-        assert ford.load(str(_I18N / "picasapy_hu.qm")), "a magyar .qm nem tölthető be"
-        assert ford.translate("EditorToolBar", "APPLY") == "ALKALMAZ"
-        assert ford.translate("EditorToolBar", "CANCEL") == "MÉGSE"
+        assert ford.load(str(_I18N / "picasapy_en.qm")), "the English .qm could not be loaded"
+        assert ford.translate("EditorToolBar", "APPLY") == "APPLY"
+        assert ford.translate("EditorToolBar", "CANCEL") == "CANCEL"
 
 
 class TestAJelHELYE:

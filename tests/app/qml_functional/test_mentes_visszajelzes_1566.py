@@ -25,7 +25,7 @@ azokra szólnak.
 
 A fixture nem telepít `QTranslator`-t, tehát a `qsTr()` a FORRÁSSZTRINGET
 adja vissza (ugyanaz a helyzet, mint a #1527-nél). A magyar feliratot
-ezért az utolsó osztály közvetlenül a `picasapy_hu.ts`-ből méri.
+ezért az utolsó osztály közvetlenül a `picasapy_en.ts`-ből méri.
 
 ## A várt szöveg KIÍRT literál
 
@@ -269,7 +269,7 @@ class TestBukottMentesNemJelentKeszet:
 
 class TestMagyarFelirat:
     """4. A magyar szöveg — a fixture fordítás nélkül fut, ezért a
-    `picasapy_hu.ts`-ből mérve.
+    `picasapy_en.ts`-ből mérve.
 
     ⚠️ A két cím a MI DÖNTÉSÜNK, nem hivatalos Picasa-erőforrás: a
     `stringres` mentés-családjában (25 bejegyzés) folyamatjelzés,
@@ -293,7 +293,7 @@ class TestMagyarFelirat:
     def test_a_ket_uj_felirat_magyarul_is_megvan(self):
         ts = (
             Path(__file__).resolve().parents[3]
-            / "src" / "picasapy" / "app" / "i18n" / "picasapy_hu.ts"
+            / "src" / "picasapy" / "app" / "i18n" / "picasapy_en.ts"
         )
         gyoker = ET.parse(ts).getroot()
         forditasok: dict[tuple[str, str], str] = {}
@@ -306,7 +306,7 @@ class TestMagyarFelirat:
                 forditasok[(nev, forras)] = szoveg
 
         for kulcs, vart in self.VART.items():
-            assert kulcs in forditasok, f"{kulcs} nincs a picasapy_hu.ts-ben"
+            assert kulcs in forditasok, f"{kulcs} nincs a picasapy_en.ts-ben"
             assert forditasok[kulcs] == vart, (
                 f"{kulcs}: {forditasok[kulcs]!r} != {vart!r}"
             )

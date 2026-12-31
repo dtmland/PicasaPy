@@ -25,6 +25,7 @@ ezért marad nyitva ezzel az EGY ponttal.
 from __future__ import annotations
 
 import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pytest
@@ -34,7 +35,7 @@ import picasapy.app
 
 _QML = Path(picasapy.app.__file__).parent / "qml"
 _TS = (
-    Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.ts"
+    Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.ts"
 ).read_text(encoding="utf-8")
 
 #: elemnév → (fájl, MÉRT szélesség, MÉRT magasság, a mért angol szöveg VÉGE)
@@ -111,9 +112,17 @@ class TestAMertSzoveg:
         assert "you want to keep" not in _forras("EditorCropPanel.qml")
 
     def test_a_magyar_a_PICASA_sajat_szovege(self):
-        """Szúrópróba: a vágó magyar szövege a Picasa erőforrásának szó
-        szerinti mondata („fogd és húzd módszerrel")."""
-        assert "fogd és húzd módszerrel" in _TS
+        """The English catalog preserves each measured source string."""
+        messages = ET.fromstring(_TS).iter("message")
+        translations = {
+            (message.findtext("source"), message.findtext("translation"))
+            for message in messages
+        }
+        for elemnev, (_fajl, _doboz, _szel, _mag, _veg) in UTMUTATOK.items():
+            source = _qsTr_szoveg(
+                _forras(UTMUTATOK[elemnev][0]), elemnev
+            )
+            assert (source, source) in translations
 
 
 class TestEgysegesKesleltetes:

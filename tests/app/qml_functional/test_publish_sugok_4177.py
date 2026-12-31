@@ -186,7 +186,7 @@ def test_a_feliratok_es_a_sugok_hivatalos_magyarul_latszanak(
     assert utmutato.property("text").startswith("Check the folders you want to back up")
 
     translator = QTranslator(qt_app)
-    assert translator.load("picasapy_hu", str(_APP_DIR / "i18n")), (
+    assert translator.load("picasapy_en", str(_APP_DIR / "i18n")), (
         "a magyar .qm nem tölthető be"
     )
     qt_app.installTranslator(translator)

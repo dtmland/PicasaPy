@@ -1,79 +1,75 @@
-# Ami még nem érhető el
+# Features not yet available
 
-A PicasaPy menüi az eredeti Picasa 3.9 teljes szerkezetét követik, hogy
-ismerős legyen. Emiatt néhány olyan tétel is látszik, ami **még nincs
-bekötve** — ezek **szürkék**, és nem történik semmi, ha rájuk kattintasz.
+PicasaPy follows the complete menu structure of the original Picasa 3.9
+to make the interface familiar. Some items are therefore visible even
+though they are not connected yet. These items are disabled and do
+nothing when clicked.
 
-Ez a lap felsorolja, mi az, ami ma nem működik, hogy ne keresgélj
-fölöslegesen.
+This page lists what is currently unavailable so you do not have to
+search for it.
 
-> **A szürke szín magában nem jelenti, hogy egy funkció hiányzik.** A
-> működő menüpontok is szürkék, amikor **épp nem használhatók** —
-> mondjuk kijelölés nélkül, vagy a nézőben. Ilyenkor jelölj ki egy képet,
-> vagy térj vissza a könyvtárba, és a tétel felélesedik. Csak az van
-> tartósan szürkén, ami ezen a lapon szerepel.
+> A gray item is not necessarily a missing feature. Working commands
+> may also be disabled when they cannot be used in the current state,
+> for example when no photo is selected or while you are in the viewer.
+> Select a photo or return to the library and the command may become
+> available. Only items listed on this page remain disabled.
 
-## Még nem készült el
+## Not implemented yet
 
-(A **Súgó** menü tételei közül a **Súgó - tartalom és tárgymutató** az
-**F1** billentyűvel együtt, valamint a **Billentyűkódok** **működik**:
-az előbbi ezt a súgót nyitja meg — lásd [A beépített súgó](sugo.md) —,
-az utóbbi a működő gyorsbillentyűk listáját, lásd
-[Billentyűparancsok](billentyuk.md).)
+In the **Help** menu, **Help Contents and Index** (also available with
+`F1`) and the keyboard-shortcuts page work. The first opens this help;
+see [Built-in help](sugo.md). The other lists working shortcuts; see
+[Keyboard shortcuts](billentyuk.md).
 
-**Helyi menükben**
+### Context menus
 
-- Társítás a néző helyi menüjében — a könyvtárban, a kép helyi menüjében
-  viszont **működik**, lásd [Fájlműveletek](fajlmuveletek.md)
+The Open With command in the viewer's context menu is not implemented.
+It does work from the photo's context menu in the library; see
+[File operations](fajlmuveletek.md).
 
-**Beállítások**
+### Options
 
-A **Beállítások** párbeszéd nyolc füléből hat működik: az **Általános**,
-a **Fájltípusok**, az **E-mail**, a **Diavetítés**, a **Névcímkék** és a
-**Nyomtatás** (lásd [Beállítások](beallitasok.md)). A **Hálózat** fülön
-csak a naplózás működik. Szürke marad:
+Six of the eight tabs in **Options** work: **General**, **File Types**,
+**E-Mail**, **Slideshow**, **Name Tags**, and **Print**. On the
+**Network** tab, only logging works. These features are still disabled:
+See [Settings](beallitasok.md) for details.
 
-- a **Hálózat** fülön a proxy-beállítások (a két mező és az
-  **Hálózati beállítások automatikus észlelése** jelölőnégyzet),
-- a **Webalbumok** fül — a Picasa Webalbumok megszűnt szolgáltatás,
-- az **E-mail** fülön a **Szövegközi fotók és képfeliratok küldése
-  (csak Outlookban)** jelölőnégyzet.
+- Proxy fields and the **Automatically detect network settings**
+  checkbox on **Network**.
+- **Web Albums**, because Picasa Web Albums has been discontinued.
+- **Send inline photos and captions (Outlook only)** on **E-Mail**.
 
-## Megszűnt szolgáltatások — ezek nem is fognak elkészülni
+## Discontinued online services
 
-A Google 2016-ban leállította a Picasa online szolgáltatásait. Az alábbi
-menüpontok a szerkezet miatt látszanak, de mögöttük **nincs és nem is
-lesz** működő szolgáltatás:
+Google discontinued Picasa's online services in 2016. The matching
+menu structure remains for familiarity, but these services are not
+available and will not be implemented:
 
-- Importálás a Google Fotókból…
-- Papírképek rendelése…
-- Közzététel a Bloggeren…
-- Feltöltéskezelő…, Csoportos feltöltés…, Feltöltés
-- Az **Eszközök ▸ Feltöltés** almenü három tétele: Feltöltés a Google
-  Fotókba, Feltöltés közös szerkesztésű webalbumba, Feltöltés a YouTube
-  webhelyre. Az almenü kinyílik, de a tételei szürkék.
-- Feltöltés a Picasa Webalbumokba…, Feltöltés a Google Fotókba…,
-  Gyors feltöltés, Feltöltés tiltása, Online műveletek
+- Importing from Google Photos, ordering prints, and publishing to
+  Blogger.
+- Upload Manager, batch upload, and the legacy upload commands,
+  including uploads to Google Photos, shared Web Albums, and YouTube.
+- Picasa Web Albums upload, quick upload, disabling uploads, and other
+  online actions.
+- Picasa forums, online information, product release announcements,
+  privacy policy, and terms of service.
+- The Remote Desktop display mode, which was specific to Windows
+  Remote Desktop and is not useful here.
 
-Kivétel a képtálca zöld **Feltöltés a Google Fotókba** gombja: az
-működik, a saját Google-kliensed segítségével. Lásd
-[Feltöltés a Google Fotókba](google-fotok.md). A fenti menüpontok ettől
-még nem működnek.
-- Picasa-fórumok, Online információ, Termékkiadási tájékoztató,
-  Adatvédelmi irányelvek, Általános Szerződési Feltételek
-- Megjelenítési mód ▸ Távoli asztal — kifejezetten a windowsos távoli
-  asztalhoz készült, nálunk nincs értelme
+The Google account sign-in text at the right of the menu bar is also a
+remnant of the original layout and does not work.
 
-Ugyanezért nem működik a menüsor jobb szélén látható „Bejelentkezés
-Google Fiókkal" felirat sem — az csak az eredeti elrendezés része.
+The exception is the new Google Photos upload feature on the photo
+tray, which uses your own Google client. See
+[Upload to Google Photos](google-fotok.md). The legacy menu commands
+listed above remain unavailable.
 
-## Amit a program tud, de a felület még nem kínál
+## Supported by the program, but not exposed in the interface
 
-- **Virtuális albumok a `.picasa.ini`-ből** — a PicasaPy elolvassa és
-  változatlanul megőrzi őket, de böngészni még nem lehet bennük.
-- **Régi Picasa-adatbázis behozatala** — a nevek, a kulcsszavak és a
-  helyek átvétele már **működik** (**Eszközök ▸ Import a Picasából…**,
-  lásd [Importálás](importalas.md)); a régi adatbázis többi tartalmát
-  még nem emeljük át.
-- **Névjegyzék írása** — a régi Picasa névjegyzékét olvassuk, de írni még
-  nem tudjuk.
+- Virtual albums in `.picasa.ini` are read and preserved, but cannot
+  yet be browsed.
+- Importing an old Picasa database: names, keywords, and locations
+  can already be imported with **Tools**; see [Importing](importalas.md).
+  Other data from the old database is not transferred yet.
+- Writing contacts: PicasaPy can read the old Picasa contact list,
+  but cannot write to it.

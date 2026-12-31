@@ -1,578 +1,440 @@
-# Nézegetés: néző, diavetítés, videó
+# Viewing photos and videos
 
-## Az egyképes néző
+## The single-photo viewer
 
-A rácsban egy képre duplán kattintva megnyílik a néző. A kijelölt
-képet a **Nézet ▸ Szerkesztési nézet** (Ctrl+3) vagy a **Kép ▸
-Megjelenítés és szerkesztés** is megnyitja. Kilépni a **Vissza a
-könyvtárhoz** gombbal vagy az Esc billentyűvel tudsz. A gomb fölé állva
-a súgója is elmondja, hova visz: *Vissza a rendezett indexképekhez*.
+Double-click a photo in the grid to open it in the viewer. You can also
+choose **View** ▸ **View and Edit** (Ctrl+3), or **Picture** ▸ **View and
+Edit**. Return to the library with **Return to organized thumbnails** or
+Esc. The button's tooltip explains where it goes.
 
-Az **Enter** is visszavisz a könyvtárba, ha egyetlen állóképet nézel, és
-épp nincs nyitva szerkesztőeszköz. Ha az alábbi egykattintásos kilépés be
-van kapcsolva, vagy videót, illetve két képet nézel egymás mellett, az
-Enter ehelyett a következő képre lép.
+Enter also returns to the library when one still picture is open and no
+editing tool is active. If single-click exit is enabled, or you are
+viewing a video or two photos side by side, Enter advances to the next
+photo instead.
 
-Ha a **Beállítások ▸ Általános** lapon bekapcsolod a **Szerkesztési
-nézetből való kilépés egy kattintással** jelölőt, az állóképen egyetlen
-kattintás is visszavisz a könyvtárba. A program megvárja a dupla kattintás
-idejét, és a dupla kattintás ilyenkor szintén kilép — Windowson is, és
-a néző utána nem nyílik meg újra. Nem lép ki, ha két kép
-látszik egymás mellett, vagy ha a Kiegyenesítés nyitva van. Nagyított képen
-a húzás ilyenkor is pásztáz. Videónál ilyenkor a kép területén a lenyomás
-azonnal kilép, a jelölő nélkül pedig a dupla kattintás.
+On the **General** tab in **Settings**, enable the option to exit the
+editing view with one click to return to the library by clicking a still
+photo once. PicasaPy waits for the double-click interval first. A
+double-click also exits, including on Windows, without reopening the
+viewer. This does not apply to side-by-side photos or while Straighten
+is open. When zoomed in, dragging still pans the picture. In a video,
+pressing the picture area exits immediately when this option is enabled;
+otherwise a double-click exits.
 
-A néző alján és szélein a következőket találod:
+At the bottom and edges of the viewer:
 
-- **Előző kép** / **Következő kép** léptetés. Ha a gombot **nyomva
-  tartod**, a néző folyamatosan lép tovább, felengedéskor megáll; a mappa
-  szélén a léptetés magától leáll. Billentyűvel a **Ctrl+F9** indít ilyen
-  folyamatos léptetést: a néző képről képre halad, amint az előző betöltődött,
-  egészen a mappa végéig. Bármelyik kézi lapozás vagy a néző bezárása
-  megállítja.
-- **Filmszalag** a léptetőgombok között (lásd lentebb).
-- **Diavetítés indítása**.
-- **Arcok megjelenítése** (`F` billentyű) és **Arcok szerkesztése**
-  (Shift+`F`) — a képen felismert arcok keretei.
-- **Kiegyenesítés**, **Visszavonás**, **Újra** — gyors szerkesztő-gombok.
-- A kép bal alsó sarkában egy kis világos négyzet: ezzel kapcsolod be és
-  ki a **feliratsávot** (lásd [Képfelirat](csillag-felirat-cimke.md)). A
-  négyzet akkor is ott marad, ha a sáv ki van kapcsolva — ez az út
-  vissza.
+- **Previous Photo** and **Next Photo** move through the folder. Hold a
+  button to keep moving; release it to stop. Moving stops at the end of
+  the folder. Ctrl+F9 starts continuous advance: the viewer moves on as
+  each photo loads until it reaches the end. Manual navigation or
+  closing the viewer stops it.
+- A filmstrip between the navigation buttons shows nearby pictures.
+- The viewer has a button to start a slideshow.
+- **Show Faces** (F) and **Edit Faces** (Shift+F) show or change detected
+  face boxes.
+- **Straighten**, **Undo**, and **Redo** are quick editing controls.
+- A small pale square in the lower-left corner toggles the caption bar
+  (see [Captions](csillag-felirat-cimke.md)). The square remains visible
+  when the bar is hidden, so you can turn it back on.
 
-### Teljes képernyő: F11
+### Full screen: F11
 
-Az **F11** a nézőt teljes képernyőre váltja, és újra megnyomva visszaállítja
-az ablakot az előző méretére. A diavetítés a saját teljes képernyős
-állapotát kezeli, ott az F11 nem nyúl hozzá.
+F11 switches the viewer to full screen; press it again to restore the
+previous window size. A slideshow controls its own full-screen state.
 
-Az F11 a **könyvtárban** is működik, ahogy az eredeti Picasában: ott az
-egész programablak vált teljes képernyőre, a menüsor pedig addig
-elrejtőzik. Újra megnyomva az ablak visszakapja az előző méretét. Az
-Időrendben nem hat, és ha egy szövegmezőben (például a keresőben) állsz,
-a billentyű a mezőé marad.
+F11 also works in the library, as in the original Picasa: there the
+whole program window switches to full screen and the menu bar is hidden
+until you leave it. Press F11 again to restore the previous window size.
+It has no effect in Timeline, and while you are typing in a text field,
+such as the search field, the key stays with the field.
 
-A könyvtárból megnyitott kép a program ablakában jelenik meg, a néző nem
-vált magától teljes képernyőre. Az **Eszközök ▸ Fotómegjelenítő
-beállítása…** ablak **Teljes képernyős indítás** jelölője csak a fájlból
-indított egyszerűsített nézőre hat (lásd lentebb és
-[Beállítások](beallitasok.md)).
+A picture opened from the library appears in the program window; the
+viewer does not switch to full screen by itself. The full-screen startup
+option in **Configure Photo Viewer...** applies only to the simplified
+viewer started from a file (see below and [Settings](beallitasok.md)).
 
-### A filmszalag
+### The filmstrip
 
-A néző alsó sávjában, a két léptetőgomb között a mappa képeinek apró
-filmszalagja áll. Mindig **hét képnyi** hely van rajta, akkor is, ha a
-mappában kevesebb kép van, és az éppen látott kép **mindig a középső
-helyen** marad: léptetéskor a szalag mozdul, nem a kiemelés. A mappa elején
-és végén üres helyek töltik ki a széleket. Az aktuális képet **kétszínű
-keret** (kék, benne világosszürke) jelöli. A szalagot nem húzhatod; egy
-bélyegképre kattintva az a kép nyílik meg.
+The strip at the bottom of the viewer shows small pictures from the
+folder between the navigation buttons. It always reserves space for
+seven pictures, even in a smaller folder. The current picture stays in
+the center while the strip moves; empty positions appear at the folder's
+ends. A two-color frame marks the current thumbnail. You cannot drag
+the strip; click a thumbnail to open that picture.
 
-A **Ctrl+Delete** a lemezről törli az éppen látott képet (rákérdezéssel). A **Shift+Delete** a Kukát kihagyva, véglegesen törli, szintén
-rákérdezés után (lásd [Fájlműveletek](fajlmuveletek.md)).
-Ha a képet egy **albumból** vagy **Emberek albumból** nyitottad meg,
-akkor nem töröl a lemezről, hanem csak az albumból veszi ki a képet — a
-fájl megmarad. A nagy kép helyi menüjében ilyenkor a tétel felirata is
-**Eltávolítás az albumból**.
+Ctrl+Delete deletes the current picture from disk, after confirmation. Shift+Delete deletes it permanently, skipping the Trash, also after
+confirmation (see [File operations](fajlmuveletek.md)).
+When you opened it from an album or People album, this removes it from
+that album instead and leaves the file in place. The context-menu
+command then reads **Remove from Album**.
 
-A **Nézet ▸ Könyvtárnézet** is visszavisz a könyvtárba; a könyvtárban ez
-a tétel szürke.
+Choose **View** ▸ **Library View** to return to the library. This command
+is disabled while already in the library.
 
-### A menük a nézőben a megnyitott képre hatnak
+### Menus in the viewer
 
-Amíg a néző nyitva van, a **Fájl**, a **Szerkesztés** és a **Kép** menü
-parancsai — mentés, exportálás, átnevezés, törlés, elrejtés, forgatás, a
-csoportos szerkesztés effektjei, az effektek másolása és beillesztése,
-az arcok alaphelyzetbe állítása — **arra az egy
-képre** vonatkoznak, amit épp látsz. Ezért nem szürkék, és a rácsban
-hagyott kijelölésedhez nem nyúlnak; a kép elrejtése után a kijelölés is
-megmarad.
+While the viewer is open, commands in the File, Edit, and Picture menus
+act on the one picture currently displayed. This includes saving,
+exporting, renaming, deleting, hiding, rotating, applying batch-edit
+effects, copying or pasting effects, and resetting faces. The commands
+remain available and do not affect the selection left in the grid. If
+you hide the picture, the grid selection remains.
 
-Mentés vagy visszaállítás után a néző a lemezre írt, friss képet mutatja.
+After saving or reverting, the viewer displays the updated picture from
+disk. Right-click the picture to access the same commands as in the
+grid, including rotate, save, revert, hide, locate on disk, properties,
+and delete from disk.
 
-A képre jobbgombbal kattintva ugyanazok a parancsok érhetők el, mint a
-rácsban: forgatás, mentés, visszaállítás, elrejtés, keresés a lemezen,
-tulajdonságok, törlés a lemezről.
+## Open a picture from the file manager
 
-## Kép megnyitása a fájlkezelőből
+If you start PicasaPy with a picture file, such as with the file
+manager's Open with command or by giving the filename at startup (see
+[Getting started](../getting-started.md)), PicasaPy opens a simplified
+viewer instead of loading the library, much like the original Picasa
+Photo Viewer. The full-screen startup option in Settings applies only
+to this viewer.
 
-Ha a PicasaPy-t egy **képfájllal** indítod (a fájlkezelő **Megnyitás
-ezzel** parancsával, vagy indításkor a kép nevét megadva, lásd
-[Első lépések](../getting-started.md)), a program nem a könyvtárat
-tölti be, hanem rögtön a képet mutatja egy egyszerűsített nézőben, ahogy
-az eredeti Picasa Fotómegjelenítője. A **Beállítások** **Teljes
-képernyős indítás** jelölőnégyzete csak erre a nézőre hat.
+The viewer displays only the files you specified. If you supplied
+several, including files from different folders, use the arrows to move
+between them. The filmstrip and side panels for Properties, Tags,
+Places, and People are hidden. A separate toolbar at the bottom
+provides:
 
-A néző csak azokat a képeket mutatja, amelyeket megadtál; ha több képet
-adtál meg, akár különböző mappákból, a nyilakkal végiglépkedhetsz
-rajtuk. A felső sáv a filmszalaggal, valamint az oldalsó panelek
-(Tulajdonságok, Címkék, Helyek, Emberek) ilyenkor nem látszanak. Alul egy saját eszközsáv áll:
+- **Zoom In**, **Zoom Out**, and **Zoom to 1:1**;
+- **Edit in PicasaPy**, which closes this viewer and starts the full
+  application with your library;
+- **Previous Photo**, **Play Slideshow**, and **Next Photo**;
+- **Rotate Counterclockwise**, **Rotate Clockwise**, and **Star**. A
+  starred photo shows its star in the viewer; the Star button toggles
+  the mark;
+- a button that opens the picture's context menu.
 
-- **Nagyítás**, **Kicsinyítés** és **Nagyítás 1:1 méretre**;
-- **Szerkesztés a PicasaPy-ban** - bezárja ezt a nézőt, és
-  elindítja a teljes programot a könyvtáraddal;
-- **Előző fotó**, **Diavetítés lejátszása**, **Következő fotó**;
-- **Forgatás balra**, **Forgatás jobbra** és **Csillag**: a csillagos
-  kép a nézőben is csillaggal látszik, és a **Csillag** gomb leveszi
-  róla, a csillag nélküliről pedig felteszi;
-- a **Kattintson ide a további opciókért** gomb a kép helyi menüjét
-  nyitja meg.
+**Quick Upload** is disabled because Picasa's online services have been
+discontinued. Close the simplified viewer, for example with Esc, to
+continue in the normal library view.
 
-A **Gyors feltöltés** gomb szürke: a Picasa online szolgáltatásai
-megszűntek, ez nem is fog működni.
+## Compare two photos side by side
 
-Az egyszerűsített néző bezárásakor (például **Esc**-kel) a program a megszokott
-könyvtárnézettel folytatódik.
+Three view controls beside the playback button at the bottom of the
+viewer choose how many pictures to show:
 
-## Két kép egymás mellett
-
-A néző alsó sávjában, a **Lejátszás** gomb előtt három kis szegmens áll
-egymás mellett. Ezek döntik el, hány kép látszik:
-
-| szegmens | mit csinál |
+| Control | What it does |
 |---|---|
-| **Csak egy kép megjelenítése** | a szokásos, egyképes nézet — ez az alapállás |
-| **Két különböző kép megjelenítése** | két **különböző** kép egymás mellett — válogatáshoz |
-| **Ugyanazon kép megjelenítése kétszer** | ugyanaz a kép kétszer, **két önálló szerkesztéssel** — két változatot próbálhatsz ki egymás mellett |
+| **Show only one picture** | The normal single-photo view. |
+| **Show two different pictures** | Two different photos side by side for comparison. |
+| **Show the same picture twice** | Two independent edits of one photo, shown together. |
 
-A **Két különböző kép megjelenítése** a válogatásra való: két felvétel
-egymás mellett, és eldöntöd, melyik a jobb. Bekapcsolva **bal oldalon az
-eddig látott kép** áll, jobb oldalon a **következő** a filmszalag
-sorrendje szerint (ha nincs következő, az előző) — és a **bal oldal a
-kijelölt**. Egymás alatti elrendezésben a felső a kijelölt.
+In the two-different-photo view, the earlier photo is on the left and
+the next photo in filmstrip order is on the right (or the previous one
+if there is no next photo). The left side is selected; in a vertical
+layout, the top is selected. Both photos show their saved edits, just as
+they do in the grid.
 
-Mindkét kép a **mentett szerkesztéseivel** látszik, ugyanúgy, mint a
-rácsban.
+Two more controls appear:
 
-Ha két kép látszik, megjelenik mellettük két további szegmens:
+- **Switch focus between the pictures** selects the active side. Its
+  upper corner displays **Selected**.
+- **Switch between horizontal and vertical layout** places the photos
+  side by side or one above the other.
 
-- **Fókusz váltása a képek között** — ezzel jelölöd ki, melyik oldal az
-  aktív. Az aktív oldal felső sarkában **Kijelölve** felirat áll.
-- **Váltás a vízszintes és a függőleges elrendezés között** — a két kép
-  egymás mellett vagy egymás alatt.
+The selected side determines where commands apply. Editing effects,
+undo, saving, zoom, face boxes, and editor tools such as crop, retouch,
+text, and red-eye work on that photo. The blue information bar also
+describes the selected photo. Navigation, captions, mirroring, and
+Ctrl+Delete affect the selected side only; the other photo stays in
+place. Both photos are highlighted in the filmstrip. Click a thumbnail
+to replace the active side's photo, or click the other photo to switch
+focus.
 
-A kijelölt oldal nem csak jelzés: **minden parancs arra hat**. A
-szerkesztő effektjei, a visszavonás és a mentés a kijelölt oldal képét
-módosítja, és az albumba is az kerül. Ugyanígy a **nagyítás**, az
-**arckeretek** és a szerkesztő eszközei (vágás, retusálás, szöveg,
-vörösszem) is a kijelölt oldal képén dolgoznak, és az alsó **kék
-információs sáv** is arról ír.
+### Two edits of one photo
 
-Ez a **lapozásra** (**Előző kép** / **Következő kép**, a nyilak), a **felirat**
-beírására és törlésére, a **tükrözésre** és a **Ctrl+Delete** törlésre is
-igaz: ilyenkor a kijelölt oldal képe lép tovább, kap feliratot, tükröződik
-vagy törlődik, a másik oldal pedig nem mozdul. A feliratsáv is a kijelölt
-oldal feliratát mutatja.
+This mode begins with the same current photo on both sides. Edit one,
+switch focus, and try a different edit on the other. The edits remain
+independent and are kept in memory until you choose which version to
+save to disk.
 
-A képek közt a filmszalagon válogatsz: mindkét megjelenített kép kiemelve
-látszik ott, és egy bélyegképre kattintva **az aktív oldal** képét
-cseréled le.
+When you switch focus, unfinished work stays with its side. Painting an
+effect with a brush, for example, remains available when you return to
+that side. Switching focus closes any open tool: crop, straighten,
+retouch, red-eye, or text.
 
-Fókuszt kétféleképp váltasz: a **Fókusz váltása a képek között**
-szegmenssel, vagy egyszerűen **rákattintasz a másik képre**.
+### Confirming an open editing tool
 
-### Ugyanaz a kép kétszer: két változat egymás mellett
+If you have made changes in an editing tool, PicasaPy asks before
+discarding them. The confirmation dialog lets you apply the changes as
+if you had chosen **Apply**, or discard them. You can also choose not to
+be asked again and always apply changes.
 
-Ebben a módban **mindkét oldal ugyanazt a képet mutatja**, és mindkettő a
-kép **mostani** állapotával indul. Innentől a két oldal **külön-külön
-szerkeszthető**: állítsd be az egyiket, váltsd át a fókuszt, és próbálj
-ki valami mást a másikon — a kettő egymás mellett látszik, tehát
-összevetheted őket.
+This can happen when entering a side-by-side mode or switching focus.
+When switching focus, **Cancel** is also available; it leaves the tool
+open and keeps the current side selected. Straighten closes without a
+prompt.
 
-A szerkesztő mindig a **kijelölt** oldalt módosítja. A másik oldal
-változatai közben **csak a memóriában** élnek: a lemezre az kerül, amit a
-végén megtartasz.
+### Leave side-by-side mode
 
-A **fókusz váltásakor** a félbehagyott munkád az oldalánál marad: ha az
-egyik oldalra **ecsettel festettél** egy effektet, és átváltasz, a
-festés ott marad, ahol hagytad, és visszaváltva folytathatod. A
-váltáskor viszont **bezárul a nyitott eszköz** — a vágás, a döntés, a
-retusálás, a vörösszem-javítás és a szövegbeírás.
+If the two sides have different edits, PicasaPy asks which version to
+keep when you leave this mode, navigate to another photo, exit the
+viewer, or close the application. In a horizontal layout, choose Left
+or Right; in a vertical layout, choose Top or Bottom. Enter confirms
+the selected side. **Cancel** returns to the comparison with both
+versions intact. If only one side was edited, or both sides ended up
+the same, PicasaPy keeps the edited version without asking. Videos
+cannot be compared in this mode.
 
-### Amikor a program megkérdezi, mi legyen a nyitott eszközzel
+## Zoom in the viewer
 
-Ha egy eszközben már **dolgoztál is** — kijelölted a vágókeretet,
-megjelöltél egy retusálandó pontot vagy egy vörös szemet, vagy
-elhelyezted a szöveget —, a program nem dobja el szó nélkül. Megjelenik a
-**Szerkesztés jóváhagyása** ablak: „Elfogadja az aktuális kép
-módosításait?"
+The zoom controls are on the bottom toolbar, before the panel buttons:
+**Fit Photo inside viewing area**, **Display Photo at actual size**, and
+a zoom slider between them and beyond. The slider's center is exactly
+100% (1:1); the right end is 4×. It snaps to actual size. You cannot
+zoom out below the fitted view or in beyond 4×.
 
-- **Módosítások alkalmazása** — a program úgy zárja le az eszközt,
-  mintha az **Alkalmaz** gombjára kattintottál volna;
-- **Módosítások elvetése** — az eszköz munkája elvész;
-- a **Ne kérdezzen újból, mindig fogadja el a módosításokat** pipával
-  legközelebb kérdés nélkül alkalmazza.
+Drag a zoomed picture to pan it. Double-click to return to the fitted
+view. If single-click exit is enabled, the double-click instead exits
+the viewer. Zoom is unavailable for video and while cropping.
 
-Ez a kérdés kétszer jöhet elő: amikor **belépsz** a kettős nézet
-valamelyik módjába, és amikor **fókuszt váltasz** a két oldal közt. A
-kettő közt egy különbség van: fókuszváltásnál van **Mégse** gomb is — a
-Mégse visszalép, az eszköz nyitva marad, a fókusz nem vált. A módba
-lépéskor Mégse nincs.
+### Navigator
 
-A **Kiegyenesítés** csúszkája nem tartozik ide: az kérdés nélkül
-bezárul.
+When zoomed beyond the fitted view, a small navigator appears in a
+corner of the picture. It shows the whole picture, with a blue frame
+around the visible area and the rest dimmed. The zoom level appears
+below it. Drag the frame to move around the zoomed picture. Click the
+× in the corner to hide the navigator. It appears again after you return
+to the fitted view and zoom in once more.
 
-### Amikor kilépsz a módból
+Editing tools can also work while zoomed: the legacy eye-effect brush,
+red-eye, retouch, text, and face marking follow the pointer over the
+zoomed picture. If no tool is open, dragging pans. In the comparison
+view, click the other picture to switch focus. Straighten's Apply and
+Cancel controls and slider remain usable. Tools that affect the whole
+picture start in the fitted view and leave it there when closed.
 
-Ha a két oldalt **másképp** szerkesztetted, a program megkérdezi,
-melyiket tartsa meg. Ez akkor jön elő, amikor elhagyod ezt a módot:
-másik nézetre váltasz, továbblapozol, kilépsz a nézőből vagy bezárod a
-programot.
+The viewer loads a picture at its actual dimensions and does not enlarge
+small pictures first. This saves memory for small and tall phone photos
+and helps avoid graphics-texture limits.
 
-A **Szerkesztett változatok kiválasztása** ablak ezt írja: „A képnek két
-szerkesztett változata van. Melyiket szeretné megtartani?" A két gomb azt
-mondja meg, **hol** van a változat: vízszintes elrendezésben **Bal** és
-**Jobb**, egymás alatti elrendezésben **Fent** és **Lent**. Az Enter a
-kijelölt oldalt választja.
+## Blue information bar
 
-- A **Mégse** nem dob el semmit: a kettős nézet nyitva marad, mindkét
-  változattal, és folytathatod.
-- A **Ne kérdezzen újra, mindig használja a kijelölt képet** pipával
-  legközelebb kérdés nélkül a kijelölt oldal marad meg.
+In the library, the blue bar describes the selection. In the viewer it
+describes the current photo, or the selected side in comparison mode:
+folder and filename, date, pixel dimensions, file size, position in the
+folder, and tags.
 
-Ha csak az egyik oldalt szerkesztetted, vagy a kettő ugyanoda jutott,
-nincs kérdés: a program magától azt tartja meg, amit szerkesztettél.
+If the text does not fit, the folder name is first removed from the
+filename. If that is not enough, the middle of the filename is replaced
+by an ellipsis; its start and end, including the extension, remain
+visible. Other information is not shortened.
 
-Videónál a kettős nézet nem használható.
+## Slideshow
 
-## Nagyítás a nézőben
+Start a slideshow from **View** ▸ **Slideshow**, **Folder** ▸ **View
+Slideshow**, the viewer's slideshow button, or Ctrl+4. It fills the
+entire application window. The menu bar, toolbar, and photo tray hide
+until you exit.
 
-A nagyítás három vezérlője az **alsó eszközsávban** van, a
-panelkapcsolók előtt:
-
-- **Beillesztheti a fotót a megjelenítési területbe** — a teljes kép
-  belefér az ablakba;
-- **Fotó megjelenítése tényleges méretben** — a kép a saját képpontjain,
-  1:1-ben;
-- **nagyítás-csúszka** — a kettő közt és azon túl.
-
-A csúszka bal széle az illesztett nézet, a **közepe pontosan a tényleges
-méret** (100 %), a jobb széle a négyszeres nagyítás. A csúszka megakad a
-tényleges méretnél, hogy pontosan el lehessen találni. Ennél kisebbre és
-nagyobbra nem lehet állítani.
-
-A nagyított képet egérrel húzva mozgatod. A képre duplán kattintva
-visszaugrik az illesztett nézetbe. (Ha az egykattintásos kilépés be van
-kapcsolva, a dupla kattintás helyette kilép a nézőből — lásd fent.)
-Videónál és vágás közben a nagyítás nem használható.
-
-### A navigátorablak
-
-Amint a képet az illesztett nézetnél jobban felnagyítod, a kép sarkában
-egy kis **navigátorablak** jelenik meg: benne az egész kép kicsiben, a
-pillanatnyilag látható rész kék kerettel, a többi elsötétítve. Alatta a
-nagyítás mértéke áll, például „Nagyítás: 250%". A **keretet húzva** a
-nagyított képen is arra a részre lépsz. Az ablak sarkában lévő **×**
-elrejti; legközelebb akkor jön elő újra, ha a képet visszaállítod az
-illesztett nézetre, és ismét nagyítasz.
-
-Nagyított nézetben is használhatók a szerkesztő eszközei: a **Vámpírszem**
-ecsete, a **vörösszem**, a **retusálás**, a **szöveg** és az **arcjelölés**
-egérrel dolgozik a nagyított képen, és ha egyik eszköz sincs nyitva, a
-húzás pásztáz. Kettős nézetben a másik képre kattintva váltasz fókuszt.
-A **Kiegyenesítés** sávjának **ALKALMAZ** és **MÉGSE** gombja és csúszkája
-is egérrel használható nagyítva. Kiegyenesítéskor és a többi, a teljes
-képre ható eszköznél a kép megnyitáskor az illesztett nézetre áll, és
-bezárás után is ott marad.
-
-A néző a képet a **tényleges méretéből** tölti be, és kis képet nem
-nagyít fel előre. Így a kis képek és a magas álló képek (például a telefonos
-9:16-osok) kevesebb memóriát visznek, és a gyengébb grafikus kártyákon sem
-lépik át a textúra-korlátot.
-
-## A kék információs sáv
-
-Az alsó sáv kék csíkja a könyvtárban a kijelölésről ír; **a nézőben az
-éppen látott képről** — kettős nézetben a **kijelölt oldal** képéről —,
-ebben a sorrendben: a mappa neve és a fájlnév, a kép dátuma, a felbontás
-képpontban, a fájl mérete, a **hányadik kép** a mappában, végül a
-**Címkék:** felsorolás.
-
-Ha a szöveg nem fér ki — kisebb ablakban vagy hosszú fájlnévnél —, két
-lépésben rövidül:
-
-1. elmarad a fájlnév elől a **mappanév**;
-2. ha még mindig hosszú, a **fájlnév közepébe** kerül három pont. Az
-   eleje és a vége megmarad, tehát a kiterjesztés is látszik.
-
-A többi adat nem rövidül.
-
-## Diavetítés
-
-Indítás: **Nézet ▸ Diavetítés**, a **Mappa ▸ Diavetítés megtekintése**,
-a néző gombja, vagy a **Ctrl+4** billentyű.
-
-A vetítés teljes képernyőre vált, és a program **egész ablakát** kitölti:
-a menüsor, az eszköztár és a képtálca a vetítés idejére eltűnik,
-kilépéskor visszajön. Vezérlés közben:
-
-| billentyű | mit csinál |
+| Key | Action |
 |---|---|
-| Szóköz | szünet / folytatás |
-| → vagy ↓ | következő kép |
-| ← vagy ↑ | előző kép |
-| 1-9 | a megjelenítési idő ennyi másodperc (a 0 egy másodpercet ad) |
-| Pause | szünet lejátszás közben |
-| Play (médiabillentyű) | folytatás szünetben |
-| Esc | kilépés |
+| Space | Pause or resume |
+| Right or Down arrow | Next photo |
+| Left or Up arrow | Previous photo |
+| 1-9 | Set the display time to that many seconds (0 gives one second) |
+| Pause | Pause while playing |
+| Play (media key) | Resume while paused |
+| Esc | Exit |
 
-Az **Enter**, a **Ctrl+R** és a **Ctrl+Shift+R** vetítés közben nem
-csinál semmit: nem léptet és nem forgat, ahogy az eredeti Picasában. A
-forgatáshoz használd a vezérlősáv gombjait.
+Enter, Ctrl+R, and Ctrl+Shift+R do nothing during a slideshow: they do
+not advance or rotate, as in the original Picasa. Use the control bar
+buttons to rotate.
 
-Kézi léptetésnél az utolsó képről előre lépve az elsőre jutsz, az első
-képről hátra lépve viszont nem történik semmi. Ez akkor is így van, ha
-az ismétlés ki van kapcsolva.
+When you step manually, moving forward from the last photo takes you to
+the first one, but moving back from the first photo does nothing. This
+is the same whether or not repeat is on.
 
-Ha az ismétlés ki van kapcsolva, a vetítés a lista végén **nyitva
-marad** az utolsó képen. Ilyenkor az **Esc**-kel vagy a **Kilépés**
-gombbal zárod be, a **→** pedig az első képre lép.
+With repeat turned off, the slideshow stays open on the last photo at
+the end of the list. Close it with Esc or the Exit button; the right
+arrow goes to the first photo.
 
-A mappában lévő **videókat** is lejátssza a vetítés: a videó a mentett
-vágási pontjai között fut le, és utána lép tovább a következő elemre.
+Videos in the folder play too: each video runs between its saved trim
+points, and then the slideshow moves on.
 
-Kilépéskor a rács és a néző arra a képre ugrik, ahol a vetítés
-abbamaradt.
+When you exit, the grid and viewer return to the photo where the
+slideshow stopped. The slideshow follows changes to the photo list. If
+the current photo is removed, it advances to the next one, wrapping to
+the start at the end. If the order changes, it keeps the current photo
+and continues from there. An empty list stops the slideshow.
 
-A vetítés **követi a képeket**, ha vetítés közben változik a lista: ha az
-éppen látott kép közben kikerül a listából (például törlődik), a vetítés a
-következő képre lép (a lista végén
-körbe az elsőre); ha a képek sorrendje változik, a vetítés a látott képnél
-marad, és onnan megy tovább. Ha a lista kiürül, a vetítés megáll.
+### Slideshow controls
 
-### A vezérlősáv
+While the slideshow plays, the mouse pointer is hidden over the picture;
+it reappears when you pause and while it is over the control bar.
 
-Lejátszás közben az egérmutató nem látszik a képen; szünetkor, és amíg
-a vezérlősáv fölött jár, újra megjelenik.
+Move the pointer noticeably to show the control bar at the bottom; a tiny
+twitch does not bring it up. Once it is visible, any movement keeps it
+there. Without movement it fades out after a second and a half; while
+the pointer is over it, it stays visible. The bar
+shows, from left to right: Exit; a space where a magnifier icon and a
+slider appear when the slideshow has stopped at the end of the list
+(use the slider to zoom the current photo); the rotate buttons;
+previous, play/pause, and next; the Star control; the transition
+selector, which is always shown; the caption-mode control; and the
+display time. Previous and next respond once on press and do not repeat
+when held. At the end of the list, next is greyed out. Rotations made
+during the slideshow are saved.
 
-A vezérlősáv akkor jön elő a kép alján, ha az egeret **érezhetően**
-elmozdítod: egy apró rándulás vagy véletlen érintés még nem hozza elő.
-Ha már látszik, minden mozdulat kint tartja. Mozgás nélkül másfél
-másodperc múlva lassan elhalványul. Amíg az egér **a sávon** áll, ott
-marad; amint elhagyod, újraindul a visszaszámlálás. A sávon:
+The caption-mode control cycles between the caption, filename, and no
+text. The Star control toggles the photo's star. Use minus and plus to
+set the display time from 1 to 20 seconds; holding either button
+repeats the change. The transition, caption mode, and display time are
+remembered for the next slideshow and until the application is
+restarted.
 
-- **✕ Kilépés**;
-- egy üres hely, ahol a lista végén megállt vetítésnél egy **nagyító
-  ikon** és egy **csúszka** jelenik meg: ezzel az éppen látott kép
-  nagyítását állíthatod;
-- **↺** és **↻** forgatás, a vetítés közbeni forgatás megmarad;
-- **◀** előző, **▶** / **❚❚** lejátszás és szünet, **▶▶** következő;
-  az előző és a következő gomb már a **lenyomás pillanatában** lép, és
-  nyomva tartva sem ismétel: egy lenyomás egy kép. A lista végén
-  megállt vetítésnél a következő gomb szürke;
-- **★** csillagozás, ez is megmarad;
-- az **átmenet-választó** (lásd lentebb), amely mindig látszik;
-- **feliratmód** gombja — körbejár a három állás közt: a felirat (**T**),
-  a fájlnév (**F**), vagy semmi (**—**);
-- **Megjelenítési idő** — a **mínusz** és a **plusz** gombbal 1 és 20 másodperc
-  közt állítható, hogy meddig álljon egy kép. A két gomb közt a kiírt
-  érték látszik, például „5 másodperc" (vagy egynél „1 másodperc").
-  A gombot **nyomva tartva** folyamatosan léptet, nem kell
-  tizenkilencszer kattintani. A 20-as felső határnál a plusz, az 1-esnél
-  a mínusz gomb szürke lesz.
+Click the displayed photo to pause or resume. While paused, the area
+around the control bar at the bottom does not toggle playback, so you
+can use the bar's buttons freely. The control bar also fits in a small,
+800-pixel-wide window and with larger system fonts: the transition
+selector gets narrower, but every button stays available.
 
-A választott átmenet, feliratmód és megjelenítési idő **megmarad** a következő
-vetítésre és a következő indításig is.
+When you pause (with Space, the play/pause button, or a click on the
+photo), the control bar appears at once, without fading in, and stays
+until you resume, even if you do not move the mouse. When you resume,
+the bar disappears at once and the slideshow moves straight to the next
+photo; from there it continues at the set display time. A slideshow
+started from Timeline pauses differently; see below.
 
-A vetített **képre kattintva** szünetel vagy folytatódik a vetítés,
-ugyanúgy, mint a lejátszás gombbal. Szünetben a kép alsó, vezérlősáv
-körüli része nem kapcsol, hogy a sáv gombjait nyugodtan használhasd.
+### Transitions
 
-A vezérlősáv kis, 800 képpont széles ablakban és nagyobb rendszerbetűvel
-is elfér: ilyenkor az átmenet-választó keskenyebb lesz, de minden gomb
-elérhető marad.
+The selector offers Picasa's seven slideshow transitions, in order:
+Cut, Pan and Zoom, Dissolve, Wipe, Circle, Push, and Rectangle. Pan and
+Zoom moves within a photo for the slide duration rather than between
+photos. It pans between two randomly chosen crops, so it does not
+always zoom toward the center.
 
-**Szünet és folytatás.** Ha megállítod a vetítést (Szóközzel, a lejátszás
-gombbal vagy a képre kattintva), a vezérlősáv **azonnal**, áttűnés
-nélkül megjelenik, és a szünet végéig kint marad, akkor is, ha az egeret
-nem mozdítod. Folytatáskor a sáv rögtön eltűnik, és a vetítés **azonnal a
-következő képre lép**; onnan a beállított megjelenítési idő szerint megy
-tovább. Az Időrendből indított vetítés szünete ettől eltér, lásd lentebb.
+**Dissolve** fades the new photo evenly over the previous one in exactly
+one second, whatever the display time. In a slideshow started from
+Timeline it is different: the fade lasts about two thirds of the display
+time and starts slowly instead of at an even pace.
 
-### Átmenetek
+If a saved transition is no longer available, the slideshow uses
+Dissolve. Other transitions, such as the face-zoom effect, are available
+in the [Movie](mozgofilm.md) editor.
 
-A választó az eredeti Picasa diavetítésének hét átmenetét kínálja, ebben
-a sorrendben:
+## Timeline
 
-| átmenet | mit csinál |
-|---|---|
-| Kivágás | nincs átmenet, a következő kép azonnal ott van |
-| Pásztázás és nagyítás | a kép lassan elmozdul egyik kivágásából a másikba, és közben nagyobb vagy kisebb lesz |
-| Szétoszlás | az új kép egyenletesen ráúszik az előzőre, pontosan egy másodperc alatt |
-| Törlés | az előző kép oldalra kicsúszik, és közben előtűnik a következő |
-| Kör | a következő kép kicsiből nőve, kör alakban jelenik meg |
-| Tolás | a következő kép becsúszik, és kitolja az előzőt |
-| Négyszög | a következő kép kisebb méretből kinagyulva jelenik meg |
+Choose **View** ▸ **Timeline** (Ctrl+5) to see an animated, full-screen
+overview of your library. Each folder and album with pictures is a card
+showing its photos as a stack of slightly rotated pictures. The name of
+the selected card and its month and year, such as July 2024, appear in
+the top-right corner, aligned to the right, and an arc of ten dots
+leads from the label down to the card. All cards sit on one curved track like a carousel: when you
+move, the whole row glides along and the selected card always lands in
+the same place. The background is a faded, grey version of the first
+photo of the selected folder or album, and it cross-fades to the new one
+when you change cards. Cards are ordered by the oldest capture date in each folder
+or album; if two cards start on the same day, the one with the earlier
+capture time comes first. If a photo has no capture date, its file time
+counts instead: the one the application saw when it first scanned the
+photo, so later changes to the file do not move the card. An album's
+card gets the date of its oldest photo as it was when the album was
+first scanned; photos added to the album later do not move the card.
+Empty albums and hidden photos do not appear. The **Recently Updated**
+album also gets a card when it has visible pictures; that card always
+shows the month in which you opened Timeline. Timeline always
+opens at the first card, fading in from black over about a second; it
+fades to black the same way when you close it. If the library has no
+photos, Timeline does not open and shows a message instead.
 
-A **Pásztázás és nagyítás** nem a képek közé esik, hanem magán a képen
-fut, ezért a **diaidőhöz** igazodik, nem az átmenet hosszához. Minden
-képnél két, véletlenszerűen választott kivágás között pásztáz, tehát
-nem mindig a kép közepére nagyít.
+Use the left and right arrows or the bar's arrow buttons to move between
+cards; the down arrow moves forward and the up arrow moves back in the
+same way. You can also use the mouse wheel, or grab the row of cards and
+drag it sideways. Drag the bottom slider to move farther through time; the first
+and last library dates appear at its ends. As in the original Picasa,
+the slider's dots are not evenly spaced: cards from nearby months sit
+closer together, and long gaps in time are compressed. While you drag, the label in
+the top-right corner already shows the folder or album you will land
+on; when you release, the row glides there over a few seconds. Press Space or the play
+button to start a slideshow of the current folder or album. It starts
+paused: the first photo stays still and the control bar is shown. Press
+the play button or Space to start it; the first photo then fades in from
+a grey title card showing the folder or album name. Ctrl+Space does
+nothing in Timeline. Press Esc
+or use the close button to exit. On return, the library opens the last
+folder or album shown, with its first photo selected. There are two
+exceptions: if you return from a slideshow started on a folder card,
+only the folder stays selected, not a photo; and if you exit on the
+**Recently Updated** card, the library shows what it showed before you
+opened Timeline.
 
-A **Szétoszlás** egy másodperce nem függ a megjelenítési időtől. Az
-Időrendből indított vetítésben más: ott az áttűnés a megjelenítési idő
-nagyjából kétharmadáig tart, és nem egyenletes ütemben, hanem lassan
-indulva úszik át.
+## Display mode
 
-Ha egy korábbi változatban olyan átmenetet választottál, ami ebben a
-listában már nincs, a vetítés a **Szétoszlás** átmenettel indul. A többi átmenet
-(például az arcra közelítő változat) a [Mozgófilm](mozgofilm.md)
-készítőjében maradt meg.
+The display mode selected from **View** applies to thumbnails, the
+viewer (both photos in comparison mode), and the slideshow. Projector
+mode therefore applies wherever it is most useful. See
+[Settings](beallitasok.md) for the mode list.
 
-## Időrend
+The 16-bit dithered mode simulates a 16-bit color display by adding a
+fine dither to smooth gradients. It looks consistent for the same
+picture and affects only the displayed picture, not the interface or
+your files. Automatic and 24-bit modes do not dither.
 
-A **Nézet ▸ Időrend** (Ctrl+5) teljes képernyős, animált bemutatót nyit a
-könyvtáradról. Minden mappa és minden album egy **kártya**: a képei
-egymásra rakott, kissé elforgatott fotókként látszanak. A kiválasztott
-kártya neve és a hónap meg az év (például *Július 2024*) a kép **jobb
-felső sarkában** áll, jobbra igazítva, és a feliratból egy tíz pontból
-álló, íves pontsor vezet le a kártyáig. Az összes kártya egyetlen íves pályán sorakozik,
-mint egy körhinta: lapozáskor az egész sor elúszik, és a kiválasztott
-kártya mindig ugyanarra a helyre érkezik. A háttér a kiválasztott mappa
-vagy album első képének fakított, szürke változata; kártyaváltáskor az
-előző háttér lassan átúszik az újba. A kártyák a legrégebbi képük **felvételi
-dátuma** szerint követik egymást; ha két kártya ugyanazon a napon
-kezdődik, a korábbi felvételi időpontú kerül előre. Ha egy képnek nincs
-felvételi dátuma, a fájl ideje számít helyette: az, amelyet a program a
-kép első beolvasásakor látott, így a fájl későbbi módosítása nem mozdítja
-el a kártyát. Egy **album** kártyája a benne lévő legkorábbi kép dátumát
-kapja, ahogy az album első beolvasásakor volt; az albumba később
-betett képek már nem helyezik át a kártyát. Az üres albumok nem kapnak
-kártyát, és a rejtett képek sem jelennek meg. A **Legutóbb frissítve**
-album is kártyát kap, ha van benne látható kép; ennek a kártyának a
-dátuma mindig az Időrend megnyitásának hónapja.
+## Videos
 
-Az Időrend mindig az **első** kártyánál nyílik meg, nagyjából egy
-másodperces, feketéből előtűnő áttűnéssel; bezáráskor ugyanígy
-elsötétül. Ha a könyvtárban nincs egyetlen kép sem, az Időrend nem
-nyílik meg, hanem üzenetet ad.
+Video files appear in the grid like photos and play in the viewer. Qt
+Multimedia is required for playback; without it, PicasaPy continues to
+run and displays a message in place of the player. Use the toolbar
+filter to show only videos. Opening a video in the viewer starts it
+automatically, as in the original Picasa.
 
-- A **→** és **←** billentyűvel, vagy a sáv nyílgombjaival a következő,
-  illetve az előző kártyára lépsz. A **↓** ugyanúgy előre, a **↑**
-  ugyanúgy vissza léptet. Az egér görgőjével is lapozhatsz, és a
-  kártyasort egérrel megfogva oldalra is húzhatod.
-- Az alsó **csúszkán** húzva nagyobbat ugorhatsz az időben; két oldalán
-  a könyvtár első és utolsó dátuma áll. A csúszka pontjai az eredeti
-  Picasához hasonlóan nem egyenletesen állnak: az egymáshoz közeli
-  hónapok kártyái közelebb kerülnek egymáshoz, a nagy időbeli hézagok
-  pedig összenyomva látszanak. Húzás közben a jobb felső
-  felirat már azt a mappát vagy albumot mutatja, ahová érkezni fogsz;
-  amikor elengeded, a kártyasor néhány másodperc alatt odaúszik.
-- A **Szóköz** vagy a lejátszás gomb az éppen látott mappa vagy album
-  **diavetítését** indítja, **szüneteltetve**: az első kép áll, és a
-  vezérlősáv látszik. A lejátszás gombbal vagy a Szóközzel indul el;
-  ekkor az első fotó a mappa vagy album szürke, a nevét mutató
-  címkártyájából úszik fel.
-- A **Ctrl+Szóköz** az Időrendben nem csinál semmit.
-- Az **Esc** vagy a sáv bezáró gombja kilép az Időrendből.
+### Video controls
 
-Akár kilépsz, akár a diavetítésből térsz vissza, a könyvtárban az a
-mappa vagy album lesz megnyitva, amelynek a kártyáját utoljára láttad,
-és az első képe lesz kijelölve. Két kivétel van: ha egy **mappa**
-kártyájáról indított diavetítésből térsz vissza, csak a mappa marad
-kijelölve, kép nem; ha pedig a **Legutóbb frissítve** kártyánál lépsz ki,
-a könyvtár azt mutatja, amit az Időrend megnyitása előtt.
+Two rows appear below the video. The upper trim bar has Start Point and
+End Point handles. The lower row has playback, a seek slider, trim
+buttons, two view-mode buttons, elapsed time, and volume. The volume
+setting is remembered until the next application start.
 
-## Megjelenítési mód
+- The 1:1 control shows the video at its actual size without stretching,
+  centered and cropped if it does not fit. Press again to return to the
+  fitted view.
+- **Play full screen** switches the application window to full screen;
+  press again to restore its previous size.
 
-A **Nézet ▸ Megjelenítési mód** választása mindenütt látszik, ahol képet
-nézel: az indexképeken, a nézőben — kettős nézetben mindkét képen — és a
-vetített képen is. A **Projektor mód** így épp ott hat, ahol a legtöbb
-értelme van. A módok felsorolása: [Beállítások](beallitasok.md).
+### Video panel
 
-A **16 bites (szemcsézett)** mód úgy mutatja a képet, ahogy egy 16 bites
-színmélységű képernyő: a lágy színátmenetekben finom szemcsézés jelenik
-meg. A szemcsézés ugyanazon a képen mindig ugyanúgy néz ki. Csak a
-megjelenített **képet** érinti; a program felületének színei és a
-fájljaid nem változnak. Az **Automatikus** és a **24 bites** módban nincs
-ilyen szemcsézés.
+When a video is open, the left editor panel shows a video panel instead
+of photo-editing tabs. It has three commands:
 
-## Videók
+- **Reset Start and End** clears the trim and restores the full video.
+  It is disabled if there is no trim. PicasaPy asks whether to remove
+  all movie edits; choose Remove edits to clear the trim points.
+- **Take Snapshot** saves the currently displayed frame (see below).
+- **Export Clip** is available only for a trimmed video.
 
-A videófájlok ugyanúgy megjelennek a rácsban, mint a képek, és a nézőben
-le is játszhatók. A lejátszáshoz a Qt Multimedia modul szükséges; ha
-hiányzik, a program fut tovább, csak a lejátszó helyén ezt írja ki:
-„A videó-lejátszáshoz a Qt Multimedia modul szükséges."
+### Trim a video
 
-Az eszköztár szűrőjével csak a videókat is megjelenítheted.
+Use the two trim buttons to set the start and end at the current frame,
+or drag the handles on the trim bar. Playback then stays within the
+selected section: it seeks to the start, stops at the end, and the seek
+slider moves only within that range.
 
-A nézőben megnyitott videó **magától elindul**, ahogy az eredeti
-Picasában.
+On Windows and macOS, Export Clip saves the trimmed section as a new
+MP4 in the exported-video-clips folder under `Pictures/Picasa`. It adds
+a number if a file with that name already exists and does not overwrite
+it. If export fails, PicasaPy reports the error. The original video is
+unchanged. On Linux, saving a clip to a file is not supported, but the
+trim remains and playback still uses the selected section.
 
-### A videósáv
+Trim points are stored in the folder's `.picasa.ini` in the same format
+as the original Picasa. Both applications therefore see the same trim;
+existing Picasa data is preserved.
 
-A videó alatt két sor van. A felső sor a **vágósáv**: két fogantyúja a
-**Kezdőpont** és a **Végpont** felirat alatt húzható, és a vágást mutatja.
-Az alsó sorban a lejátszás, a lejátszási csúszka, a két vágógomb és a
-két módgomb áll, jobb szélén az idő és a
-hangerő-csúszka. A **hangerő megmarad** a következő indításig is.
+### Save a frame from a video
 
-Két módgomb van a sáv jobb oldalán:
+Choose **Take Snapshot** to save the current frame as a JPEG in the
+captured-video-clips folder under `Pictures/Picasa`, using the video
+filename. If that name already exists, PicasaPy adds `-001`, `-002`,
+and so on.
 
-- **1:1** — **Mozgófilm tényleges méretének megjelenítése (nyújtás nélkül)**:
-  a videó a saját képpontjain látszik, középre igazítva; ami nem fér az
-  ablakba, azt levágja. Újra megnyomva visszaáll az illesztett nézet;
-- **⛶** — **Lejátszás teljes képernyőn**: a program ablaka teljes
-  képernyőre vált. Újra megnyomva visszaáll az előző ablakméret.
-
-### A videópanel
-
-Videó megnyitásakor a bal oldali szerkesztőpanelen **nem a fülsáv** áll
-(a képszerkesztő eszközei videón nem használhatók), hanem a **videópanel**
-három gombbal:
-
-- **Kezdés és befejezés alaphelyzetbe állítása** — törli a vágást, és
-  visszaadja a videó eredeti hosszát. Vágás nélkül szürke. Előbb rákérdez:
-  „Eltávolítja a mozgófilm összes módosítását?", és csak a **Szerkesztések
-  eltávolítása** gombra törli a vágáspontokat;
-- **Pillanatfelvétel készítése** — az éppen látott képkockát menti
-  (lásd lentebb, **Képkocka mentése a videóból**);
-- **Klip exportálása** — csak vágott videónál él (lásd lentebb).
-
-### A videó megvágása
-
-A videó vezérlősávján két gomb tartozik a vágáshoz:
-
-- **Új kezdőpont beállítása** (**[**) — az éppen látott képkocka lesz a
-  kezdet;
-- **Új végpont beállítása** (**]**) — az éppen látott képkocka lesz a vég.
-
-A két pontot a vágósáv fogantyúival is húzhatod. A vágás törlése a
-videópanel **Kezdés és befejezés alaphelyzetbe állítása** gombjával
-történik.
-
-A lejátszás ezután a kijelölt szakaszra szorítkozik: a kezdőpontra
-ugrik, a végpontnál megáll, a csúszka pedig csak a szakaszon mozog.
-
-A videópanel **Klip exportálása** gombja csak vágott videónál él.
-**Windowson és macOS-en** a kivágott szakaszt új MP4-fájlba menti a
-**Képek** mappád **Picasa** almappáján belül, az exportált videóklipek
-mappájába; a végén ezt írja: „A(z) *fájlnév* mentve az Exportált
-videoklipek mappába". Ha már van ilyen nevű fájl, a program sorszámot
-tesz a név végére, meglévő fájlt nem ír felül. Ha az export nem sikerül,
-„A klip exportálása nem sikerült" üzenet jelenik meg. Az eredeti videó
-ilyenkor sem változik.
-
-**Linuxon** a klip fájlba mentése nem működik: a gomb azt írja ki, hogy
-„A program ezt a funkciót Linux rendszeren nem támogatja". A kivágás
-ettől még megmarad, és a lejátszás a szakaszra szorítkozik.
-
-**A videófájlhoz nem nyúlunk.** A vágáspontok a mappa `.picasa.ini`
-fájljába kerülnek, pontosan abban az alakban, amit az eredeti Picasa is
-használ — a két program tehát ugyanazt a vágást látja. Ami korábban a
-Picasában készült, azt érintetlenül megőrizzük.
-
-### Képkocka mentése a videóból
-
-A videópanel **Pillanatfelvétel készítése** gombjával (súgója: *Aktuális
-képkocka rögzítése*) az éppen látott képkockát JPEG-ként mentheted. A kép a **Rögzített videoklipek**
-mappába kerül (a Képek mappád Picasa almappájában), a videó nevével;
-ha már van ilyen nevű, `-001`, `-002` sorszámot kap.
-
-A képkocka a videó **saját felbontásában**, 85-ös JPEG-minőséggel
-készül, nem abból, amit épp kicsinyítve látsz. Mentés közben a néző
-előbb a **Képkocka rögzítése...**, majd a **Mentés a Rögzített
-videoklipek albumba** feliratot mutatja; a végén azt, hogy a kép
-elkészült, vagy hogy nem sikerült. Ha a **Rögzített videoklipek**
-mappa még nem létezett, a program létrehozza, és az eredeti Picasa
-módján a program saját (projekt-) mappájaként jelöli meg.
+The frame uses the video's original resolution and JPEG quality 85,
+not the size currently shown on screen. PicasaPy reports progress and
+whether the save succeeded. If the folder did not exist, the program
+creates it and marks it as one of its project folders, as the original
+Picasa did.

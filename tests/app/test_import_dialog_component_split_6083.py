@@ -12,7 +12,7 @@ import picasapy.app
 
 
 _QML = Path(picasapy.app.__file__).parent / "qml" / "PicasaPy"
-_TS = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.ts"
+_TS = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.ts"
 _COMPONENTS = (
     "ImportSourcePickerPanel",
     "ImportSourcePreview",

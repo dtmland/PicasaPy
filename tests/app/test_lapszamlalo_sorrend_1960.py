@@ -40,7 +40,7 @@ LAPOZO_SABLON = "%1 / %2"
 
 
 def _forditas(kontextus: str, forras: str) -> str | None:
-    gyoker = ET.parse(_I18N_DIR / "picasapy_hu.ts").getroot()
+    gyoker = ET.parse(_I18N_DIR / "picasapy_en.ts").getroot()
     for ctx in gyoker.iter("context"):
         nev = ctx.findtext("name")
         if nev != kontextus:
@@ -99,8 +99,8 @@ class TestAzElotFordítvaLatja:
 
         app = QCoreApplication.instance() or QCoreApplication([])
         forditó = QTranslator()
-        assert forditó.load("picasapy_hu", str(_I18N_DIR)), (
-            "a picasapy_hu.qm nem tölthető be"
+        assert forditó.load("picasapy_en", str(_I18N_DIR)), (
+            "a picasapy_en.qm nem tölthető be"
         )
         app.installTranslator(forditó)
         yield

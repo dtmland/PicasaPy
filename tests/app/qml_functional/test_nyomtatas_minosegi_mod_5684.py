@@ -21,7 +21,7 @@ def magyar_forditas(qt_app):
     from picasapy.app import application
 
     translator = QTranslator(qt_app)
-    qm = Path(application.__file__).parent / "i18n" / "picasapy_hu.qm"
+    qm = Path(application.__file__).parent / "i18n" / "picasapy_en.qm"
     assert translator.load(str(qm)), f"a magyar fordítás nem tölthető be: {qm}"
     assert qt_app.installTranslator(translator)
     yield
@@ -96,8 +96,8 @@ def test_valodi_kattintas_es_parbeszed_ujranyitas_visszaolvassa_a_modot(
     optimalizalt = _child(dialog, "printModeOptimizedRadio")
     bezar = _child(dialog, "printCloseButton")
 
-    assert normal.property("text") == "Normál"
-    assert optimalizalt.property("text") == "Optimalizált"
+    assert normal.property("text") == "Normal"
+    assert optimalizalt.property("text") == "Optimized"
     assert normal.property("checked") is True
     assert optimalizalt.property("checked") is False
 

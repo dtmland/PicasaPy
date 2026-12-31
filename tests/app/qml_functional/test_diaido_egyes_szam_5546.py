@@ -57,7 +57,7 @@ def vetito(qt_app):
 @pytest.fixture
 def magyar_vetito(qt_app):
     forditó = QTranslator(qt_app)
-    assert forditó.load("picasapy_hu", str(_I18N)), "a magyar .qm nem tölthető be"
+    assert forditó.load("picasapy_en", str(_I18N)), "a magyar .qm nem tölthető be"
     qt_app.installTranslator(forditó)
     motor = QQmlEngine()
     motor.addImportPath(str(_QML))

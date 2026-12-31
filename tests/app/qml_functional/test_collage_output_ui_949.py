@@ -400,7 +400,7 @@ class TestKijelolesKotelezo:
 _TS_PAROK = {
     (uzenet.findtext("source"), uzenet.findtext("translation"))
     for uzenet in ElementTree.parse(
-        Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.ts"
+        Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.ts"
     ).iter("message")
 }
 

@@ -69,7 +69,7 @@ def gazda(request, qt_app, tmp_path, monkeypatch):
     fordito = None
     if request.param == "hu":
         fordito = QTranslator()
-        assert fordito.load("picasapy_hu", str(_I18N))
+        assert fordito.load("picasapy_en", str(_I18N))
         QCoreApplication.installTranslator(fordito)
     monkeypatch.setattr(
         "picasapy.app.backup_controller._kepek_mappaja",

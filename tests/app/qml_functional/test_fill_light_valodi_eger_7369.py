@@ -32,7 +32,7 @@ _I18N_DIR = Path(__file__).resolve().parents[3] / "src" / "picasapy" / "app" / "
 @pytest.fixture
 def _magyar_forditas(qt_app):
     translator = QTranslator(qt_app)
-    assert translator.load("picasapy_hu", str(_I18N_DIR)), "a hu .qm nem tölthető be"
+    assert translator.load("picasapy_en", str(_I18N_DIR)), "a hu .qm nem tölthető be"
     qt_app.installTranslator(translator)
     yield
     qt_app.removeTranslator(translator)

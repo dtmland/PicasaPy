@@ -205,7 +205,7 @@ def test_a_mappanev_honositott(controller, qt_app, library):
 
     tmp_path, first, second, _ = library
     forditas = QTranslator()
-    assert forditas.load(str(app_module._APP_DIR / "i18n" / "picasapy_hu.qm"))
+    assert forditas.load(str(app_module._APP_DIR / "i18n" / "picasapy_en.qm"))
     QCoreApplication.installTranslator(forditas)
     try:
         _tartsd_mindkettot(controller, qt_app, first, second)

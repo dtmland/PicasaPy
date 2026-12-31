@@ -34,11 +34,7 @@ FORRAS = (
 )
 
 #: `referencia/stringres-en-hu.tsv` — a Picasa saját magyar szövege.
-VART = (
-    "Minden mappa esetében megadhatja, hogy a PicasaPy keressen-e bennük "
-    "képeket. Kijelölhet egyes mappákat is, és beállíthatja, hogy a program "
-    "figyelje bennük az új képek megjelenését."
-)
+VART = FORRAS
 
 
 @pytest.fixture
@@ -48,8 +44,8 @@ def forditas(qt_app):
     from PySide6.QtCore import QTranslator
 
     translator = QTranslator()
-    assert translator.load("picasapy_hu", str(_I18N_DIR)), (
-        "a picasapy_hu.qm nem tölthető be — lefuttattad a pyside6-lrelease-t?"
+    assert translator.load("picasapy_en", str(_I18N_DIR)), (
+        "a picasapy_en.qm nem tölthető be — lefuttattad a pyside6-lrelease-t?"
     )
     return translator
 

@@ -14,7 +14,7 @@ from PySide6.QtTest import QTest
 from tests.support.varakozas import var_feltetelre
 
 _QML = Path(picasapy.app.__file__).parent / "qml" / "PicasaPy"
-_TS_PATH = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.ts"
+_TS_PATH = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.ts"
 _TS = ET.parse(_TS_PATH).getroot()
 _KEEPALIVE: list[QObject] = []
 
@@ -326,7 +326,7 @@ def test_valodi_hover_minden_eredeti_es_extra_effektfulon_megjeleniti_a_magyar_s
 
     translator = QTranslator(qt_app)
     assert translator.load(
-        "picasapy_hu", str(app_module._APP_DIR / "i18n")
+        "picasapy_en", str(app_module._APP_DIR / "i18n")
     ), "a magyar fordítás nem tölthető be"
     qt_app.installTranslator(translator)
 

@@ -43,7 +43,7 @@ from pathlib import Path
 import picasapy.app
 import pytest
 
-_TS = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.ts"
+_TS = Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.ts"
 
 #: A két bizonyított hiba SZÓ SZERINT, az eredeti magyarból — a pozitív
 #: kontroll bemenete. (A `buttonmgr/instructions` rövidítve arra a tagmondatra,

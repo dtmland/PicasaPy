@@ -28,7 +28,7 @@ _QML_FORRAS = "\n".join(
 )
 
 _TS_FORRAS = (
-    Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.ts"
+    Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.ts"
 ).read_text(encoding="utf-8")
 
 #: A gomb két szövege — forrás (angol) és a Picasa saját honosítási

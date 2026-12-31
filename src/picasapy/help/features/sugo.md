@@ -1,82 +1,76 @@
-# A beépített súgó
+# Built-in Help
 
-Ezt a súgót nem kell külön megkeresned a lemezen: a program magával
-hozza, és **internet nélkül is olvasható**.
+This help is included with PicasaPy. You can read it without an internet
+connection.
 
-## Megnyitás
+## Open Help
 
-Három út vezet ide:
+Open it in any of these ways:
 
-- **F1** billentyű bárhonnan,
-- **Súgó ▸ Súgó - tartalom és tárgymutató**,
-- **Shift+F1** — lásd lentebb.
+- Press F1.
+- Choose **Help**, then **&Help Contents and Index**.
+- Press Shift+F1 to open help for the part of the interface under
+  the pointer.
 
-A súgó **külön ablakban** nyílik a főablak mellett. Amíg nyitva van, a
-főablakot is tovább használhatod, így olvasás közben ki is próbálhatod,
-amiről a fejezet ír. Az ablak bal oldalán a fejezetek listája és a kereső,
-jobb oldalán a kiválasztott fejezet szövege áll. A **Bezárás** gomb zárja.
+Help opens in a separate window next to the main window. While it is
+open, you can keep using the main window, so you can try out what a
+chapter describes while reading it. The chapter list and search field are
+on the left; the selected chapter appears on the right. Choose **Close**
+to close the window.
 
-A **Súgó ▸ Billentyűkódok** ugyanebben az ablakban a működő
-gyorsbillentyűk listáját nyitja meg, menük szerint csoportosítva. Ennek
-magyarázata a [Billentyűparancsok](billentyuk.md) lapon van. A **Súgó ▸
-Frissítések keresése…** a PicasaPy új verzióját keresi; lásd
-[Beállítások](beallitasok.md).
+Under **Help**, Keyboard Shortcuts opens the available shortcuts in the
+same window, grouped by menu. See [Keyboard Shortcuts](billentyuk.md) for
+an explanation. Help ▸ **&Check for Updates**… looks for a new PicasaPy
+version; see [Options](beallitasok.md).
 
-A **Súgó ▸ Háttérmunka megjelenítése az állapotsávon** pipás kapcsoló.
-Bekapcsolva (ez az alapállás) az alsó sáv kék csíkja kiírja, min dolgozik
-éppen a program a háttérben, például **Mappák átnézése** vagy
-**Bélyegképek készítése**. Ha egyszerre több munka fut, a legutóbbi neve
-mellett az is látszik, hány további van, például „(+2 további)".
-Kikapcsolva a csík a szokásos kijelölési adatokat mutatja. A választásod a
-következő indításkor is megmarad.
+Help ▸ **Show background work in the status bar** is a check item. When it
+is on (the default), the blue strip in the bottom bar shows what the
+program is doing in the background, for example **Scanning folders** or
+**Generating thumbnails**. When several tasks run at once, the latest one
+is shown together with the number of others, for example "(+2 more)". When
+it is off, the strip shows the usual selection details. Your choice is
+kept the next time you start the program.
 
-## Mozgás a fejezetek közt
+## Move between chapters
 
-- A bal oldali listában egy fejezetre kattintva megnyitod.
-- A szövegben a **kék hivatkozások** ugyanígy működnek: rájuk kattintva
-  átlépsz a hivatkozott fejezetre. A mutató kézre vált fölöttük.
-- A **Vissza** gomb az előző fejezetre lép. Amíg nincs hova visszalépni,
-  szürke.
-- A **Tartalom** gomb a tartalomjegyzékre visz, és a keresést is törli.
+- Select a chapter in the list on the left to open it.
+- Blue links in the text open the linked chapter. The pointer changes
+  to a hand over a link.
+- **Back** returns to the previous chapter. It is disabled when there
+  is no earlier chapter to return to.
+- **Contents** opens the table of contents and clears the search.
 
-A súgón belüli hivatkozások mindig a súgón belülre visznek; ha egy
-hivatkozás kifelé mutatna, a program nem lép sehova.
+Links stay inside Help. If a link points outside Help, PicasaPy does not
+navigate away.
 
-## Keresés
+## Search
 
-A bal felső **Keresés a súgóban** mezőbe gépelve a fejezetlista helyén a
-találatok jelennek meg. **Egy fejezet egy sort kap**: a sorban a fejezet
-címe áll, alatta egy rövid részlet a talált szövegkörnyezetből. Ha a
-keresett szó a fejezetben többször is előfordul, a cím után zárójelben
-ott a darabszám — például „Effektek listája (5)".
+Type in the **Search in help** field at the upper left. Results replace
+the chapter list. Each chapter gets one row with its title and a short
+excerpt around the match. If a word appears several times in a chapter,
+the count appears after the title in parentheses.
 
-A mezőt kiürítve visszakapod a teljes fejezetlistát.
+Clear the search field to restore the full chapter list.
 
 ## Shift+F1
 
-A **Shift+F1** annak a felületrésznek a fejezetét nyitja meg, ami fölött
-épp az egér áll:
+Shift+F1 opens the chapter for the interface area under the pointer:
 
-- a bal oldali **mappa- és albumlista**, valamint a **képrács** fölött: *A
-  könyvtár*;
-- a **néző** fölött: *Nézegetés*, a bal oldali **szerkesztőpanel** fölött:
-  *A szerkesztő*;
-- a **kollázs** paneljei fölött: *Kollázs*.
+- over the folder and album list or the photo grid: The Library;
+- over the viewer: Viewing photos and videos;
+- over the editor panel: The Editor;
+- over a collage panel: Collage.
 
-Ha egy párbeszéd van nyitva (**Exportálás mappába**, **Átvétel a
-Picasából**), a Shift+F1 annak a fejezetét nyitja meg.
+If a dialog is open, Shift+F1 opens its help chapter. For dialogs in
+separate windows, including **Print**, **Folder Manager**, **Settings**,
+**Import from Source**, and Export as Web Page, Shift+F1 opens the
+dialog's chapter and F1 opens the table of contents. Help appears in
+front of the dialog; close it to continue working.
 
-A külön ablakban nyíló párbeszédekben (**Nyomtatás**, **Mappakezelő**,
-**Beállítások**, **Importálás forrásból**, **Exportálás weboldalként**) a
-Shift+F1 szintén a párbeszéd fejezetét nyitja meg, az F1 pedig a
-tartalomjegyzéket. A súgó ilyenkor saját ablakban, a párbeszéd előtt
-jelenik meg; bezárása után a párbeszédben folytathatod a munkát.
+If an area has no dedicated chapter, the table of contents opens, just
+as it does with F1.
 
-Ahol a felületrésznek nincs saját fejezete, ott a tartalomjegyzék nyílik
-meg, ugyanaz, mint az F1-re.
+## Copy text
 
-## Szöveg kimásolása
-
-A fejezet szövege kijelölhető egérrel, és jobbgombbal kattintva a
-**Másolás** paranccsal a vágólapra tehető — hasznos, ha egy lépéssort
-átmásolnál magadnak.
+Select chapter text with the mouse, then right-click and choose **Copy**
+to put it on the clipboard.

@@ -39,7 +39,7 @@ _IMPORT_QML = (
     / "qml" / "PicasaPy" / "ImportSourcePickerPanel.qml"
 ).read_text(encoding="utf-8")
 _TS = (
-    Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.ts"
+    Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.ts"
 ).read_text(encoding="utf-8")
 
 

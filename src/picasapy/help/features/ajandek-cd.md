@@ -1,104 +1,102 @@
-# Ajándék CD
+# Create a Gift CD...
 
-Az **Ajándék CD** a régi Picasa ajándékozó funkciója: fogod egy mappa
-vagy a képtálca képeit, adsz nekik egy nevet és egy méretet, és a program
-egyetlen fájlba csomagolja őket, amit lemezre lehet írni.
+**Create** ▸ **Create a Gift CD...** is the original Picasa feature for making a
+gift disc. Take the photos of a folder or of the Photo Tray, give the disc a name, choose an
+image size, and PicasaPy packages them into one file that you can burn to a
+disc.
 
-Indítás: **Létrehozás ▸ Ajándék CD készítése…**
+PicasaPy does not burn discs. It creates an ISO image file (`.iso`) that you
+can burn with any disc-writing application or mount and view directly. This
+is the only difference from the original: your system's disc-writing
+application handles the burning.
 
-> **A PicasaPy nem ír lemezt.** A kimenet egy **lemezkép-fájl**
-> (`.iso`), amit bármelyik lemezíró programmal lemezre égetsz, vagy
-> egyszerűen felcsatolsz és úgy nézed meg. Ez az egyetlen eltérés az
-> eredetihez képest — a lemezre írást a program helyett a rendszeren
-> szokásos lemezíró végzi.
+## Photos come from a folder or the Photo Tray
 
-## Amiből dolgozik: a mappa vagy a képtálca
+The command is available even with nothing selected and an empty tray.
+By default, the panel uses the photos of the open folder: next to
+**Burn Disc**, a checkbox shows the folder name and its number of photos
+(for example `Holiday (42)`). It is checked when the panel opens if the
+folder contains photos.
 
-A menüpont kijelölés és képtálca nélkül is elérhető. A panel alapból a
-**megnyitott mappa** képeit viszi fel: a **Lemezre írás** gomb mellett
-egy jelölő áll a mappa nevével és a képei számával (például
-`Nyaralás (42)`), és ez megnyitáskor be van pipálva, ha a mappában van
-kép.
+Clear the checkbox to use the items in the Photo Tray instead, just like
+collage and movie creation. First collect the photos in the tray; you
+can add photos from several folders with **Hold selected items**. The
+panel explains that checked items will be copied to the gift CD.
 
-Ha a pipát leveszed, a panel helyette **a képtálca elemeit** viszi fel,
-ugyanúgy, mint a kollázs és a mozgófilm. Ehhez előbb gyűjtsd össze a
-képeket a tálcára (több mappából a **Kijelölt elemek megőrzése**
-gombbal). A panel maga is ezt írja: „A program a fent pipával kijelölt
-elemeket másolja az ajándék CD-re."
+When the folder checkbox is cleared and the tray is empty, **Burn Disc**
+is disabled because there is nothing to include.
 
-Ha a mappa jelölője nincs bepipálva, és a tálca is üres, a **Lemezre
-írás** gomb szürke: nincs mit felvinni.
+## The panel
 
-## A panel
+The panel opens at the bottom of the library and has two steps. The same
+panel is used to [back up photos](biztonsagi-mentes.md), so the two tasks
+cannot be open at the same time. Opening the backup panel closes the Gift CD
+panel, but the Photo Tray contents are kept.
 
-A panel a **könyvtár alján** nyílik ki, két lépés-keretben. Ugyanez a
-panel szolgálja a [képek biztonsági mentését](biztonsagi-mentes.md) is,
-ezért **a kettő egyszerre nem lehet nyitva**: ha a mentést nyitod meg, az
-Ajándék CD panel becsukódik (a képtálca tartalma megmarad).
+### Selection and settings
 
-**Kijelölés és beállítások**
+- **Add More...** returns to the library so you can add items to the tray.
+  Items already collected remain there.
+- **Photo Size** sets the length of the photo's longer side on the disc:
+  Original Size, 640x480, 800x600, or 1600x1200. Smaller sizes let you fit
+  more photos on a disc and open them faster on the recipient's computer.
 
-- **Továbbiak hozzáadása…** — visszavisz a könyvtárba, hogy még tehess a
-  tálcára. Az addig összegyűjtött elemek megmaradnak.
-- **Fotóméret** — mekkora legyen a felvitt kép hosszabb oldala:
-  **Eredeti méret**, **640x480**, **800x600** vagy **1600x1200**. A
-  kisebbik méretekkel több kép fér egy lemezre, és a címzett gépén
-  gyorsabban nyílnak.
+### Name the Gift CD
 
-**Az ajándék CD elnevezése**
+- **CD Name** becomes the disc's name and can contain up to 16 characters.
+  The field prevents longer names. When the panel opens, it contains the
+  open folder's name; you can change it. If you leave it empty, the file
+  name is also used as the disc name.
+- **Include Slideshow** is selected by default. If you close the panel
+  with **Cancel**, it is selected again the next time. When selected, non-JPEG pictures are also
+  written to the disc as JPEGs; when cleared, they keep their original
+  format.
 
-- **CD neve** — ez lesz a lemez neve, **legfeljebb 16 karakter** (a mező
-  nem is engedi hosszabbat). Megnyitáskor a megnyitott mappa neve áll
-  benne; átírhatod. Ha üresen hagyod, a fájl neve lesz a lemez neve is.
-- **Diavetítéssel együtt** - alapból be van pipálva. Ha a panelt a
-  **Mégse** gombbal zárod be, legközelebb újra bepipálva nyílik. Bekapcsolva a nem-JPEG képek is JPEG-ként kerülnek a lemezre;
-  kikapcsolva ezek a képek az eredeti formátumukban maradnak.
+On the right, **Burn Disc** starts the operation. **Cancel** returns to the
+library, like Add More...; neither action clears the Photo Tray.
 
-Jobb oldalon a **Lemezre írás** indítja a munkát. A **Mégse** ugyanúgy
-visszavisz a könyvtárba, mint a Továbbiak hozzáadása — a tálca tartalmát
-egyik sem üríti ki.
+## Creating the disc image
 
-## A lemezkép elkészítése
+When you choose **Burn Disc**, PicasaPy first asks where to save the file.
+The dialog opens in your Pictures folder and offers ISO files. You do not
+need to enter the extension; PicasaPy adds `.iso` to the file name.
 
-A **Lemezre írás** először megkérdezi, **hova** kerüljön a fájl. A
-párbeszéd a **Képek** mappádból indul, és **ISO-fájlok**at ajánl; a
-kiterjesztést nem kell beírnod, a program `.iso`-ra végződő nevet készít.
+The work then runs in the background. Resizing and assembling the image can
+take several minutes when the tray contains many photos. While it runs, you
+cannot start another burn.
 
-Ezután a munka a **háttérben** folyik: nagy tálcánál az átméretezés és a
-lemezkép összeállítása percekig is eltarthat. Amíg tart, a **Lemezre
-írás** gomb nem nyomható újra.
+When it finishes, the **CD Done** window shows the path to the completed
+file:
 
-A végén a **CD kész** ablak jön elő, benne a kész fájl útvonala:
+- **Show CD** opens the file's location in your file manager.
+- **Close** closes the window.
 
-- a **CD megjelenítése** gomb megnyitja a fájl helyét a fájlkezelőben;
-- a **Bezárás** becsukja az ablakot.
+If some photos could not be included, the window reports how many. The
+other files are still added; one damaged file does not stop the whole
+operation.
 
-Ha valamelyik kép nem került fel, azt is kiírja ugyanitt: „*N* elem nem
-került a lemezre." A többi ilyenkor is felkerül — egy hibás fájl nem
-állítja le az egészet.
+If no photo could be added, PicasaPy reports that the disc image could not
+be created.
 
-Ha egyetlen kép sem sikerült, csak ennyit kapsz: „A lemezkép nem készült
-el."
+## What is included
 
-## Mi kerül a lemezre
+- All photos are placed in one folder named `Pictures`.
+- Photos are saved as JPEGs with your edits applied. Cropping, rotation,
+  and effects appear as they do in the grid. Other image formats are
+  converted to JPEG or kept in their original format, depending on
+  **Include Slideshow**.
+- Movies are copied without modification.
 
-- A képek **egyetlen mappában**, aminek a neve **Képek**.
-- A JPEG-k a szerkesztéseiddel együtt kerülnek fel: a vágás, a forgatás és
-  az effektek bele vannak sütve, pontosan úgy, ahogy a rácson látszanak. A
-  nem-JPEG képek a **Diavetítéssel együtt** jelölő állásától függően
-  JPEG-ként vagy az eredeti formátumukban kerülnek a lemezre.
-- A **filmek bájtra változatlanul**, átalakítás nélkül.
+The disc does not contain:
 
-Ami **nem** kerül rá:
+- `.picasa.ini` files, so captions and tags are not included. The gift CD
+  contains the photos, not your database.
+- A web page or slideshow application.
+- PicasaPy itself. The original Picasa could add its installer to the disc;
+  PicasaPy does not have that option.
 
-- a `.picasa.ini` fájlok, tehát a feliratok és a címkék nem mennek a
-  lemezre — az ajándék CD a képekről szól, nem az adatbázisodról;
-- HTML-oldal vagy vetítő program;
-- maga a PicasaPy (az eredeti rá tudta tenni a Picasa telepítőjét a
-  lemezre; nálunk ez a lehetőség nincs meg).
+## Related topics
 
-## Kapcsolódó
-
-- [A könyvtár és a képtálca](konyvtar.md)
-- [Exportálás mappába](exportalas.md) — ha csak fájlokat akarsz kimenteni
-- [Képek biztonsági mentése](biztonsagi-mentes.md) — ha archiválni akarsz
+- [The library and Photo Tray](konyvtar.md)
+- [Exporting to a folder](exportalas.md) - for copying out files only
+- [Backing up photos](biztonsagi-mentes.md) - for making an archive

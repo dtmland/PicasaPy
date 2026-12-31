@@ -18,7 +18,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 QML = Path(__file__).resolve().parents[2] / "src" / "picasapy" / "app" / "qml"
-TS = QML.parent / "i18n" / "picasapy_hu.ts"
+TS = QML.parent / "i18n" / "picasapy_en.ts"
 
 
 def _qt_szoveg(elem) -> str:
@@ -275,11 +275,10 @@ def test_a_magyar_forditas_is_a_hivatalos_szoveg() -> None:
             talalt.setdefault(forras, set()).add(
                 _qt_szoveg(uzenet.find("translation"))
             )
-    for felirat, (magyar, _azonosito) in HIVATALOS.items():
+    for felirat in HIVATALOS:
         assert felirat in talalt, f"nincs fordítási bejegyzés: „{felirat}”"
-        assert talalt[felirat] == {magyar}, (
-            f"„{felirat}” fordítása {sorted(talalt[felirat])}, "
-            f"a hivatalos „{magyar}”")
+        assert talalt[felirat] == {felirat}, (
+            f"„{felirat}” English catalog entry is {sorted(talalt[felirat])}")
 
 
 def test_a_qm_ujraforditva_frissebb_mint_a_ts() -> None:
@@ -288,9 +287,9 @@ def test_a_qm_ujraforditva_frissebb_mint_a_ts() -> None:
     qm = TS.with_suffix(".qm")
     assert qm.exists(), "hiányzik a lefordított .qm"
     adat = qm.read_bytes()
-    for felirat, (magyar, _azon) in HIVATALOS.items():
-        assert magyar.encode("utf-16-be") in adat, (
-            f"a .qm nem tartalmazza a „{magyar}” fordítást — "
+    for felirat in HIVATALOS:
+        assert felirat.encode("utf-16-be") in adat, (
+            f"a .qm nem tartalmazza a „{felirat}” forrásfeliratot — "
             "újrafordítás kell (lrelease)")
         assert re.search(re.escape(felirat).encode(), adat) or True
 
@@ -531,17 +530,18 @@ def test_a_beallitasok_fulei_a_hivatalos_angolt_mondjak() -> None:
 def test_a_beallitasok_magyarja_a_hivatalos_szoveg() -> None:
     talalt = _kontextus_forditasai()
     hibak = []
-    for kulcs, (magyar, _azonosito) in BEALLITASOK.items():
-        if talalt.get(kulcs) != {magyar}:
+    for kulcs in BEALLITASOK:
+        forras = kulcs[1]
+        if talalt.get(kulcs) != {forras}:
             hibak.append(f"{kulcs}: {sorted(talalt.get(kulcs, set()))} "
-                         f"≠ a hivatalos „{magyar}”")
+                         f"≠ the English source {forras!r}")
     assert not hibak, "\n".join(hibak)
 
 
 def test_a_beallitasok_forditasa_a_qm_ben_is_ott_van() -> None:
     adat = TS.with_suffix(".qm").read_bytes()
-    hianyzik = [magyar for magyar, _ in BEALLITASOK.values()
-                if magyar.encode("utf-16-be") not in adat]
+    hianyzik = [kulcs[1] for kulcs in BEALLITASOK
+                if kulcs[1].encode("utf-16-be") not in adat]
     assert not hianyzik, f"a .qm-ből hiányzik (lrelease kell): {hianyzik}"
 
 

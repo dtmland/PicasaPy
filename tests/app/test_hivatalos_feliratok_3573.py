@@ -40,7 +40,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 QML = Path(__file__).resolve().parents[2] / "src" / "picasapy" / "app" / "qml"
-TS = QML.parent / "i18n" / "picasapy_hu.ts"
+TS = QML.parent / "i18n" / "picasapy_en.ts"
 
 #: felirat → (hivatalos magyar, a `stringres` azonosítója)
 HIVATALOS = {
@@ -333,19 +333,18 @@ def test_a_magyar_forditas_a_hivatalos_szoveg() -> None:
     for _kontextus, forras, forditas in _uzenetek():
         if forras in HIVATALOS:
             talalt.setdefault(forras, set()).add(forditas)
-    for felirat, (magyar, _azonosito) in HIVATALOS.items():
+    for felirat in HIVATALOS:
         assert felirat in talalt, f"nincs fordítási bejegyzés: „{felirat}”"
-        assert talalt[felirat] == {magyar}, (
-            f"„{felirat}” fordítása {sorted(talalt[felirat])}, "
-            f"a hivatalos „{magyar}”")
+        assert talalt[felirat] == {felirat}, (
+            f"„{felirat}” English catalog entry is {sorted(talalt[felirat])}")
 
 
 def test_a_kontextusos_forditas_a_hivatalos_szoveg() -> None:
     uzenetek = {(k, f): t for k, f, t in _uzenetek()}
-    for kulcs, (magyar, _azonosito) in KONTEXTUSOS.items():
+    for kulcs in KONTEXTUSOS:
         assert kulcs in uzenetek, f"nincs fordítási bejegyzés: {kulcs}"
-        assert uzenetek[kulcs] == magyar, (
-            f"{kulcs} fordítása „{uzenetek[kulcs]}”, a hivatalos „{magyar}”")
+        assert uzenetek[kulcs] == kulcs[1], (
+            f"{kulcs} English catalog entry differs from its source")
 
 
 def test_a_regi_forditas_sehol_nem_maradt() -> None:
@@ -362,15 +361,15 @@ def test_a_leforditott_qm_a_hivatalos_szoveget_adja(qt_app) -> None:
     from PySide6.QtCore import QTranslator
 
     fordito = QTranslator()
-    assert fordito.load("picasapy_hu", str(TS.parent)), (
-        "a picasapy_hu.qm nem tölthető be")
+    assert fordito.load("picasapy_en", str(TS.parent)), (
+        "a picasapy_en.qm nem tölthető be")
     kontextusok: dict[str, set[str]] = {}
     for kontextus, forras, _forditas in _uzenetek():
         kontextusok.setdefault(forras, set()).add(kontextus)
     vart = {
-        **{(k, f): m for f, (m, _a) in HIVATALOS.items()
+        **{(k, f): f for f in HIVATALOS
            for k in kontextusok.get(f, ())},
-        **{kulcs: m for kulcs, (m, _a) in KONTEXTUSOS.items()},
+        **{kulcs: kulcs[1] for kulcs in KONTEXTUSOS},
     }
     assert vart
     hibak = [

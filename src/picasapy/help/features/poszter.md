@@ -1,53 +1,48 @@
-# Poszter készítése
+# Make a Poster
 
-A poszter egyetlen képet **több lapra vág szét**, hogy a lapokat külön
-kinyomtatva és egymás mellé téve nagy poszter legyen belőle.
+A poster splits one picture across several sheets. Print the sheets and
+join them to make a larger poster.
 
-## Indítás
+## Start
 
-Jelölj ki egy képet, majd **Létrehozás ▸ Poszter készítése…**. Ha több
-képet jelöltél ki, a program az **elsőből** készít posztert.
+Select a picture, open **Create**, then choose **Make a &Poster...**. If you
+selected several pictures, the first one is used.
 
-A **Poszterbeállítások** ablak három beállítást kér:
+The **Poster Settings** dialog has three options:
 
-- **Poszterméret:** — 200% és 1000% között, százasával. A szám megadja,
-  hány sorra és oszlopra vágja a program a képet: 200%-nál 2 × 2, 300%-nál
-  3 × 3 lapra, és így tovább 1000%-ig (10 × 10).
-- **Papírméret:** — a nyomtatandó lap mérete. A területi beállításod
-  szerint metrikus környezetben **10x15** és **20x25**, hüvelykesben
-  **4x6** és **8.5x11** közül választasz; a program megjegyzi az utolsót.
-  Ma a választás még nem változtatja meg, hogyan vágódik a kép.
-- **Átfedő mozaikok** — bejelölve a szomszédos lapok a belső szélük felé
-  kicsit (a lap méretének 10%-ával) átnyúlnak egymásba, így az
-  összeillesztés könnyebb.
+- **Poster size:** from 200% to 1000%, in steps of 100%. The percentage
+  sets the number of rows and columns: 200% makes 2 × 2 sheets, 300%
+  makes 3 × 3, and 1000% makes 10 × 10.
+- **Paper size:** choose a sheet size. The available choices depend on
+  your regional measurement system. The last choice is remembered. For
+  now, this setting does not change how the picture is split.
+- **Overlap tiles** extends neighboring sheets over one another by 10%
+  of the sheet size, making it easier to join them.
 
-A tipp az ablakban: ha nem szeretnéd, hogy a program csonkolja a képet,
-előbb vágd a papírral azonos arányúra.
+The dialog suggests cropping the picture to the paper's aspect ratio
+first if you do not want any part of it to be cut off.
 
-Az **OK** elindítja a munkát, a **Mégse** elveti.
+Choose **OK** to create the sheets or **Cancel** to stop.
 
-## Mi lesz belőle
+## Result
 
-A lapok a **forráskép mellé, ugyanabba a mappába** kerülnek, és a
-fájlnevük elején a lap helye áll: előbb az **oszlop**, aztán a **sor**
-száma, nullától számolva, majd az eredeti fájlnév. Egy `nyaralas.png`-ből
-200%-nál például `0-0-nyaralas.jpg`, `1-0-nyaralas.jpg`
-(a felső sor jobb oldali lapja), `0-1-nyaralas.jpg` és
-`1-1-nyaralas.jpg` lesz. A lapok az eredeti kép formátumától függetlenül
-mindig **JPEG**-ként készülnek, jó minőségben, ahogy az eredeti
-Picasában; az eredeti képet a program nem változtatja meg.
+The sheets are saved beside the source picture in the same folder. Each
+filename starts with the column and row numbers, starting from zero,
+followed by the original filename. For example, a 200% poster made from
+`summer.png` creates `0-0-summer.jpg`, `1-0-summer.jpg`, `0-1-summer.jpg`,
+and `1-1-summer.jpg`. The first number is the column, so `1-0` is the
+sheet at the right of the top row.
 
-A poszter a kép **szerkesztett** változatából készül (vágás, forgatás,
-effektek), és a fényképezőgép által megjelölt tájolás szerint helyesen
-áll — álló képből tehát álló poszter lesz.
+Sheets are always saved as high-quality JPEGs, as in the original
+Picasa. The source picture is not changed. The poster uses the edited
+picture, including its crop, rotation, and effects, and respects the
+orientation recorded by the camera.
 
-A végén az ablak kiírja: „A poszterlapok elkészültek.", alatta a
-fájlok listájával. Az eredeti Picasához hasonlóan a program ezután az
-**utolsó lapot megnyitja a szerkesztőben**, a könyvtárban pedig a
-forráskép kijelölve marad. Ha nem sikerült (például nem olvasható a kép, vagy
-nem írható a mappa), ezt látod: „A poszterlapokat nem sikerült
-létrehozni.", és az ok. Nagy képnél a munka eltarthat egy ideig, de a
-program közben használható; két percnél tovább nem várja meg.
+When the work is done, a dialog lists the saved poster sheets. As in the original Picasa, PicasaPy then opens the last
+sheet in the editor, and the source picture stays selected in the
+library. If the
+picture could not be read or the folder could not be written, the dialog
+reports the failure. Large pictures can take a while to process, but
+PicasaPy remains usable and stops waiting after two minutes.
 
-A kinyomtatáshoz jelöld ki a lapokat a könyvtárban, majd használd a
-[Nyomtatás](nyomtatas.md) parancsot.
+To print the sheets, select them in the library and use [Print](nyomtatas.md).

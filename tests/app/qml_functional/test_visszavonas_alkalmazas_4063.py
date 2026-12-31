@@ -22,8 +22,8 @@ _VISSZAVONAS_URESEN = "Visszavonás"
 def _magyar_forditas(qt_app):
     """A valódi feliratot a termék magyar fordítójával ellenőrizzük."""
     translator = QTranslator(qt_app)
-    assert translator.load("picasapy_hu", str(_I18N_DIR)), (
-        "a picasapy_hu.qm nem tölthető be"
+    assert translator.load("picasapy_en", str(_I18N_DIR)), (
+        "a picasapy_en.qm nem tölthető be"
     )
     qt_app.installTranslator(translator)
     yield

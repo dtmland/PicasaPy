@@ -74,7 +74,7 @@ def test_editor_panel_kulon_tipus_es_forditasi_kontextus() -> None:
     komponens_ut = QML / "PhotoViewerEditorPanel.qml"
     fiok_ut = QML / "PhotoViewerLeftDrawer.qml"
     qmldir = (QML / "qmldir").read_text(encoding="utf-8")
-    ts = ET.parse(GYOKER / "src/picasapy/app/i18n/picasapy_hu.ts").getroot()
+    ts = ET.parse(GYOKER / "src/picasapy/app/i18n/picasapy_en.ts").getroot()
 
     assert komponens_ut.is_file(), "az editorPanel blokk külön QML-fájlba került"
     komponens = komponens_ut.read_text(encoding="utf-8")
@@ -112,7 +112,7 @@ def test_left_drawer_onallo_tipus_es_megtartja_a_panel_hivatkozasat() -> None:
     gazda = _nezo_csalad()
     komponens_ut = QML / "PhotoViewerLeftDrawer.qml"
     qmldir = (QML / "qmldir").read_text(encoding="utf-8")
-    ts = ET.parse(GYOKER / "src/picasapy/app/i18n/picasapy_hu.ts").getroot()
+    ts = ET.parse(GYOKER / "src/picasapy/app/i18n/picasapy_en.ts").getroot()
 
     assert komponens_ut.is_file(), "a leftDrawer blokk külön QML-fájlba került"
     komponens = komponens_ut.read_text(encoding="utf-8")
@@ -136,7 +136,7 @@ def test_photo_area_onallo_tipus_es_a_kulso_azonositoi_megmaradnak() -> None:
     gazda = _nezo_csalad()
     komponens_ut = QML / "PhotoViewerPhotoArea.qml"
     qmldir = (QML / "qmldir").read_text(encoding="utf-8")
-    ts = ET.parse(GYOKER / "src/picasapy/app/i18n/picasapy_hu.ts").getroot()
+    ts = ET.parse(GYOKER / "src/picasapy/app/i18n/picasapy_en.ts").getroot()
 
     assert komponens_ut.is_file(), "a photoArea blokk külön QML-fájlba került"
     komponens = komponens_ut.read_text(encoding="utf-8")
@@ -213,5 +213,5 @@ def test_atszallitott_szerkesztoforditasok_minden_nyelven_megmaradnak() -> None:
             fordítás = uzenet.find("translation")
             assert fordítás is not None and fordítás.text, (ts_ut.name, source)
             assert fordítás.get("type") != "unfinished", (ts_ut.name, source)
-            if ts_ut.name == "picasapy_hu.ts":
-                assert fordítás.text == magyar, source
+            if ts_ut.name == "picasapy_en.ts":
+                assert fordítás.text == source, source

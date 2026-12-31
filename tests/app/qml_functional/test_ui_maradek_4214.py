@@ -24,7 +24,7 @@ def magyar_forditas(qt_app):
     from picasapy.app import application
 
     translator = QTranslator(qt_app)
-    qm = Path(application.__file__).parent / "i18n" / "picasapy_hu.qm"
+    qm = Path(application.__file__).parent / "i18n" / "picasapy_en.qm"
     assert translator.load(str(qm)), f"a magyar fordítás nem tölthető be: {qm}"
     assert qt_app.installTranslator(translator)
     yield
@@ -454,7 +454,7 @@ def test_film_diaido_es_mertekegyseg_hivatalos_magyarul(qml_app_magyar, qt_app):
     _click(_item(window, "trayMovieButton"))
     dialog = _item(window, "movieDialog")
     assert _wait_for(qt_app, lambda: dialog.property("visible") is True)
-    assert _item(dialog, "movieTabMotion").property("text") == "Mozgófilm"
-    assert _item(dialog, "movieSecondsValueLabel").property("text") == "4.0 mp"
+    assert _item(dialog, "movieTabMotion").property("text") == "Movie"
+    assert _item(dialog, "movieSecondsValueLabel").property("text") == "4.0 Sec"
     dialog.close()
     assert _wait_for(qt_app, lambda: dialog.property("visible") is False)

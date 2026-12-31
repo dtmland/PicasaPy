@@ -245,16 +245,15 @@ class TestTranslator:
         yield
         QLocale.setDefault(eredeti)
 
-    def test_hungarian_loads_and_translates(self, qt_app, monkeypatch):
+    def test_removed_hungarian_locale_falls_back_to_english(self, qt_app, monkeypatch):
         monkeypatch.setenv("PICASAPY_LANG", "hu_HU")
         translator = application._install_translator(qt_app)
-        assert translator is not None
+        assert translator is None
         from PySide6.QtCore import QCoreApplication
 
         assert (
-            QCoreApplication.translate("AppController", "0 pictures") == "0 kép"
+            QCoreApplication.translate("AppController", "0 pictures") == "0 pictures"
         )
-        qt_app.removeTranslator(translator)
 
     def test_unknown_language_falls_back(self, qt_app, monkeypatch):
         monkeypatch.setenv("PICASAPY_LANG", "zz_ZZ")
@@ -597,7 +596,7 @@ def test_csomagolt_programban_nem_fordit_qm_et(qt_app, monkeypatch):
     monkeypatch.setattr(application_services, "forditsd", tilos)
     eredeti = QLocale()
     try:
-        translator = application_services._install_translator(qt_app, "hu")
+        translator = application_services._install_translator(qt_app, "en")
         if translator is not None:
             qt_app.removeTranslator(translator)
     finally:

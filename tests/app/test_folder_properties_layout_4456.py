@@ -148,7 +148,7 @@ def test_leiras_felirata_22px_betunel_is_a_tartalmon_belul_marad(qt_app):
     """A Windowson szélesebb betű se lógjon ki a Leírás címkéjéből."""
     translator = QTranslator(qt_app)
     assert translator.load(
-        str(app_module._APP_DIR / "i18n" / "picasapy_hu.qm")
+        str(app_module._APP_DIR / "i18n" / "picasapy_en.qm")
     )
     assert qt_app.installTranslator(translator)
     try:
@@ -195,8 +195,8 @@ def test_dialog_egyezik_a_referenciaval_harom_ablakmagassagon(
     """
     translator = QTranslator(qt_app)
     assert translator.load(
-        str(app_module._APP_DIR / "i18n" / "picasapy_hu.qm")
-    ), "a picasapy_hu.qm nem tölthető be"
+        str(app_module._APP_DIR / "i18n" / "picasapy_en.qm")
+    ), "a picasapy_en.qm nem tölthető be"
     assert qt_app.installTranslator(translator)
 
     hibak = []

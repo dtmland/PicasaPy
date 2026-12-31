@@ -243,7 +243,7 @@ def test_a_none_mnemonikmarkere_es_a_magyar_felirat_hivatalos(nezet_app, qt_app)
     assert none.property("text") == "&None"
 
     gyoker = Path(__file__).resolve().parents[3]
-    ts = ET.parse(gyoker / "src/picasapy/app/i18n/picasapy_hu.ts")
+    ts = ET.parse(gyoker / "src/picasapy/app/i18n/picasapy_en.ts")
     context = next(
         elem for elem in ts.findall(".//context")
         if elem.findtext("name") == "PicasaViewMenu"

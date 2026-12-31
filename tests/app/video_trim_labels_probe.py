@@ -46,7 +46,7 @@ def main(height: int, screenshot: Path) -> None:
         / "picasapy"
         / "app"
         / "i18n"
-        / "picasapy_hu.qm"
+        / "picasapy_en.qm"
     )
     assert translator.load(str(qm)), f"a fordítás nem tölthető be: {qm}"
     app.installTranslator(translator)

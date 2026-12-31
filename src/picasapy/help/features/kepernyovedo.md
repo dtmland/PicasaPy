@@ -1,93 +1,80 @@
-# Képernyővédő
+# Screensaver
 
-A képernyővédő a képeidből teljes képernyős vetítést indít. Linuxon a
-PicasaPy-n belül állítod be és nézed meg, és ha az asztali környezeted
-támogatja, a gép tétlenségekor magától is elindul (lásd lent: *Indítás
-a gép tétlenségekor*).
+The screensaver starts a full-screen slideshow of your photos. On
+Linux, you can configure and preview it in PicasaPy. If your desktop
+environment supports it, it can also start automatically after the
+computer has been idle for a while (see below).
 
-## Képek hozzáadása
+## Add photos
 
-Jelölj ki képeket, majd **Létrehozás ▸ Hozzáadás a képernyővédőhöz…**. A
-program a képeket a képernyővédő saját **Kijelölt képek** listájához
-fűzi, és a felület tetején kiírja: „*N* kép hozzáadva a
-képernyővédőhöz." Ugyanaz a kép nem kerül kétszer a listába.
+Select photos and use the command for adding them to the screensaver.
+PicasaPy appends them to the private **Selected Pictures** list. A
+photo is never added twice.
 
-Ha ezt egy **album** megnyitott nézetében teszed, a program előbb
-rákérdez: „Biztosan hozzá szeretné adni a kijelölt album összes képét?"
-Az **Igen** után kerülnek a képek a listába; a **Nem** és a **Mégse**
-nem ad hozzá semmit.
+If you do this while viewing an album, PicasaPy asks whether to add all
+photos from the selected album. Choose **Yes** to add them, or **No**
+or **Cancel** to leave the list unchanged. The confirmation also
+appears if none of the selected photos was new; the count will be zero.
 
-Az üzenet akkor is megjelenik, ha egyetlen új kép sem került a listába —
-például mert mind szerepelt már benne; ilyenkor „0 kép hozzáadva a
-képernyővédőhöz." áll rajta.
+## Configure
 
-## Beállítás
+Choose **Tools** ▸ **Configure Screensaver...** to open its settings:
 
-**Eszközök ▸ Képernyővédő konfigurálása…** nyitja meg az ablakot:
+- **Display photos from:** Select folders, albums, or **Selected
+  Pictures**. The slideshow uses the checked sources. If no source
+  contains a photo, the window explains that there is nothing to show.
+- **Visual effect:** Choose **Crop**, **Dissolve**, **Dissolve through
+  black**, **Dissolve through white**, or **Pan and Zoom**.
+- **Change pictures every:** Set an interval between 1 and 30 seconds.
+- **Show captions** displays photo captions in the slideshow.
+- **Start when the computer is idle for**: Set a delay in minutes,
+  from 1 to 120, after which the screensaver starts automatically.
+- **Preview** starts the slideshow. It is disabled until a checked
+  source contains a photo.
 
-- **Képek megjelenítése innen:** — jelölőnégyzetes lista a mappákkal és
-  albumokkal, valamint a **Kijelölt képek** tétellel (a fent
-  hozzáadott képek). Ami be van jelölve, abból válogat a vetítés. Ha
-  nincs egyetlen képet tartalmazó mappa vagy album sem, ezt írja:
-  „Nincs képet tartalmazó mappa vagy album."
-- **Vizuális effektus:** — **Kivágás**, **Szétoszlás**, **Szétoszlás
-  feketén át**, **Szétoszlás fehéren át** vagy **Pásztázás és
-  nagyítás**.
-- **Képek váltása:** — 1 és 30 másodperc között.
-- **Feliratok megjelenítése** — a képfelirat is látszik.
-- **Indítás, ha a gép ennyi ideig tétlen:** *N* **perc** — bekapcsolva
-  a képernyővédő magától elindul, ha ennyi ideig nem nyúlsz se az
-  egérhez, se a billentyűzethez (1 és 120 perc között). Lásd lent.
-- **Előnézet** — elindítja a vetítést. A gomb szürke, amíg nincs
-  bejelölt forrásban kép.
+Choose **OK** or **Cancel** to close the window. Your selections are
+saved as you make them.
 
-Az **OK** és a **Mégse** bezárja az ablakot; a választásaid már a
-beállítás közben megmaradnak.
+## Preview
 
-## Az előnézet
+The preview fills the screen and repeatedly shows photos from the
+checked sources. Any key press, mouse movement, or click exits and
+returns to the previous window size. The screensaver does not play
+music. If none of the selected sources has an available photo, PicasaPy
+reports that.
 
-Az **Előnézet** teljes képernyőre vált, és a bejelölt forrásokból
-körbe-körbe, megállás nélkül vetíti a képeket. **Bármilyen billentyű
-vagy egérmozdulat vagy kattintás kilép** belőle, és visszatérsz a
-korábbi ablakmérethez. Zene a képernyővédő alatt nem szól. Ha a
-bejelölt források egyikében sincs elérhető kép, a program szól: „A
-kiválasztott képernyővédő-forrásokban nincs elérhető kép."
+## Start after the computer has been idle
 
-## Indítás a gép tétlenségekor
+Enable **Start when the computer is idle for** in the configuration
+window. The setting takes effect immediately, requires no new login,
+and remains enabled the next time you log in. It uses the same sources,
+effects, and timing as the preview. Any key press, mouse movement, or
+click exits the slideshow. The main PicasaPy window does not need to be
+running.
 
-A **Képernyővédő konfigurálása…** ablakban az **Indítás, ha a gép ennyi
-ideig tétlen:** jelölőnégyzet kapcsolja be. A beállítás azonnal érvényes,
-újra bejelentkezni nem kell, és a következő bejelentkezéskor is megmarad.
-A vetítés ugyanaz, mint az Előnézeté: a bejelölt forrásokból, a
-beállított effektussal és képidővel megy, és **bármilyen billentyű,
-egérmozdulat vagy kattintás kilép** belőle. A PicasaPy főablakának ehhez
-nem kell futnia.
+This works on wlroots-based Wayland desktops - labwc (the Raspberry Pi
+OS default), sway, Wayfire, river, Hyprland, and niri - when `swayidle`
+is installed. It is included by default on Raspberry Pi OS; other
+systems may need the `swayidle` package. The checkbox is disabled on
+other desktop environments and explains why. GNOME, KDE, and X11
+desktops use their own screensaver managers, which PicasaPy cannot
+reliably integrate with. If `swayidle` is missing, PicasaPy asks you to
+install it.
 
-**Hol működik.** A wlroots-alapú Wayland-asztalokon — **labwc** (a
-Raspberry Pi OS alapértelmezése), **sway**, **Wayfire**, river, Hyprland,
-niri —, ha a **swayidle** program telepítve van (Raspberry Pi OS-en
-alapból ott van; máshol a `swayidle` csomag). Más környezetben a
-jelölőnégyzet szürke, és alatta olvasható, miért:
+PicasaPy creates one file in your user settings:
+`~/.config/autostart/picasapy-screensaver.desktop`. At login, it starts
+a `swayidle` watcher that runs `picasapy --screensaver` after the
+specified idle delay. The watcher also starts immediately when you
+enable the setting. When you disable it, PicasaPy removes the file and
+stops its own watcher. It does not change other `swayidle` settings,
+such as turning off the display.
 
-- **GNOME, KDE és az X11-es asztalok** saját képernyővédő-kezelést
-  használnak, amelybe a PicasaPy nem tud megbízhatóan beépülni — itt
-  „Ezen az asztali környezeten (…) nem támogatott” áll.
-- Ha a **swayidle** hiányzik, a program a telepítését kéri.
+The Raspberry Pi OS labwc desktop and most full desktop environments
+run autostart entries automatically. A minimal desktop such as plain
+sway may not run entries from `~/.config/autostart`; in that case the
+watcher works for the current session, but you must start it again
+after logging in next time. Its command is in the file's `Exec=` line.
 
-**Mit állít be a program.** Egyetlen fájlt ír, a saját beállításaid közé:
-`~/.config/autostart/picasapy-screensaver.desktop`. Ez bejelentkezéskor
-egy `swayidle` figyelőt indít, amely a megadott tétlenség után a
-`picasapy --screensaver` parancsot futtatja. Bekapcsoláskor a figyelő
-rögtön el is indul. Kikapcsoláskor a program ezt a fájlt törli, és a
-saját figyelőjét leállítja; a rendszer más `swayidle` beállításaihoz
-(például a képernyő kikapcsolásához) nem nyúl.
-
-Az automatikus indítást a Raspberry Pi OS labwc-asztala és a legtöbb
-teljes asztali környezet elvégzi. Ha a te asztalod nem futtatja az
-`~/.config/autostart` bejegyzéseit (például a puszta sway), a figyelő az
-adott munkamenetben működik, a következő bejelentkezéskor viszont neked
-kell elindítanod — a parancs a fenti fájl `Exec=` sorában áll.
-
-A vetítés kézzel is indítható a parancssorból: `picasapy --screensaver`.
-Ha a bejelölt forrásokban nincs kép, ablak nem nyílik, a program pedig
-kiírja, miért.
+You can also start the slideshow from a terminal with
+`picasapy --screensaver`. If none of the checked sources has a photo,
+no window opens and the program explains why.

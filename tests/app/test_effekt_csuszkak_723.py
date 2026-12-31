@@ -168,9 +168,9 @@ class TestAFeliratokAFeluleten:
         import picasapy.app
 
         ts = (
-            Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.ts"
+            Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.ts"
         ).read_text(encoding="utf-8")
         kezd = ts.index("<name>EditorParamPanel</name>")
         blokk = ts[kezd:ts.index("</context>", kezd)]
-        assert "<translation>Suhanás</translation>" in blokk
-        assert "<translation>Fókuszméret</translation>" in blokk
+        assert "<translation>Zoominess</translation>" in blokk
+        assert "<translation>Focal Size</translation>" in blokk

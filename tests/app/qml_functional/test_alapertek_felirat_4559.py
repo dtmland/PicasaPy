@@ -46,8 +46,8 @@ def hu_app(qt_app, tmp_path):
 
     translator = QTranslator(qt_app)
     assert translator.load(
-        str(app_module._APP_DIR / "i18n" / "picasapy_hu.qm")
-    ), "a picasapy_hu.qm nem tölthető be"
+        str(app_module._APP_DIR / "i18n" / "picasapy_en.qm")
+    ), "a picasapy_en.qm nem tölthető be"
     qt_app.installTranslator(translator)
     try:
         yield from _build_qml_app(qt_app, tmp_path)

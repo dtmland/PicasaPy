@@ -1,4 +1,4 @@
-"""#7378: a Vörösszem panel és az Info ablak fordításai mind a 41 nyelven.
+"""#7378: a Vörösszem panel és az Info ablak fordításai mind a 40 nyelven.
 
 A hivatalos `RedEye::DragToSelectMessage` az egész útmutató bekezdést ÉS a
 megjegyzés mondatát tartalmazza, `\\n`-nel elválasztva. A panel megjegyzés-sora
@@ -33,7 +33,7 @@ def _fordites(ts: Path, forras_eleje: str) -> tuple[str, str]:
 
 
 def test_van_41_nyelv():
-    assert len(_NYELVEK) == 41
+    assert len(_NYELVEK) == 40
 
 
 @pytest.mark.parametrize("ts", _NYELVEK, ids=lambda p: p.stem)

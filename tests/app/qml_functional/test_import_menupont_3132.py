@@ -25,7 +25,7 @@ _APP = Path(app_csomag.__file__).parent
 _MENU = menu_sources()
 _MAIN = main_sources()
 _PARBESZED = (_APP / "qml" / "PicasaPy" / "PicasaDataImportDialog.qml").read_text(encoding="utf-8")
-_TS = (_APP / "i18n" / "picasapy_hu.ts").read_text(encoding="utf-8")
+_TS = (_APP / "i18n" / "picasapy_en.ts").read_text(encoding="utf-8")
 
 
 def _tetel() -> str:
@@ -51,7 +51,7 @@ class TestAMenupont:
     def test_a_felirata_le_van_forditva_magyarra(self):
         assert 'text: qsTr("Import from Picasa...")' in _tetel()
         assert "<source>Import from Picasa...</source>" in _TS
-        assert "Import a Picasából…" in _TS
+        assert "<translation>Import from Picasa...</translation>" in _TS
 
 
 class TestABekotes:

@@ -1,75 +1,70 @@
-# Az adatbázis: hol van, áthelyezés, tömörítés
+# The database: location, moving, and compacting
 
-## Mit tárol a program, és hol
+## What the application stores, and where
 
-A PicasaPy háromféle helyen tart adatot:
+PicasaPy stores data in three places:
 
-1. **A képek mellett, a mappában** — a `.picasa.ini` fájlban. Ide kerül
-   minden, ami a képhez tartozik: a csillag, a képfelirat, a
-   szerkesztések, a nevek az arcokhoz, a geocímke. Ez az **igazságforrás**:
-   ha átmásolod máshova a mappát, minden vele megy.
+1. Beside the photos, in each folder - in the `.picasa.ini` file. It
+   contains everything associated with a photo: its star, caption, edits,
+   face names, and geotag. This is the source of truth. If you copy the
+   folder elsewhere, all of this information goes with it.
 
-   Ez ugyanaz a fájl, amit az eredeti Picasa is használ, ezért a két
-   program **ugyanazon a fotótáron párhuzamosan is használható**. A
-   PicasaPy azt is visszaírja változatlanul, amit maga nem ért — így a
-   Picasa beállításai nem vesznek el.
+   The original Picasa uses the same file, so both applications can use the
+   same photo library. PicasaPy also preserves data it does not understand,
+   so Picasa settings are not lost.
 
-2. **Egy kereső-adatbázis** — a gyors kereséshez és szűréshez. Ez csak
-   gyorsítás: bármikor újraépíthető a képekből.
+2. A search database - used to speed up searches and filters. It is only
+   a cache and can be rebuilt from the photos at any time.
 
-3. **Egy indexkép-gyorstár** — a bélyegképek, hogy ne kelljen minden
-   nagy képet újra beolvasni.
+3. A thumbnail cache - so large photos do not have to be read again to
+   display their thumbnails.
 
-A 2. és 3. pont a rendszer szokásos adat- és gyorstár-mappájába kerül.
+The search database and thumbnail cache are stored in the system's usual
+data and cache folders.
 
-## Az adatbázis áthelyezése
+## Moving the database
 
-Ha kevés a hely a rendszerlemezen, az adatbázist és a gyorstárat át
-tudod tenni máshova: **Eszközök ▸ Kísérleti ▸ Adatbázis helyének
-kiválasztása…**
+If your system drive is running out of space, you can move the database and
+cache elsewhere. Choose the database-location option from the **Tools** menu.
 
-A párbeszéd kiírja **az adatbázis jelenlegi helyét**, és a
-**Tallózás…** gombbal választhatod ki az újat. Az **Alapértelmezett**
-gomb visszaáll az eredeti helyre.
+The dialog shows the database's current location. Use **Browse...** to
+choose a new one. The default-location control restores the original
+location.
 
-Az **Áthelyezés a következő újraindításkor** gomb **előjegyzi** a
-költözést: „A PicasaPy a következő indításkor helyezi át az
-adatbázist." A párbeszédet ezután rögtön bezárhatod — a másolás nem
-most fut le, hanem a program **következő indulásakor**, saját
-haladásjelző ablakban. Így a program nem másol olyankor, amikor még a
-régi helyet használja, és utána nem is kell újraindítani: már az új
-helyről indul.
+The move is scheduled for the next time you start the application. You can
+close the dialog right away; the files are not copied yet. At the next
+launch, a progress window appears while the database is moved. The
+application waits until then so it does not copy files that are still in
+use, and it starts from the new location without needing another restart.
 
-Az előjegyzés visszavonható: a párbeszédben az **Az áthelyezés
-visszavonása** gomb törli.
+You can cancel a scheduled move from the same dialog.
 
-A **régi példány a Lomtárba kerül**, nem törlődik véglegesen — ahogy az
-eredeti Picasa is tette. Ha nincs elérhető Lomtár, a régi adatbázis a
-helyén marad, és a program ezt meg is mondja.
+The old copy is moved to the Trash, not permanently deleted, as in the
+original Picasa. If no Trash is available, the old database stays where it
+is and PicasaPy tells you.
 
-A program a **célt előre ellenőrzi**: legyen mappa, legyen üres, és ne
-legyen hálózati meghajtó. Ha valamelyik nem teljesül, semmihez nem nyúl
-hozzá.
+PicasaPy checks the destination first: it must be a folder, it must be
+empty, and it must not be on a network drive. If any check fails, nothing
+is changed.
 
-## Az adatbázis tömörítése
+## Compacting the database
 
-Idővel az adatbázis fájlja megnőhet a törölt bejegyzések helyétől. Az
-**Eszközök ▸ Kísérleti ▸ Adatbázis tömörítése…** összehúzza.
+Over time, the database file can grow because of space left by deleted
+records. Compacting it reclaims that space.
 
-A tömörítés megszakítható, és nem veszélyes: ha félbeszakítod, „A
-tömörítés megszakítva. Az adatbázis változatlan." Ha nincs mit
-felszabadítani, a program szól: „Az adatbázis már tömör — nincs teendő."
+The operation can be cancelled safely. If you cancel, the database remains
+unchanged. If there is no space to reclaim, PicasaPy tells you that no work
+is needed.
 
-## Ha az adatbázis éppen foglalt
+## If the database is busy
 
-Előfordul, hogy egy mappa frissítésekor az adatbázist egy másik munka —
-például az arcfelismerés vagy a tömörítés — épp használja. A program ilyenkor
-nem hibázik el: kiírja, hogy „*N* mappa szinkronizálása később folytatódik.",
-és pár másodperc múlva magától újra megpróbálja. Nem kell tenned semmit.
+When a folder is being refreshed, another task - such as face detection or
+database compaction - may be using the database. PicasaPy does not fail. It
+tells you that syncing the folder will continue later, then retries
+automatically after a few seconds. You do not need to do anything.
 
-## Ha az adatbázis megsérül
+## If the database is damaged
 
-A képeidet nem fenyegeti veszély: minden fontos adat a `.picasa.ini`
-fájlokban van a képek mellett. Ha az adatbázis megsérül, töröld a
-tartalmát, indítsd újra a programot, és hagyd, hogy újra átnézze a
-figyelt mappákat.
+Your photos are safe: important data is stored in the `.picasa.ini` files
+beside them. If the database is damaged, delete its contents, restart
+PicasaPy, and let it scan the watched folders again.

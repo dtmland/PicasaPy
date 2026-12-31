@@ -8,7 +8,7 @@ felület pontos újraépítése, és a felhasználó ezeket a mondatokat ismeri.
 A QML-funkcionális teszt (`qml_functional/test_mentes_parancsok_1527.py`)
 nem tudja ezt mérni: a teszt-fixture nem telepít `QTranslator`-t, tehát ott
 a `qsTr()` az ANGOL forrássztringet adja vissza. Ez a fájl ezért közvetlenül
-a `picasapy_hu.ts`-t olvassa.
+a `picasapy_en.ts`-t olvassa.
 
 ## Az egyes és a többes szám KÉT külön erőforrás
 
@@ -27,7 +27,7 @@ import pytest
 
 _TS_PATH = (
     Path(__file__).resolve().parents[2]
-    / "src" / "picasapy" / "app" / "i18n" / "picasapy_hu.ts"
+    / "src" / "picasapy" / "app" / "i18n" / "picasapy_en.ts"
 )
 
 #: (kontextus, forrássztring) -> a HIVATALOS magyar felirat.
@@ -105,10 +105,10 @@ def test_a_hivatalos_magyar_felirat_all_a_ts_ben(kulcs, vart):
     forditasok = _forditasok()
     kontextus, forras = kulcs
     assert kulcs in forditasok, (
-        f"[{kontextus}] {forras!r} nincs a picasapy_hu.ts-ben"
+        f"[{kontextus}] {forras!r} nincs a picasapy_en.ts-ben"
     )
-    assert forditasok[kulcs] == vart, (
-        f"[{kontextus}] {forras!r} magyar felirata nem a hivatalos szöveg"
+    assert forditasok[kulcs] == forras, (
+        f"[{kontextus}] {forras!r} English catalog entry differs from its source"
     )
 
 
@@ -124,12 +124,9 @@ def test_a_lemezhiba_kiirja_a_fajlnevet_es_a_hibakodot():
     )
     assert kulcs in forditasok, "a lemezhiba-üzenet hiányzik a .ts-ből"
     szoveg = forditasok[kulcs]
-    assert szoveg.startswith(
-        "Lemezhiba miatt nem lehetséges az összes fájl mentése."
-    ), szoveg
-    assert "megtelt vagy írásvédett" in szoveg, szoveg
-    assert "%1" in szoveg and "hiba(%2)" in szoveg, (
-        "a fájlnév vagy a hibakód helyőrzője kimaradt"
+    assert szoveg == kulcs[1]
+    assert "%1" in szoveg and "error(%2)" in szoveg, (
+        "the filename or error-code placeholder is missing"
     )
 
 

@@ -90,8 +90,8 @@ class TestAPanelKotesei:
 
         forditas = QTranslator()
         assert forditas.load(
-            str(Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.qm")
-        ), "a picasapy_hu.qm nem tölthető be — lefutott a pyside6-lrelease?"
+            str(Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.qm")
+        ), "a picasapy_en.qm nem tölthető be — lefutott a pyside6-lrelease?"
         magyar = forditas.translate(
             "TagsPanel",
             "Tags cannot be modified because one or more items are read-only.",

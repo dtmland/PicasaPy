@@ -369,7 +369,7 @@ def test_a_ket_arcfilm_gomb_minden_szemelykepet_a_meglevo_filmkeszitobe_adja(
         ablak.setProperty("selectedIndex", 0)
 
         fordito = QTranslator(qt_app)
-        assert fordito.load("picasapy_hu", str(app_module._APP_DIR / "i18n")), (
+        assert fordito.load("picasapy_en", str(app_module._APP_DIR / "i18n")), (
             "a hivatalos magyar fordítás nem tölthető be"
         )
         qt_app.installTranslator(fordito)

@@ -144,7 +144,7 @@ def test_a_magyar_felirat_teljes_es_a_kesz_forditast_hasznalja(
     qt_app.processEvents()
     fordito = QTranslator(qt_app)
     i18n_dir = app_module._APP_DIR / "i18n"
-    assert fordito.load("picasapy_hu", str(i18n_dir)), "a magyar fordító nem tölthető be"
+    assert fordito.load("picasapy_en", str(i18n_dir)), "a magyar fordító nem tölthető be"
     qt_app.installTranslator(fordito)
     engine.retranslate()
     qt_app.processEvents()

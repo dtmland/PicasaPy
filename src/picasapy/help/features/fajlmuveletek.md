@@ -1,301 +1,278 @@
-# Fájlműveletek: átnevezés, áthelyezés, törlés
+# File operations: rename, move, and delete
 
-Ezek a parancsok a **lemezen lévő fájlokra** hatnak, nem csak a
-nézetre. A PicasaPy minden ilyen műveletnél rákérdez.
+These commands affect the files on disk, not just the current view.
+PicasaPy asks for confirmation before each operation.
 
-## Megnyitás külső szerkesztőben
+## Open in another editor
 
-**Fájl ▸ Fájl(ok) megnyitása szerkesztőben** (Ctrl+Shift+O) a kijelölt
-képeket a **rendszer alapértelmezett programjában** nyitja meg — ugyanabban,
-amelyik a fájlkezelőben a képre duplán kattintva is megnyílna. Külön
-szerkesztőprogramot a PicasaPy nem kér. Több képnél fájlonként nyit
-ablakot. Ha valamelyik fájlt nem sikerült megnyitni, egy üzenet megmondja,
-hányat a kijelölt fájlok közül: „A rendszer alapértelmezett alkalmazása nem
-tudta megnyitni a kijelölt fájlok *N*/*M* részét." A menüpont szürke, amíg
-nincs kijelölt kép.
+Use the command in the **File** menu to open the selected photos in your
+system's default application - the same one that opens when you
+double-click a photo in the file manager. PicasaPy does not ask you to
+choose an editor. It opens a separate window for each selected file. If
+some files cannot be opened, a message reports how many failed. This
+command is disabled until a photo is selected.
 
-## Átnevezés
+## Rename
 
-**Fájl ▸ Átnevezés…** (F2), vagy a kép helyi menüjéből. Az F2 a nyitott
-nézőben is működik: ott a látott képet nevezi át.
+Choose **File** ▸ **Rename...** (`F2`), or use the photo's context menu.
+`F2` also works in the open viewer, where it renames the photo you are
+looking at.
+The **Rename Files** window opens for one photo or several. With one
+photo, its current name, without the extension, is selected in the name
+field so you can replace it. Type the new name. When renaming several
+photos, PicasaPy adds a sequence number only when a name is already in
+use (see below).
 
-Egy és több kijelölt képnél is ugyanaz a **Fájlok átnevezése** ablak
-nyílik meg. Egyetlen képnél a névmezőben már ott áll a kép mostani neve
-(kiterjesztés nélkül), kijelölve, így rögtön átírhatod. Írd be az új
-nevet. Több kép egyszerre is átnevezhető -
-ilyenkor a program csak akkor tesz sorszámot a név végére, ha a név már
-foglalt (lásd lentebb). A **Befoglalás a fájlnévbe:** alatt
-bekapcsolhatod, hogy a névbe kerüljön bele a **Dátum** és a
-**Képfelbontás** is. Alul a **Példa** sor mutatja a név felépítését,
-az eredeti Picasa rögzített mintájával: például `Nyaralás 08-01-2004
-2-30-45 PM 640x480.jpg`. A dátum, a felbontás és a `.jpg` itt mindig
-ugyanaz a minta, nem a kijelölt kép saját adata; a kész nevekbe viszont
-a képek valódi dátuma és felbontása kerül. A kiterjesztést nem kell
-beírnod, a fájl megtartja a sajátját.
+Under **Include in filename:** you can include the **Date** and **Image
+resolution**. A sample below shows the format, using a fixed example
+such as `Vacation 08-01-2004 2-30-45 PM 640x480.jpg`; it does not show
+the selected photo's own data. The completed names use each photo's
+actual date and resolution. Do not enter a file extension; each file
+keeps its own.
 
-Az **Átnevezés** gomb szürke, amíg a névmező üres, vagy amíg a benne
-álló név megegyezik azzal, amivel az ablak megnyílt, és a **Dátum** meg a
-**Képfelbontás** jelölő sincs bekapcsolva; ilyenkor az **Enter** sem
-csinál semmit. Ha a két jelölő közül legalább az egyik be van kapcsolva,
-a változatlan névvel is átnevezhetsz. A névmezőben az **Enter** elfogadja az új
-nevet (ugyanaz, mint az **Átnevezés** gomb), a **Mégse** és az **Esc** megszakítja az
-átnevezést. Átnevezés után a képek **kijelölve maradnak** (egy és több képnél is),
-így rögtön folytathatod velük a munkát.
+The **Rename** button is disabled if the field is empty, or if the name
+is unchanged and neither **Date** nor **Image resolution** is checked.
+With either checkbox on, you can rename with the unchanged name.
+Press `Enter` in the field to accept the new name, or choose **Cancel**
+or press `Esc` to stop. After renaming, the photos stay selected, for
+one photo or several, so you can continue working with them.
 
-- A **Dátum** a felvétel **dátumát és idejét** (másodpercre) teszi a
-  névbe, a számítógéped területi beállítása szerinti formában. A
-  fájlnévben nem használható jelek (például a kettőspont vagy a
-  perjel) helyén kötőjel áll. Ha egy képnek nincs felvételi dátuma, a
-  neve dátum nélkül készül.
-- A névmezőbe nem írhatók (és nem is illeszthetők be) a fájlnévben
-  tiltott karakterek: `\ / : * ? " < > |`.
-- A két jelölőnégyzet állását a program **megjegyzi**, a következő
-  megnyitáskor úgy találod őket, ahogy hagytad.
+- **Date** adds the photo's capture date and time, down to the second,
+  formatted according to your system's locale. Characters that cannot
+  be used in file names, such as a colon or slash, become hyphens. If a
+  photo has no capture date, its name has no date component.
+- The name field rejects file-name characters that are not allowed:
+  `\ / : * ? " < > |`.
+- PicasaPy remembers the state of the two checkboxes and restores it
+  the next time the window opens.
 
-**Sorszám csak foglalt névnél.** A program képenként, sorban halad. Ha
-a kész név szabad, a kép pontosan azt kapja, sorszám nélkül. Ha már van
-ilyen nevű fájl a mappában (akár egy korábban, ugyanebben a menetben
-átnevezett kép), a következő szabad sorszámot teszi a név végére,
-háromjegyűen: `Nyaralás.jpg`, `Nyaralás-001.jpg`, `Nyaralás-002.jpg`.
-Ha a beírt név maga is kötőjeles számra végződik (például `Nyaralás-5`), és ez a
-név foglalt, a keresés a következő számmal folytatódik (`Nyaralás-006`). Ha bekapcsolod a **Dátum**ot,
-és a képek más-más időpontban készültek, a nevek amúgy is különböznek,
-ezért sorszám sem kerül rájuk.
+### Numbering names that are already in use
 
-Ha **több kép** átnevezésénél valamelyik fájlt nem lehet átnevezni
-(például zárolt), a program **átugorja**, és a többit átnevezi. A
-felület tetején megjelenő sor felsorolja a kimaradt fájlokat:
-„Átugorva: …". Az átnevezett képek kijelölve maradnak, a kimaradtak a
-régi nevükön maradnak. A nézet ilyenkor is frissül, tehát azt látod, ami
-a lemezen van.
+PicasaPy processes photos one by one. If a proposed name is available,
+it uses it without a number. If a file with that name already exists in
+the folder, including one renamed earlier in the same operation, it
+adds the next available three-digit number: `Vacation.jpg`,
+`Vacation-001.jpg`, `Vacation-002.jpg`. If the entered name already
+ends in a hyphen and number, such as `Vacation-5`, the next number
+continues from it when that name is taken (`Vacation-006`). If you
+include the **Date** and photos were taken at different times, their
+names will already differ and no number is needed.
 
-## Áthelyezés
+When renaming several photos, if a file cannot be renamed (for example
+because it is locked), PicasaPy skips it and renames the rest. A line at
+the top of the window lists the skipped files: "Skipped: ...". The
+renamed photos stay selected; the skipped ones keep their old names. The
+view refreshes to show what is on disk.
 
-- **Fájl ▸ Áthelyezés új mappába…** — a kijelölt képek új mappába
-  kerülnek. Ugyanez a parancs a kép helyi menüjében is ott van. A parancs a **Mappa tulajdonságai** ablakot nyitja, ahogy az
-  eredeti Picasa: a név mezőben **Névtelen** áll, a dátum a kijelölt
-  (kiemelt) kép felvételi napja, és
-  itt adhatod meg a helyszínt, a leírást és a zenét is. Az **OK** után
-  készül el a mappa, és kerülnek bele a képek; a **Mégse** semmit nem
-  változtat. Ha a képnek nincs dátuma, a mai nap áll a mezőben. (Az
-  eredetihez hűen a program a kép idejéhez egy másodpercet ad, ezért egy
-  éjfél előtti utolsó másodpercben készült képnél a következő nap áll
-  ott.) Ha a név üres, tiltott jelet tartalmaz, vagy már van ilyen
-  nevű mappa, a program szól, és nem mozgat semmit. Sikeres áthelyezés
-  után, amint a program beolvasta az új mappát, a bal hasábon ki is
-  jelöli, a képtálcán pedig egyetlen borítókép áll a
-  `Kiválasztott mappa` felirattal és a képek számával. Ha közben másik
-  mappára kattintottál, a program nem ugrik vissza.
-- A képeket **húzással** is átteheted egy másik mappára a bal hasábon.
+## Move
 
-Áthelyezés közben haladásjelző mutatja, hányadik fájlnál tart.
+You can move selected photos into a new folder or drag them onto a
+folder in the left pane. To create a folder, open its **Folder
+Properties** window. Its name initially reads **Untitled** and its date
+is the capture day of the selected (focused) photo; if the photo has no
+date, today's date is used. Like the original, PicasaPy adds one second
+to the photo's time, so a photo taken in the last second before midnight
+gives the next day. You can also enter a place, description, and music.
+The folder and move are created after you choose **OK**; **Cancel**
+leaves everything unchanged. An empty name, an invalid character, or an
+existing folder name prevents the move. The command is in the
+**File** menu and in the picture's context menu (**Move to New
+Folder...**). After a successful move, as soon as the program has read
+the new folder, it selects it in the left pane, and the Picture Tray
+shows one cover picture with the **Folder Selected** label and the
+picture count. If you clicked another folder in the meantime, the
+program does not jump back.
 
-### Húzással
+A progress indicator shows which file is being moved.
 
-Jelöld ki a képeket a rácsban, fogd meg őket az egérrel, és engedd el a
-bal hasáb egyik **mappasorán**. A célsor húzás közben kiemelődik. A
-képek kérdés nélkül átkerülnek abba a mappába; ha ott már van azonos
-nevű fájl, a bevitt kép új nevet kap, semmi nem íródik felül. Ez a lapos
-mappalistán és a **fanézetben** is ugyanígy működik.
+### Drag and drop
 
-Egy egész **mappát** a bal hasábon egy másik mappasorra húzva nem
-történik semmi, ahogy az eredeti Picasában sem: a mappa a helyén marad.
-Mappát a **Mappa ▸ Áthelyezés…** paranccsal helyezhetsz át.
+Select photos in the grid, drag them, and drop them on a folder row in
+the left pane. The destination row is highlighted during the drag. The
+photos move without a confirmation prompt. If a file with the same name
+already exists there, the incoming photo is given a new name; the
+existing file is never overwritten. This works in both the flat folder
+list and the tree view.
 
-Ha a célmappában már van azonos nevű fájl, választhatsz: **Másodpéldányok
-átnevezése** (a bevitt fájlok új nevet kapnak) vagy **Másodpéldányok
-kihagyása**. Egy már létező célfájlt a program **soha nem ír felül és nem
-töröl** — se az áthelyezés, se a félbemaradt művelet visszagörgetése: az
-utóbbi is csak azt takarítja el, amit maga hozott létre.
+Dropping a whole folder onto another folder row in the left pane does
+nothing, just as in the original Picasa: the folder stays where it is.
+To move a folder, use the folder's context menu (see Folders below).
 
-A képpel együtt költözik a **mentéskor készült biztonsági másolata** is,
-tehát a **Visszaállítás** az új helyen is működik — lásd
-[Mentés, visszaállítás](mentes.md).
+If the destination already contains a file with the same name, choose
+**Rename Duplicates** to give the incoming files new names, or **Skip
+Duplicates** to leave them out. PicasaPy never overwrites or deletes an
+existing destination file, including when it rolls back an interrupted
+move. Rollback only removes files created by that operation.
 
-### Ha az áthelyezés elakad
+The backup copy made when a photo was edited moves with it, so
+restoring the original still works in the new location; see
+[Save and restore](mentes.md).
 
-Előfordul, hogy a program nem tudja végigvinni a költöztetést: a fájl
-zárolva van, a mappára nincs írásjogod, vagy a másik lemez menet közben
-eltűnik. Ilyenkor a kép **a régi helyén marad**, és a célmappában nem
-keletkezik belőle másolat — a program a félbemaradt másolatot visszatörli.
-Így nem fordulhat elő, hogy egy sikertelen áthelyezésből kettő lesz
-ugyanabból a képből. Ugyanez a védelem működik a Kukába helyezésnél, a
-visszaállításnál és a megőrzött eredetik költöztetésénél is.
+### If a move is interrupted
 
-Ha a fájl csak egy pillanatra foglalt (például a OneDrive épp
-szinkronizálja), a program egyszer rövid szünet után újra megpróbálja.
-Ha így sem megy, a többi képpel folytatja, és a végén **A fájlművelet
-befejeződött** ablakban fájlonként felsorolja, mi maradt ki és miért
-(legfeljebb tíz sort; a többit egy darabszám jelzi). A ki nem mozgatott
-képek a régi mappában maradnak, és a nézetben is ott látszanak: a
-program a művelet után a lemezről újraolvassa mindkét mappát.
+A move may stop because a file is locked, the destination is not
+writable, or another drive disappears. In that case the photo stays in
+its original location and PicasaPy removes its incomplete copy from the
+destination. A failed move therefore does not leave two copies of the
+same photo. The same protection applies when moving a file to Trash,
+restoring it, or moving a preserved original.
 
-## Másolás, kivágás, beillesztés
+If a file is only briefly busy (for example, while OneDrive is syncing
+it), PicasaPy waits a moment and tries once more. If that also fails, it
+continues with the other photos and, at the end, the **File operation
+finished** window lists each file that was left behind and why (up to
+ten lines; a count stands in for the rest). Photos that were not moved
+stay in the old folder and are shown there: after the operation
+PicasaPy re-reads both folders from disk.
 
-**Szerkesztés ▸ Másolás** (Ctrl+C) és **Kivágás** (Ctrl+X) a
-fájlkezelőbe adja át a fájlokat, így máshova beillesztheted őket.
+## Copy, cut, and paste
 
-A **nézőben** a **Másolás** (Ctrl+C vagy a **Szerkesztés** menü) mást
-csinál: nem a fájlt, hanem a **látott képet** teszi a vágólapra, minden
-szerkesztéssel együtt, képként. Így egy képszerkesztőbe vagy
-dokumentumba közvetlenül beillesztheted. Videónál, és amíg a kép még nem
-jelent meg, a fájl kerül a vágólapra.
+**Edit** ▸ **Copy** (`Ctrl+C`) and **Cut** (`Ctrl+X`) put the files on
+the system clipboard so you can paste them elsewhere in the file
+manager.
 
-A **Szerkesztés ▸ Beillesztés** (Ctrl+V) a másik irány: a vágólapra tett
-fájlokat az **éppen kiválasztott mappába** másolja. Mindegy, honnan
-kerültek oda: a fájlkezelőből vagy a PicasaPy fenti két parancsából.
-Kivágás után áthelyezés lesz belőle, másolás után másolás. Albumnézetben
-a Beillesztés másképp működik: a képeket az albumhoz adja, lásd
-[A könyvtár](konyvtar.md).
+**Edit** ▸ **Paste** (`Ctrl+V`) copies files from the clipboard into the
+currently selected folder. The files may come from the file manager or
+from either PicasaPy command above. A cut file is moved; a copied file
+is copied. In an album view, Paste works differently: it adds the
+pictures to the album; see [The library](konyvtar.md).
 
-Másik mappába való beillesztés előtt a program megerősítést kér. Ha a
-célmappában már van azonos nevű fájl, választhatsz: átnevezi a
-beillesztett képet, kihagyja, vagy megszakítod a műveletet. Semmi nem
-íródik felül.
+In the viewer, **Copy** (`Ctrl+C` or the **Edit** menu) works
+differently: it puts the displayed picture, with all edits, on the
+clipboard as an image instead of the file, so you can paste it directly
+into an image editor or a document. For a video, or before the picture
+has appeared, the file is copied instead.
 
-Ha beillesztés közben egy fájl átvitele nem sikerül, a program ott
-**megáll**: a korábban már átvitt képek megmaradnak, a hibás kép utáni
-fájlokat nem kezdi el, és egyetlen összegzés nevezi meg a hibát. (A
-húzással és a menüből indított másolás és áthelyezés ezzel szemben a
-hiba után is folytatja a többi fájllal.)
+Before pasting into a different folder, PicasaPy asks for
+confirmation. If a file with the same name already exists in the
+destination, you can rename the pasted photo, skip it, or cancel the
+operation. Nothing is overwritten.
 
-A **Kivágás** és a **Beillesztés** a nézőben szürke, és a Ctrl+X meg a
-Ctrl+V sem hat. Ugyanabba a mappába nem lehet beilleszteni, ahonnan a
-fájlok származnak: ilyenkor a Beillesztés szürke, és nem készül másolat.
-Sikeres beillesztés után a Beillesztés szürke lesz.
+If transferring a file fails while pasting, PicasaPy stops there: photos
+already transferred stay, the files after the failed one are not
+started, and a single summary names the error. (Copying and moving by
+dragging or from the menu continue with the other files after an
+error.)
 
-Üres vágólapnál a menüpont szürke. Ha közben ürült ki a vágólap, a
-program megmondja, miért nem történt semmi („Nincs beilleszthető fájl a
-vágólapon."). Ha a vágólapon van fájl, de nincs kijelölt mappa vagy
-album, egy ablak ezt írja: „Ennek a műveletnek az elvégzéséhez ki kell
-jelölnie egy mappát vagy egy albumot."
+**Cut** and **Paste** are disabled in the viewer, and `Ctrl+X` and
+`Ctrl+V` have no effect there. You cannot paste into the folder the
+files came from: Paste is disabled and no copy is made. After a
+successful paste, Paste becomes disabled.
 
-Szövegmezőben — például átnevezés közben — a Ctrl+V a mezőé marad, tehát
-a szövegbe illeszt be, nem fájlt.
+Paste is disabled when the clipboard is empty. If it becomes empty
+before the operation, PicasaPy explains why nothing happened. If the
+clipboard holds files but no folder or album is selected, a window says
+“A Folder or Album must be selected to do this.” In a text field, for
+example while renaming, `Ctrl+V` pastes text into the field instead of
+files.
 
-## Törlés
+## Delete
 
-**Fájl ▸ Törlés lemezről** (Delete), vagy a kép helyi menüjéből; a
-nézőben **Ctrl+Delete** (albumból megnyitott képen ez is csak az
-albumból veszi ki, lásd lent).
+Choose **File** ▸ **Delete from Disk** (`Delete`) or use the photo's
+context menu. In the viewer, press `Ctrl+Delete`. When the photo was
+opened from an album, that shortcut removes it from the album only.
 
-Ez a menüpont **attól függ, hol állsz**: album nézetében **Eltávolítás az
-albumból**, egy Emberek albumban **Eltávolítás az Emberek albumból** a
-felirata, és akkor csak az összeállításból veszi ki a képet — a fájlhoz
-nem nyúl. Mappában áll a **Törlés lemezről** felirat, és ott tényleg
-törli a fájlt.
+The command's label depends on the current view. In an album it removes
+the photo from that album; in a People album it removes it from that
+album. These actions leave the file untouched. In a folder, the command
+deletes the file from disk.
 
-A program megerősítést kér. A kérdés ablaka **Elemek törlése**, és a
-szövege attól függ, **hova** kerül a fájl:
+PicasaPy asks for confirmation. The dialog is titled **Delete Items**.
+If the system Trash is available, it offers to move the file there, with
+a **Delete Image** button for one photo or **Delete Items** for several.
+If Trash is unavailable, such as on some network or removable drives,
+the file is permanently deleted after a separate warning. The button is
+then **Delete File** or **Delete Files**.
 
-- ha a rendszer **Kukája** használható, a program oda küldi a fájlt, és
-  ezt kérdezi: „Biztosan a Kukába szeretné küldeni a kijelölt fájlt? (Így
-  az összes olyan albumból is el fog tűnni, amelyben eddig látható
-  volt.)" A jóváhagyó gomb **Kép törlése**, több képnél **Elemek
-  törlése**;
-- ha a Kuka **nem használható** — például hálózati megosztáson vagy
-  pendrive-on lévő fájlnál —, a törlés **véglegesen** történik, és a
-  kérdés ezt ki is mondja: „Biztosan végleg törli a kijelölt fájlt? (A
-  művelet nem vonható vissza.)" A gomb ekkor **Fájl törlése**, illetve
-  **Fájlok törlése**.
+The dialog has two buttons: the confirm button and **Cancel**.
+The **Cancel** button has focus when the dialog opens, so pressing
+`Enter` by accident does not delete anything. After deleting, the
+program selects the next picture in place of the deleted ones, so you
+can continue in the grid. The option **Don't ask
+again, always remove** turns off future confirmations. The same
+preference can be changed under **Tools** ▸ **Options** ▸ **General**.
 
-Az ablakban két gomb van, a jóváhagyó gomb és a **Mégse**.
-Megnyitáskor a **Mégse** gomb kapja a fókuszt, így egy véletlen **Enter**
-nem töröl semmit. Törlés után a program a törölt képek helyén álló
-következő képet jelöli ki, így a rácsban folytathatod. Az ablak alján a **Ne kérdezzen újból, mindig
-távolítsa el** jelölővel kapcsolhatod ki, hogy a program legközelebb is
-rákérdezzen. Ugyanezt a **Beállítások ▸ Általános** lapon is
-megteheted („Törlés a lemezről megerősítés nélkül"), és ott vissza is
-kapcsolhatod.
+### Permanent delete: Shift+Delete
 
-### Végleges törlés: Shift+Delete
+`Shift+Delete` skips the Trash and deletes the selected photos
+permanently, in the grid and in the viewer. It always asks first,
+with the permanent-delete question; for several photos the question
+gives their number. The button is **Delete File** or **Delete Files**.
 
-A **Shift+Delete** a Kukát kihagyva, **véglegesen** törli a kijelölt
-képeket, a rácsban és a nézőben is. Előtte mindig megerősítést kér, a
-fenti „Biztosan végleg törli a kijelölt fájlt? (A művelet nem vonható
-vissza.)" kérdéssel; több képnél a kérdés a képek számát mondja. A gomb
-**Fájl törlése**, illetve **Fájlok törlése**.
+In an album or a People album, `Shift+Delete` does the same as
+`Delete`: it only removes the photo from that album and never deletes a
+file.
 
-Albumban és Emberek albumban a **Shift+Delete** ugyanazt teszi, mint a
-**Delete**: csak kiveszi a képet az összeállításból, fájlt **nem** töröl.
+### If a file cannot go to the Trash (Windows)
 
-### Ha a fájl nem tehető a Kukába (Windows)
+On Windows the system sometimes cannot move a file to the Recycle Bin.
+PicasaPy then asks separately for each photo: "This file cannot be moved
+to the Trash and will be deleted immediately. Are you sure you want to
+continue?" **Delete** deletes the photo permanently; **Cancel** (which
+has focus) and `Esc` keep it. If the Recycle Bin rejects the file for
+any other reason, PicasaPy reports an error and does not delete it
+permanently.
 
-Előfordul, hogy Windowson a rendszer egy fájlt nem tud a Lomtárba tenni,
-mert ott nincs neki hely. Ilyenkor a program képenként külön rákérdez:
-„A fájl nem helyezhető át a Kukába, a program azonnal törölni fogja.
-Biztosan folytatja a műveletet?" A **Törlés** véglegesen törli a képet,
-a **Mégse** (ezen áll a fókusz) és az **Esc** meghagyja. Ha a Lomtár
-más okból utasítja el a fájlt, a program hibát jelez, és **nem** töröl
-véglegesen.
+## Locate a file on disk
 
-## Keresés a lemezen
+Choose **File** ▸ **Locate on Disk** (`Ctrl+Enter`) to open the photo's
+folder in the file manager. If no photo is selected, `Ctrl+Enter` opens
+the current folder instead; it has no effect in an album or People
+view.
 
-**Fájl ▸ Keresés a lemezen** (Ctrl+Enter) megnyitja a fájlkezelőben azt
-a mappát, ahol a kép van. Ha **nincs kijelölt kép**, a Ctrl+Enter a
-megnyitott mappát mutatja meg a fájlkezelőben (albumban és személyalbumban
-ilyenkor nem csinál semmit).
+If the selected photos are in several folders, PicasaPy opens one
+file manager window per folder, each pointing at the first selected
+photo in that folder. This works the same from the **File** menu,
+`Ctrl+Enter`, the photo's context menu, and the Picture Tray.
 
-Ha több kijelölt kép **több mappában** van, a program **mappánként egy**
-fájlkezelő-ablakot nyit, és mindegyikben az adott mappa első kijelölt
-képére áll. Ez a **Fájl** menüből, a Ctrl+Enterrel, a kép helyi
-menüjéből és a képtálcáról indítva is így működik.
+The photo's context menu has the same **Locate on Disk** command. If
+one photo is selected and PicasaPy has kept its pre-edit original, the
+menu offers both **File on Disk** and **Locate Original on Disk**. The
+first opens the folder containing the current file; the second opens
+the location of the preserved original. With multiple photos, or when
+there is no preserved original, the submenu is not shown. This matches
+the original Picasa behavior.
 
-A kép helyi menüjében ugyanez a **Keresés a lemezen** (Ctrl+Enter). Ha
-**egyetlen** képet jelöltél ki, és annak a program megőrizte a szerkesztés
-előtti eredetijét, a tétel helyén **Keresés** almenü nyílik, két sorral:
+In album and People views there is also a command to return to the
+photo's own folder. It is not shown in a folder view, where the photo
+is already in its folder.
 
-- **Fájl a lemezen** (Ctrl+Enter) — a kép mappája a fájlkezelőben,
-- **Eredeti a lemezen** — a szerkesztés előtti, megőrzött eredeti fájl.
+Other context-menu commands include:
 
-Több kijelölt képnél, illetve ha nincs megőrzött eredeti, az almenü nem
-nyílik ki: a lapos **Keresés a lemezen** marad. Ez az eredeti Picasa
-viselkedése.
+- **Open File** opens the photo in the system's default application.
+- **Open With** lets you choose an application. On Windows it opens the
+  system's “Open with” dialog. On Linux, a submenu lists applications
+  associated with the file type; choose **Open With...** to select one
+  in a dialog, then choose **Open**. If none is associated, the dialog
+  says so. The viewer's **Open With** command is not implemented yet.
+- **Copy Full Path** copies the file path to the clipboard. It appears
+  only when a single picture is selected.
 
-Album- és Emberek-nézetben áll alatta a **Keresés a Picasában** is: ez a
-kép **saját mappájára** ugrik vissza. Mappanézetben nem jelenik meg, mert
-ott a kép már a saját mappájában látszik.
+## Folders
 
-A helyi menüben ezen kívül:
+The folder context menu lets you move an entire folder. You choose the
+destination in the **Browse for Folder** window, which has **OK** and
+**Cancel** buttons. It starts in the destination you chose last time; if
+there is none, in the folder being moved. PicasaPy remembers the chosen
+destination even if the move then fails. You cannot move a folder into
+a hidden folder. The seven known user folders (Pictures, Desktop, Music,
+Videos, Documents, and the user and shared application data folders)
+cannot be moved: the command is disabled on them, but folders below them
+can still be moved. If the move
+stops, the folder remains in its original location and no incomplete
+copy remains at the destination. For one step that cannot be rolled
+back, the error explains where the contents are.
 
-- **Fájl megnyitása** — a rendszer alapértelmezett programjával,
-- **Társítás** - te választod ki, melyik programmal nyíljon meg a kép.
-  Windowson ez egyetlen menütétel, és a rendszer saját „Megnyitás
-  ezzel" ablakát hozza elő. Linuxon almenü nyílik: felül a képtípushoz
-  társított programok állnak, egy kattintás abban nyitja meg a képet;
-  alul a **Társítás...** tétel egy ablakot nyit, ahol ugyanezek közül
-  választhatsz, és a **Megnyitás** gombbal indítod. Ha egyetlen program
-  sincs a típushoz társítva, az almenüben csak a **Társítás...** áll, az
-  ablak pedig ezt írja: „Ehhez a fájltípushoz nincs társított
-  alkalmazás." (A néző helyi menüjének **Társítás** tétele még nem
-  működik.)
-- **Teljes elérési út másolása** — a vágólapra teszi az útvonalat. A
-  tétel csak akkor látszik, ha egyetlen kép van kijelölve.
-
-## Mappák
-
-- **Mappa ▸ Áthelyezés…** - az egész mappa átköltöztetése. A célt a
-  **Mappa tallózása** ablakban választod ki, amelynek gombjai **OK** és
-  **Mégse**. Az ablak a legutóbb választott célmappából indul; ha ilyen
-  még nincs, a mozgatott mappától. A választott célt a program akkor is
-  megjegyzi, ha az áthelyezés végül nem sikerül. Rejtett mappába nem
-  lehet áthelyezni. A hét ismert felhasználói mappát (Képek, Asztal,
-  Zene, Videók, Dokumentumok, valamint a felhasználói és a közös
-  alkalmazásadatok mappája) nem lehet áthelyezni: rajtuk a menüpont
-  szürke, az alattuk lévő mappák viszont mozgathatók. Ha az
-  áthelyezés menet közben elakad (például egy olvashatatlan almappánál), a mappa a régi
-  helyén marad, és a célban **nem marad félkész másolat**. Egyetlen olyan
-  pillanat van, ami már nem fordítható vissza — ott a hibaüzenet megmondja,
-  hol találod a tartalmat.
-- **Mappa ▸ Törlés…** - a mappa törlése a lemezről. A program külön
-  rákérdez, mert az almappákat is elviszi. Ha a képek törlése után a
-  mappában más fájl vagy almappa marad, maga a mappa megmarad, és a
-  program ezt írja: „A program a mappában lévő képeket törölte, de magát
-  a mappát nem, mert más fájlok és/vagy mappák is vannak benne." A
-  mappalista ilyenkor azt mutatja, ami a lemezen ténylegesen megmaradt.
-- **Mappa ▸ Eltávolítás a Picasából…** — a mappa csak a nézetből kerül
-  ki, a fájlok maradnak. A program **Jóváhagyás** címmel rákérdez; a
-  kérdés előtt a színes Picasa-logó áll, a kérdésben pedig a mappa
-  **teljes útvonala**. Ugyanez a kérdés jön a mappa helyi menüjéből is. A két gomb a **Mappa
-  eltávolítása** és a **Mégse**; a fókusz a **Mappa eltávolítása**
-  gombon áll, tehát az Enter eltávolítja a mappát.
+The delete-folder command removes the folder from disk and asks for
+confirmation because it also deletes subfolders. If other files or
+subfolders remain after the pictures are deleted, the folder itself
+stays, and PicasaPy says: "The images in the folder have been deleted,
+but the folder itself will not be deleted due to the presence of
+additional files and/or folders." The folder list then shows what
+actually remains on disk. The remove-from-library
+command hides the folder from PicasaPy while leaving its files in place.
+It asks first in a **Confirm** window with the colorful Picasa logo
+before the question, which shows the folder's full path. The same
+question appears when you start from the folder's context menu.
+The two buttons are **Remove Folder** and **Cancel**; **Remove Folder**
+has focus, so `Enter` removes the folder.

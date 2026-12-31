@@ -18,10 +18,9 @@ _APP_DIR = Path(picasapy.app.__file__).parent
 _QML_DIR = _APP_DIR / "qml" / "PicasaPy"
 _TOP_BAR_QML = (_QML_DIR / "PhotoViewerTopBar.qml").read_text(encoding="utf-8")
 _QUICK_TOOLBAR_QML = (_QML_DIR / "PhotoViewerQuickToolbar.qml").read_text(encoding="utf-8")
-_TS_PATH = _APP_DIR / "i18n" / "picasapy_hu.ts"
+_TS_PATH = _APP_DIR / "i18n" / "picasapy_en.ts"
 
 ELVART_ANGOL = "Watch a slideshow of these photos"
-ELVART_MAGYAR = "Állítson össze és nézzen diavetítést ezekből a fotókból"
 ELVART_ORIGIN_KEY = "tooltips:Tooltip(editpanel/sbutton)"
 
 
@@ -58,13 +57,13 @@ def test_viewer_quick_play_button_sugo_angol_szovege():
 
 
 def test_hivatalos_magyar_forditas_a_ts_ben():
-    """A magyar .ts tartalmazza a hivatalos fordítást és eredetkulcsot."""
+    """The English catalog keeps the original source text and origin key."""
     root = ET.fromstring(_TS_PATH.read_bytes())
     megtalalt = False
     for msg in root.iterfind(".//message"):
         if msg.findtext("source") == ELVART_ANGOL:
             megtalalt = True
-            assert msg.findtext("translation") == ELVART_MAGYAR
+            assert msg.findtext("translation") == ELVART_ANGOL
             extracomment = msg.findtext("extracomment") or ""
             assert "picasapy-origin: picasa" in extracomment
             assert f"picasapy-origin-key: {ELVART_ORIGIN_KEY}" in extracomment

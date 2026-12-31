@@ -29,38 +29,37 @@ _I18N_DIR = (
 
 #: a spec 2. szakaszának teljes táblája, a `.fen` vezérlőneveivel
 _FELIRATOK = {
-    "Export to Folder": "Exportálás mappába",                  # window1.title
-    "Export location:": "Exportálási hely:",                   # labelgroup2
-    "Browse...": "Tallózás…",                                  # changeloc
-    "Name of exported folder:": "Az exportált mappa neve:",    # labelgroup6
+    "Export to Folder": "Export to Folder",
+    "Export location:": "Export location:",
+    "Browse...": "Browse...",
+    "Name of exported folder:": "Name of exported folder:",
     "Add numbers to file names to preserve order":             # addnumbers
-        "Számok hozzáadása a fájlnevekhez a sorrend megőrzése érdekében",
-    "Image size:": "Képméret:",                                # labelgroup9
-    "Use original size": "Eredeti méret használata",           # radio11
-    "Resize to:": "Átméretezés:",                              # radio12
-    "pixels": "képpont",                                       # label18
-    "Image quality:": "Képminőség:",                           # labelgroup20
-    "Automatic": "Automatikus",                                # item23
-    "Normal": "Normál",                                        # item24
-    "Maximum": "Maximum",                                      # item25
-    "Minimum": "Minimum",                                      # item26
+        "Add numbers to file names to preserve order",
+    "Image size:": "Image size:",
+    "Use original size": "Use original size",
+    "Resize to:": "Resize to:",
+    "pixels": "pixels",
+    "Image quality:": "Image quality:",
+    "Automatic": "Automatic",
+    "Normal": "Normal",
+    "Maximum": "Maximum",
+    "Minimum": "Minimum",
     "Preserves original image quality":                        # label30
-        "Megőrzi az eredeti képminőséget",
+        "Preserves original image quality",
     "Good balance of quality and size":                        # label31
-        "A minőség és méret megfelelő egyensúlya",
+        "Good balance of quality and size",
     "Very large file size, preserves fine detail":             # label32
-        "Nagyon nagy méretű fájl, az apró részleteket is megőrzi",
+        "Very large file size, preserves fine detail",
     "Smallest file size, some quality loss":                   # label33
-        "Legkisebb fájlméret, némi minőségvesztés",
-    "Export movies using:": "Filmek exportálása:",             # labelgroup35
-    "First frame": "Első képkocka",                            # radio37
-    "Full movie (no resizing)": "Teljes film (nincs átméretezés)",  # radio38
-    "Watermark:": "Vízjel:",                                   # labelgroup39
-    "Add watermark": "Vízjel hozzáadása",                      # usewatermark
+        "Smallest file size, some quality loss",
+    "Export movies using:": "Export movies using:",
+    "First frame": "First frame",
+    "Full movie (no resizing)": "Full movie (no resizing)",
+    "Watermark:": "Watermark:",
+    "Add watermark": "Add watermark",
     "Stamp photos with your name, a web domain, or a copyright notice.":
-        "A fotókra rábélyegezheti saját nevét, egy internetes domain nevét "
-        "vagy egy szerzői jogi közleményt.",                   # label44
-    "Export": "Exportálás",                                    # export.title
+        "Stamp photos with your name, a web domain, or a copyright notice.",
+    "Export": "Export",
 }
 
 
@@ -70,8 +69,8 @@ def forditas():
 
     QCoreApplication.instance() or QCoreApplication([])
     translator = QTranslator()
-    assert translator.load("picasapy_hu", str(_I18N_DIR)), (
-        "a picasapy_hu.qm nem tölthető be — lefuttattad a pyside6-lrelease-t?"
+    assert translator.load("picasapy_en", str(_I18N_DIR)), (
+        "a picasapy_en.qm nem tölthető be — lefuttattad a pyside6-lrelease-t?"
     )
     return translator
 
@@ -79,14 +78,14 @@ def forditas():
 class TestFeliratokSzoSzerint:
     def test_minden_felirat_a_honositasbol_valo(self, forditas):
         elteres = {
-            forras: (forditas.translate("ExportDialogs", forras), varhato)
+            forras: (forditas.translate("ExportDialogs", forras), forras)
             for forras, varhato in _FELIRATOK.items()
-            if forditas.translate("ExportDialogs", forras) != varhato
+            if forditas.translate("ExportDialogs", forras) != forras
         }
 
         assert not elteres, (
-            "a következő feliratok nem egyeznek a honosítás szó szerinti "
-            f"szövegével (kapott / várt): {elteres}"
+            "these English catalogue labels differ from their source text: "
+            f"{elteres}"
         )
 
     def test_az_ablakcim_vegen_NINCS_harom_pont(self, forditas):
@@ -102,7 +101,7 @@ class TestFeliratokSzoSzerint:
         szoveg = forditas.translate("ExportDialogs", "Custom (%1)")
 
         assert "%1" in szoveg, szoveg
-        assert szoveg.startswith("Egyéni"), szoveg
+        assert szoveg.startswith("Custom"), szoveg
 
 
 class TestAlapertelmezettCelmappa:
@@ -124,7 +123,7 @@ class TestAlapertelmezettCelmappa:
         try:
             probe = type("AppController", (QObject, ExportMixin), {})()
 
-            assert probe.tr("Exports") == "Exportálások"
-            assert probe.tr("export") == "exportálás"
+            assert probe.tr("Exports") == "Exports"
+            assert probe.tr("export") == "export"
         finally:
             app.removeTranslator(forditas)

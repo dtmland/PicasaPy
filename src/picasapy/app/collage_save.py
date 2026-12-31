@@ -35,7 +35,7 @@ itt is `_collage_panel_*` mezőnevek állnak, és a piszkozat mappáját a
 NEVÉHEZ nem nyúlunk, mert egy néma felülírás a régi Kollázs-menüt törné el.
 
 ⚠️ **Fordítási kontextus:** a `tr()` hívások ebben az osztályban maradnak,
-mert a `picasapy_hu.ts` és az i18n-teszt a `CollageSaveMixin` kontextusra
+mert a fordítási katalógus és az i18n-teszt a `CollageSaveMixin` kontextusra
 épít. Ami a részosztályba kerülne, az itt élő segédet hív
 (`_piszkozat_felirat()`, `_collage_megnyitas_hiba()`).
 """

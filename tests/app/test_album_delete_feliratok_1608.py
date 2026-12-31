@@ -14,7 +14,7 @@ szakasza méri (`0x007355c0`): „Eltávolítás az Emberek albumból".
 A QML-funkcionális teszt (`qml_functional/test_album_delete_billentyu_1608.py`)
 nem tudja ezt mérni: a fixture nem telepít `QTranslator`-t, ott a `qsTr()`
 az ANGOL forrásszöveget adja vissza. Ez a fájl ezért közvetlenül a
-`picasapy_hu.ts`-t olvassa.
+`picasapy_en.ts`-t olvassa.
 
 ⚠️ A jobb oldali szövegek **kiírt literálok** — szándékosan nem a termék
 konstansából származnak (a #1576 első köre épp attól nyelte el a hibát).
@@ -29,7 +29,7 @@ import pytest
 
 _TS_PATH = (
     Path(__file__).resolve().parents[2]
-    / "src" / "picasapy" / "app" / "i18n" / "picasapy_hu.ts"
+    / "src" / "picasapy" / "app" / "i18n" / "picasapy_en.ts"
 )
 
 #: (kontextus, forrássztring) -> a HIVATALOS magyar felirat.
@@ -72,7 +72,7 @@ def test_a_hivatalos_magyar_felirat_all_a_ts_ben(kulcs, vart):
     forditasok = _forditasok()
     kontextus, forras = kulcs
     assert kulcs in forditasok, (
-        f"[{kontextus}] {forras!r} nincs a picasapy_hu.ts-ben"
+        f"[{kontextus}] {forras!r} nincs a picasapy_en.ts-ben"
     )
     assert forditasok[kulcs] == vart, (
         f"[{kontextus}] {forras!r} magyar felirata nem a hivatalos szöveg"

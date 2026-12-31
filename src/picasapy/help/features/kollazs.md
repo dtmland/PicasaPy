@@ -1,167 +1,155 @@
-# Kollázs
+# Collages
 
-A kollázs több képből egyetlen új képet állít össze.
+A collage combines several photos into one new image.
 
-## Indítás
+## Start a collage
 
-Indítás:
+Use the collage command under **Create**, the **Collage** button in the
+photo tray, or the collage button in the folder header in the grid.
 
-- **Létrehozás ▸ Képkollázs…**, vagy
-- a képtálca **Kollázs** gombja, vagy
-- a rácsban a mappa fejlécének kollázsgombja.
+What goes on the canvas:
 
-Hogy mi kerül a vászonra:
+- If you selected photos (or hold photos in the tray), the selected
+  photos go on the canvas, and the folder's other photos go to the clips
+  tab, where you can drag them in later. The tab label shows how many
+  photos are not on the canvas.
+- With nothing selected, all photos of the open folder go on the canvas.
+- The folder header button uses the photos selected in its own folder
+  when at least two are selected; with none or one selected, it starts
+  from the whole folder. Photos selected in another folder are not
+  included.
 
-- Ha képeket jelöltél ki (vagy a képtálcán tartasz képeket), a
-  **kijelölt képek** kerülnek a vászonra, a mappa többi képe pedig a
-  **Klipek** lapra, ahonnan később behúzhatod őket. A lap fülén
-  zárójelben a vászonra nem került képek száma áll.
-- Kijelölés nélkül a **megnyitott mappa összes képe** a vászonra kerül.
-- A mappafejléc gombja a saját mappájának kijelölt képeit veszi, ha
-  legalább kettő ki van jelölve; ha egy sem vagy csak egy, a **teljes
-  mappából** indul. Más mappában kijelölt képek ilyenkor nem kerülnek
-  be.
+The collage opens on its own tab with the editor panel on the left.
 
-A kollázs saját lapon nyílik meg, a szerkesztő bal oldali paneljével.
+## Collage types
 
-## Kollázs-típusok
+Choose a type from the collage-type selector:
 
-A **Kollázs típusa** választóban:
-
-| típus | mit ad |
+| Type | Result |
 |---|---|
-| **Képkupac** | szétszórt képek egymáson |
-| **Mozaik** | a képek kitöltik a lapot |
-| **Képkockamozaik** | mozaik, kiemelt középső képpel |
-| **Rács** | szabályos sorok és oszlopok |
-| **Indexkép** | bélyegképek, fejléccel |
-| **Többszörös exponálás** | a képek egymásra vetítve |
+| **Picture Pile** | Photos scattered on top of one another |
+| **Mosaic** | Photos fill the page |
+| **Frame Mosaic** | A mosaic with a highlighted center photo |
+| **Grid** | Regular rows and columns |
+| **Contact Sheet** | Thumbnails with a heading |
+| **Multiple Exposure** | Photos layered over one another |
 
-## Beállítások
+## Settings
 
-A **Beállítások** fülön:
+On the settings tab:
 
-- **Oldalformátum** — a kollázs mérete és aránya: aktuális képernyő,
-  szabvány képernyő, széles monitor, teljes oldal, A4, levélpapír,
-  CD-borító, négyzet, kicsi és nagy nyomat, digitális képkeret, vagy
-  kézi méret. Saját arányt is felvehetsz.
-- **Álló** / **Fekvő** tájolás.
-- **Rács vastagsága** — a képek közti hézag. Csak a **Mozaiknál**, a
-  **Képkockamozaiknál** és a **Rácsnál** jelenik meg. A csúszka húzása
-  közben a szám azonnal követ, az átrendezés viszont csak akkor fut le,
-  amikor megállsz vagy elengeded a csúszkát.
-- **Árnyékok rajzolása** — a **Többszörös exponálásnál** nem jelenik meg.
-- **Képfeliratok megjelenítése** — a képek felirata rákerül a
-  kollázsra. Csak a **Polaroid fényképezőgép** szegélyű képeken
-  jelenik meg, a fehér sávba, a fotó alá. Kikapcsolva egyetlen
-  feliratot sem rajzol a program.
-- **Beállítás képkockaközéppontként** — melyik kép legyen a kiemelt
-  középső (képkockamozaiknál).
+- **Page Format** sets the collage size and aspect ratio. Options include
+  the current display, standard or widescreen monitor, full page, A4,
+  letter paper, CD cover, square, small or large print, digital frame,
+  and a custom size. You can add a custom aspect ratio.
+- Choose **Portrait** or **Landscape** orientation.
+- **Grid Spacing** sets the gaps between photos. It is available for
+  **Mosaic**, **Frame Mosaic**, and **Grid**. The value updates while
+  you drag; the layout is rearranged when you stop or release the
+  slider.
+- **Draw Shadows** is unavailable for **Multiple Exposure**.
+- **Show Captions** adds captions on photos with an **Instant Camera**
+  border. The caption appears in the white strip below the photo. When
+  disabled, no captions are drawn.
+- **Set as Frame Center** chooses the highlighted center photo for
+  **Frame Mosaic**.
 
-## Képek kezelése a kollázson
+## Arrange photos in the collage
 
-- Egy képet húzással mozgatsz.
-- A **Képkupacban** a kijelölt kép köré gyűrű kerül: ennek a fogantyújával
-  forgatod és méretezed egyszerre. Húzás közben a lenyomott **Ctrl** a
-  forgatást, az **Alt** a méretezést kapcsolja ki, ha csak az egyiket
-  akarod.
-- A lap **jobb szélén** megjelenő gombokkal a képet **előrébb vagy
-  hátrébb** viheted a halomban (egy lépéssel, vagy egészen a
-  tetejére/aljára). A két oldalsó gombsor csak akkor jön elő, ha van
-  kijelölt kép.
-- Az elforgatott képet egy kattintással **egyenesbe** vagy 90, 180, 270
-  fokba igazíthatod — a lap **bal szélén** lévő kis gombsorral, vagy a
-  képre jobbgombbal kattintva a **Forgatás igazítása** almenüben.
-- **Képek összekeverése** — a képek helyet cserélnek egymással, a
-  rések mérete és állása marad. Az **Indexképnél** és a **Többszörös
-  exponálásnál** ez a gomb szürke.
-- **Véletlenszerű kollázs** — teljesen új, véletlen elrendezés. Csak a
-  **Képkupacban** használható; a többi típusnál a helyeket az elrendezés
-  adja, ezért a gomb szürke.
-- **Kijelölés törlése** (Ctrl+D) és **Az összes kijelölése** (Ctrl+A).
-- **Eltávolítás** (Del) — a kijelölt képek kivétele a kollázsból.
+Drag a photo to move it.
 
-> A **szabad** forgatás — a képen megjelenő forgató gyűrű, amivel
-> tetszőleges szögbe állítod a képet — **csak a Képkupacban** használható.
-> A másik öt típusnál (Mozaik, Képkockamozaik, Rács, Indexkép, Többszörös
-> exponálás) a képek helyét és állását az elrendezés adja, ezért ott nincs
-> gyűrű.
->
-> A **bepattintó igazítás** viszont mindenütt működik, ahol egyáltalán ki
-> tudsz jelölni képet: a bal oldali kis gombsorral és a **Forgatás
-> igazítása** almenüvel a rácsos elrendezésekben is egyenesbe vagy 90,
-> 180, 270 fokba fordíthatod a kijelölt képet.
->
-> Egyedül a **Többszörös exponálásnál** nem: ott a képek egymásra vetítve
-> jelennek meg, ezért nincs mit kijelölni — a vászon üres területére
-> jobbgombbal kattintva nem is nyílik meg menü.
+In **Picture Pile**, a ring appears around the selected photo. Drag its
+handle to rotate and resize the photo together. Hold `Ctrl` during the
+drag to disable rotation, or `Alt` to disable resizing when you want to
+change only one.
 
-## Háttér
+Buttons at the right edge move a photo forward or backward in the pile,
+one position at a time or all the way to the top or bottom. These side
+controls appear only when a photo is selected.
 
-A **Háttér beállításai** doboz a **Többszörös exponálás** kivételével
-minden típusnál ott van. Benne:
+Use the small controls at the left edge, or the **Align Rotation**
+submenu in the photo's context menu, to straighten a rotated photo or
+turn it by 90, 180, or 270 degrees.
 
-- **Egyszínű** - színválasztóval. A szín körére kattintva ugyanaz a
-  nagy színválasztó nyílik meg, mint az effekteknél (öt legutóbbi szín,
-  harminc színminta és a színmező, lásd
-  [Szerkesztő](szerkeszto.md)), csak a színmező árnyalatai kicsit
-  mások. A választott szín ide is bekerül a legutóbbi színek közé.
-- **Kép használata** — a kijelölt képet teszi háttérnek (**A kijelölt
-  elemek használata**), vagy a kép helyi menüjének **Beállítás
-  háttérként** parancsával.
+**Shuffle Pictures** swaps the positions of photos while keeping the
+size and orientation of the gaps. It is disabled for **Contact Sheet**
+and **Multiple Exposure**.
 
-## Képszegélyek
+**Scramble Collage** creates a completely new random layout. It is
+available only in **Picture Pile**; other types determine photo
+positions through their layout.
 
-A **Képszegélyek** választó a **Képkupacnál** és az **Indexképnél**
-jelenik meg; a többi típusnál a szegélyt az elrendezés adja. Amit
-választhatsz: **Egyik sem**, **Fehér szegély**, vagy **Polaroid
-fényképezőgép**.
+Use **Clear Selection** (`Ctrl+D`) or **Select All** (`Ctrl+A`) to
+change the selection. The remove control (`Del`) takes selected photos
+out of the collage.
 
-A **Képkupacban** a szegély a képnek járó helyen **belül** marad: a
-szegélyes kép ugyanakkora helyet foglal, mint a szegély nélküli.
+Free rotation with the on-photo ring is available only in **Picture
+Pile**. In the other five types, the layout determines each photo's
+position and orientation. Rotation alignment still works where a photo
+can be selected, including grid layouts. In **Multiple Exposure**,
+photos are layered and cannot be selected; right-clicking an empty part
+of the canvas does not open a menu.
 
-A **Polaroid fényképezőgép** szegély alsó fehér sávjába kerül a kép
-felirata, ha a **Képfeliratok megjelenítése** be van kapcsolva. A
-felirat színét a program a háttérhez igazítja: világos alapon sötét
-szürke, sötét alapon fehér. Az ékezetes betűk is helyesen jelennek meg.
-Ha a felirat nem férne ki, a program kisebb betűvel írja, nem vágja le.
+## Background
 
-## Klipek fül
+The **Background Options** box is available for every type except
+**Multiple Exposure**. Choose **Solid Color** and use the color chooser.
+It works like the editor's effect color chooser, with five recent
+colors, thirty swatches, and a color field; the color field has slightly
+different shades. The chosen color is also added to recent colors. See
+[The editor](szerkeszto.md).
 
-A **Klipek** fülön látod, mely képekből épül a kollázs. Innen tudsz
-képeket **hozzáadni** (+) és **elvenni** (–), illetve a **Továbbiak…**
-gombbal újabb adagot behozni a könyvtárból.
+Choose **Use Image** to use a selected photo as the background, or use
+**Set as Background** from the photo's context menu.
 
-## Elkészítés és mentés
+## Picture borders
 
-A **Kollázs létrehozása** gomb rendereli a végleges képet. A program
-kiírja, hova mentette. A kész kollázs a bal hasáb **Projektek ▸
-Kollázsok** mappájába kerül.
+The **Picture Borders** selector appears for **Picture Pile** and
+**Contact Sheet**. Other types determine their own borders. Choose
+**None**, **White Border**, or **Instant Camera**.
 
-A **Kollázsok** és a **Filmek** mappát a program **külön figyeli**, ha
-azok a figyelt mappáid alatt vannak. Ide néhány másodpercen belül bekerül
-az új kép akkor is, ha nem a PicasaPy készítette, hanem a régi Picasa egy
-másik gépről, hálózati meghajtón.
+In **Picture Pile**, a border stays inside the space reserved for the
+photo, so a bordered photo occupies the same area as one without a
+border.
 
-Ha egy korábban készült kollázst szerkesztettél tovább, a program
-megkérdezi, mit tegyen: **Meglévő cseréje** vagy **Új létrehozása** — a
-kollázsok mindig a **Kollázsok** albumba mentődnek. A **Mégse** itt sem
-dob el semmit: mentés nélkül folytathatod a szerkesztést.
+When **Show Captions** is enabled, the caption appears in the white
+strip at the bottom of an **Instant Camera** border. PicasaPy chooses a
+dark gray caption on a light background and white on a dark background.
+Accented characters display correctly. If the caption does not fit,
+PicasaPy uses a smaller font rather than cutting it off.
 
-A panel **Asztali háttérkép** gombja egy lépésben elkészíti a kollázst,
-és rögtön be is állítja az asztalod háttérképének. Részletek:
-[Asztali háttérkép](hatterkep.md).
+## Clips tab
 
-Ha a kollázs előnézetét nem sikerül elkészíteni, a program a
-**Létrehozás** ablakban kiírja: „A kollázs nem készült el.", alatta a
-hiba okával — nem marad csendben.
+The third tab shows which photos are used in the collage. Use it to add
+or remove photos, or use the more-photos control to bring in another
+group from the library.
 
-## Piszkozat
+## Create and save
 
-A kollázs félkész állapota megmarad: ha kilépsz és visszatérsz, a program
-felajánlja a **Piszkozat visszaállítása** lehetőséget, vagy a
-**Piszkozat elvetése** gombot.
+Choose **Create Collage** to render the final image. PicasaPy reports
+where it saved it. Finished collages go into the Collages project
+folder in the left pane.
 
-A **Visszaállítás** gomb az összes változtatást visszavonja a kollázson.
-A lap bezárásakor a program megkérdezi, hogy **Piszkozat mentése** vagy
-**Módosítások elvetése**.
+PicasaPy watches the Collages and Movies folders when they are inside
+your watched folders. A new file appears there within a few seconds,
+even if it was created by an older Picasa on another computer or on a
+network drive.
+
+If you edit a collage that already exists, choose whether to replace it
+with **Replace Existing** or create another copy with **Create New**.
+Collages are always saved in the Collages album. **Cancel** leaves the
+editor open without saving.
+
+The **Desktop Background** button in the panel creates the collage and
+sets it as your desktop background in one step. See [Desktop
+background](hatterkep.md).
+
+If PicasaPy cannot create the collage preview, the creation window
+explains the error.
+
+## Drafts
+
+PicasaPy saves an unfinished collage. When you return, it offers to
+restore or discard the draft. The **Restore** button undoes all changes
+to the collage. When you close the tab, you can choose **Save Draft**
+or **Discard Changes**.

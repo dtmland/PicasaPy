@@ -6,9 +6,7 @@ import QtQuick.Controls
 // Spec: `docs/specs/kollazs-panel-ui-spec.md` **4.2** (elemenkénti tábla,
 // 17 sor) és **5.** (a képesség-maszk mátrixa). A feliratok forrása a
 // `picasa-create-features.md` **1.10.6** — mind az 52 felirat és
-// buboréksúgó hivatalos magyarral; az angol itt a `qsTr` forrásszövege, a
-// magyar a `picasapy_hu.ts`-ben áll, SZÓ SZERINT úgy, ahogy az eredeti
-// erőforrás adja.
+// buboréksúgó az eredeti angol forrásszöveget használja.
 //
 // ## A lap koordinátarendszere
 //

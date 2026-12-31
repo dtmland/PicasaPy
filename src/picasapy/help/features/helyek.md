@@ -1,104 +1,92 @@
-# Helyek és geocímkék
+# Places and geotags
 
-A geocímke az a földrajzi hely, ahol a kép készült. Sok fényképezőgép és
-telefon már eleve beleírja a fájlba; a többi képhez kézzel adhatod meg.
+A geotag records where a photo was taken. Many cameras and phones add
+one to the file automatically; you can add one to other photos yourself.
 
-## A Helyek panel
+## The Places panel
 
-Megnyitás: **Nézet ▸ Helyek**, a képtálca Helyek gombja, vagy a
-könyvtárban a **Ctrl+Shift+G** billentyű.
+Open **View** ▸ **Places**, use the Places button in the photo tray, or
+press `Ctrl+Shift+G` in the library.
+The map shows markers for photos with a location, and the number of
+located photos appears above it.
 
-A panelen térkép látszik, rajta a helyhez kötött képeid jelölői. A térkép
-fölött ott áll, hány képed rendelkezik hellyel.
+To assign a place, select photos in the grid and right-click that point
+on the map. Every selected photo receives that location.
 
-Hely megadása: jelöld ki a képeket a rácsban, majd **kattints jobb
-gombbal a térképen** arra a pontra, ahova tartoznak. A kijelölés minden
-képe megkapja a helyet.
+Click a marker to select the photo and filter the grid to located
+photos, just as with the globe filter on the toolbar. Use **Back to View
+All** on the green bar, or turn off the globe filter, to restore the
+full view.
 
-Ha a térképen egy **jelölőre kattintasz**, a kép kijelölődik, a rács pedig
-átvált a **helyhez kötött képek** nézetére — ugyanarra, mint az eszköztár
-földgömb-szűrője. A rács fölötti zöld sávon a **Vissza az összes
-megtekintéséhez** gomb (vagy a földgömb-szűrő újabb megnyomása) visszahozza
-a teljes nézetet.
+Each marker shows a thumbnail from one of its photos. Clicking it opens
+a popup with the number of photos at that location. The popup lets you
+select those photos in the grid or clear their location data. Clearing
+may require confirmation when more than five photos are affected.
+Click the marker again to close the popup.
 
-A jelölők a hely **egyik képének bélyegképét** mutatják. A jelölőre
-kattintva egy buborék is felnyílik („1 fotó itt:", illetve „*N* fotó
-itt:"), benne két gombbal:
+### Drag a photo onto the map
 
-- **Ezen fotók keresése a Picasában** — a rácson kijelöli az ezen a
-  helyen lévő képeket;
-- **Helyadatok törlése** — ezekről a képekről leszedi a helyet (ötnél
-  több képnél előbb rákérdez, lásd lentebb).
+You can also drag photos from the grid onto the map. PicasaPy asks you
+to confirm placing them at the destination. If a photo already has a
+location, the confirmation asks whether to move it. When you drag a
+selection, all selected photos are included. Choose **(OK)** to assign
+the destination or **Cancel** to leave them unchanged.
 
-A jelölőre újra kattintva a buborék bezárul.
+### Loading and internet connection
 
-### Kép húzása a térképre
+Map tiles are downloaded from the internet. While the map loads, the
+panel displays a loading message and the original Picasa progress
+image. If there is no connection and the map cannot load, the panel
+reports that the map could not be loaded and asks you to check your
+connection. The search field and the control for clearing geotags stay
+available without the map.
 
-Helyet úgy is adhatsz, hogy a képeket a rácsból **a térképre húzod**, és
-ott elengeded. A program mindig rákérdez: „Ide teszi a képet?" — vagy ha
-a képnek már van helye, „Áthelyezi ide a képet?" (több képnél „Ide teszi
-mind a *N* képet?", illetve „Áthelyezi ide mind a *N* képet?"). Az
-**(OK)** gombbal a képek megkapják az elengedés helyét, a **Mégse**
-semmit nem változtat. Ha a kijelölésből húzol, a kijelölés összes képe
-megy.
+The panel has a control for clearing locations from selected photos;
+it shows how many photos are affected. The same action is available
+from **Tools** ▸ **Geotag** ▸ **Clear Geotags**.
 
-### Betöltés és internetkapcsolat
+### Confirmation for larger selections
 
-A térkép csempéit a program az internetről tölti le. Amíg a térkép
-betöltődik, a panelen „Térkép betöltése..." áll, alatta egy
-betöltésjelző kép. Ha nincs
-internetkapcsolat, és a térkép nem tud betöltődni, ezt írja ki: „A térkép nem
-tölthető be. Ellenőrizze az internetkapcsolatot."
+PicasaPy asks for confirmation in two cases, to prevent an accidental
+change to many photos:
 
-A **Geocímkék törlése** gomb a kijelölt képekről leszedi a helyet; a
-gomb kiírja, hány képet érint. Ugyanez elérhető az **Eszközök ▸ Geocímke
-▸ Geocímkék törlése** menüpontból is.
+- Changing the location when more than 20 photos are selected.
+- Clearing geotags when more than five selected photos actually have a
+  location.
 
-### Rákérdezés sok képnél
+With fewer photos, the operation runs without asking.
 
-Hogy egy elgépelt kattintás ne írjon át egyszerre rengeteg képet, a
-program két esetben megerősítést kér:
+> If the Qt map component is not installed, the panel explains that
+> maps are unavailable but geotags can still be edited. Existing
+> locations can still be read and cleared.
 
-- **Hely módosítása** — ha **húsznál több** képet jelöltél ki.
-- **Geocímkék törlése** — ha **ötnél több** kijelölt képen tényleg van
-  helyadat.
+### Search places and choose a map type
 
-Kevesebb képnél a művelet kérdés nélkül lefut.
+Under the **Search** label, the panel has a text field and a search
+button. This is not a search of the map service: it sends no network
+request. PicasaPy searches your located photos by file name, caption,
+tags, and folder name. Only markers for matching photos remain on the
+map, and the located-photo count updates to match. Press Enter or use
+the button to search. Clear the field and search again to restore every
+marker. This search cannot set a location; use the map's right-click
+action for that.
 
-> Ha a rendszereden nincs telepítve a Qt térkép-komponense, a panel
-> térkép helyett ezt írja ki: „A térkép-komponens (QtLocation) nem érhető
-> el. A geocímkék így is szerkeszthetők." A meglévő geocímkék ilyenkor is
-> olvashatók és törölhetők.
+A map-type selector appears beside the photo count. Available types
+depend on the map component on your system. If none is available, the
+selector displays **Map**.
 
-### Keresés a helyek között és térképtípus
+## Filter by location
 
-A panelen a **Keresés** felirat alatt egy keresőmező és egy **Keresés**
-nagyító-gomb áll. **Ez nem címkereső** (ezért a felirata is egyszerűen
-*Keresés*): nem kérdez le térképszolgáltatást, és hálózati kérést sem
-küld. Amit beírsz, azt a program a **helyhez kötött képeid** között
-keresi: a fájlnévben, a feliratban, a címkékben és a mappa nevében. A
-térképen csak a találatok jelölői maradnak, és a „*N* kép rendelkezik
-hellyel" szám is ehhez igazodik. Entert nyomva vagy a gombra kattintva
-indul a szűrés; ha a mezőt kiürítve újra keresel, minden jelölő
-visszajön. Hely megadására (a térképen jobb gombbal) ez nem alkalmas.
-
-A képek számát mutató sor mellett egy **térképtípus-választó** áll: a térképszolgáltató által
-kínált típusok közül választhatsz. Hogy milyen típusok vannak, a
-rendszeren elérhető térkép-komponenstől függ; ha nincs választható típus,
-a választó csak a **Térkép** feliratot mutatja.
-
-## Szűrés helyre
-
-Az eszköztár földgömb-szűrője csak a helyhez kötött képeket mutatja. A
-szűrő csak akkor kapcsolható be, ha van legalább egy ilyen képed.
+The globe filter on the toolbar shows only photos that have a location.
+It is enabled only when at least one such photo exists.
 
 ## Google Earth
 
-Az **Eszközök ▸ Geocímke** almenüben:
+The **Tools** ▸ **Geotag** submenu contains these commands:
 
-- **Exportálás Google Earth-fájlba** — a kijelölt, helyhez kötött
-  képekből fájlt ír, amit a Google Earth meg tud nyitni. A program
-  kiírja, hány kép került bele; ha a kijelölésben egyetlen kép sincs
-  hellyel, szól, hogy nem írt fájlt.
-- **Megtekintés a Google Earth programban…** — ugyanez, de rögtön
-  megnyitja a fájlt a rendszeren telepített Google Earthben.
+- **Export to Google Earth File** writes a file from selected photos
+  with locations that Google Earth can open. PicasaPy reports how many
+  photos were included; if none of the selected photos has a location,
+  it reports that no file was written.
+- **View in Google Earth...** does the same and then opens the file in
+  Google Earth installed on your computer.

@@ -21,7 +21,7 @@ _QML = (
     Path(app_csomag.__file__).parent / "qml" / "PicasaPy" / "PicasaToolsMenu.qml"
 ).read_text(encoding="utf-8")
 _TS = (
-    Path(app_csomag.__file__).parent / "i18n" / "picasapy_hu.ts"
+    Path(app_csomag.__file__).parent / "i18n" / "picasapy_en.ts"
 ).read_text(encoding="utf-8")
 
 
@@ -62,7 +62,5 @@ class TestAzUtlevelkepMenupont:
         assert "enabled: bar.photoActionsEnabled" in tetel
 
     def test_a_MAGYAR_alak_a_hivatalos(self):
-        """`eMenuTools::ID_PASSPORT` magyarul: „Útle&vélkép..." — a
-        gyorsbillentyű a v-n, a végén három pont (nem ellipszis-jel)."""
         assert "<source>&amp;Passport photo...</source>" in _TS
-        assert "<translation>Útle&amp;vélkép...</translation>" in _TS
+        assert "<translation>&amp;Passport photo...</translation>" in _TS

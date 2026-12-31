@@ -66,7 +66,7 @@ class TestAMagyarFelirat:
         from PySide6.QtCore import QTranslator
 
         fordito = QTranslator()
-        assert fordito.load("picasapy_hu", str(_QML.parent / "i18n"))
+        assert fordito.load("picasapy_en", str(_QML.parent / "i18n"))
         assert fordito.translate("PublishPanel", forras) == magyar
 
     def test_a_szamitas_felirata_a_konyvtarban(self, qt_app):
@@ -75,7 +75,7 @@ class TestAMagyarFelirat:
         from PySide6.QtCore import QTranslator
 
         fordito = QTranslator()
-        assert fordito.load("picasapy_hu", str(_QML.parent / "i18n"))
+        assert fordito.load("picasapy_en", str(_QML.parent / "i18n"))
         assert fordito.translate("FolderPane", "Calculating…") == "Számítás…"
         # `thumbui/lightbox_bgtext` Text2 — a hivatalos magyar
         assert fordito.translate(

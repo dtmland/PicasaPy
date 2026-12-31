@@ -1,216 +1,169 @@
-# Nyomtatás
+# Printing
 
-Két nyomtatási mód van: **nyomatméret szerint** (a választott méretű
-nyomatok a papíron), és **indexkép** (sok kis kép egy lapon). A kettő
-közt nincs külön választó: az **indexkép a nyomatméretek listájának
-egyik tétele**, ahogy az eredeti Picasában is.
+There are two print modes: prints at a chosen size, and a contact sheet
+with many small pictures on one page. There is no separate mode switch:
+**Contact Sheet** is one of the print sizes, as it was in Picasa.
 
-## Képek nyomtatása
+## Print pictures
 
-Jelöld ki a képeket, majd **Fájl ▸ Nyomtatás…** (Ctrl+P), vagy a képtálca
-**Nyomtatás** gombja.
+Select pictures, then choose **File** ▸ **Print...** (Ctrl+P), or use
+the **Print** button in the photo tray.
 
-A nyomatra a kép **szerkesztett** változata kerül — vágással,
-forgatással, effektekkel —, és a fényképezőgép által megjelölt tájolás
-szerint helyesen állva. Ugyanazt kapod, mint exportáláskor.
+Prints use the edited version of each picture, including its crop,
+rotation, and effects, and respect the orientation recorded by the
+camera. This is the same version used for export.
 
-A nyomtatás nem külön ablakban nyílik meg, hanem a főablakban, a
-könyvtárnézet helyén; ha a nézőben voltál, a program előbb a
-könyvtárra vált. A **Nyomtatás** meg a **Bezárás** gomb mindig látszik,
-kis képernyőn a beállítások görgethetők. A **Bezárás**, az **Esc**, vagy
-a nyomtatás befejezése után visszakerülsz a könyvtárba, és a korábbi
-kijelölésed megmarad.
+Printing does not open in a separate window: it replaces the library
+view inside the main window, and if you were in the viewer, the program
+first switches to the library. The **Print** and **Close** buttons
+remain visible; on a small screen, scroll the options. **Close**, Esc,
+or a finished print job takes you back to the library, with your
+earlier selection kept.
 
-Ha a gépen **egyetlen nyomtató sincs telepítve**, a párbeszéd tetején ez
-áll: „A nyomtatáshoz telepítsen nyomtatót." Ez csak tájékoztatás: PDF-be
-ilyenkor is nyomtathatsz. Linuxon a nyomtatáshoz a rendszer
-nyomtatókezelője (CUPS) kell; ha a PicasaPy-t telepítőcsomagból tetted
-fel, a csomagkezelő ajánlja is.
+If no printer is installed, the dialog explains that one is needed for
+printing. You can still print to PDF. On Linux, printing requires the
+system print service (CUPS).
 
-A párbeszédben beállítható:
+The dialog lets you set:
 
-- **Nyomtató** — a rendszeren elérhető nyomtatók listájából. A
-  **Nyomtatás PDF-fájlba…** választásával fájlba nyomtatsz; ekkor meg
-  kell adni a cél PDF nevét.
-- **Nyomtató telepítése** gomb — a kiválasztott nyomtató **saját**
-  lapbeállító ablakát nyitja meg (papírméret, tájolás, margók). Amit ott
-  elfogadsz, azt a következő nyomtatás használni fogja. PDF-be
-  nyomtatásnál a gomb szürke: ott nincs nyomtató, amit beállíts.
-- **Nyomatméret**: a lista az eredeti Picasa összes nyomatméretét
-  kínálja, az eredeti sorrendben: 3 × 4, 3,5 × 5, 4 × 5, 4 × 6, 5 × 7
-  és 8 × 10 hüvelyk, **5 × 8 cm**, **9 × 13 cm**, **10 × 15 cm**,
-  **13 × 18 cm**, **15 × 20 cm**, **20 × 25 cm**, **Tárcaméret**,
-  **CD-borító mérete**, **Útlevél**, **Indexképek** és **FullPage** (a
-  teljes oldal). A **CD-borító mérete** szürke, nem választható. Az
-  **Indexképek** nem méret, hanem a sok kis kép egy lapra (lásd
-  lentebb). A lista **alapból a FullPage**-en áll; a választásod
-  megmarad a következő nyomtatásig.
+- **Printer:** - choose an available printer. Select **Print to a PDF
+  file...** to save a PDF and enter its destination name.
+- **Printer Setup** opens the selected printer's own page setup for
+  paper size, orientation, and margins. The printer saves those choices
+  for later. The button is disabled when printing to PDF.
+- **Print size:** offers Picasa's print sizes in their original order:
+  3 × 4, 3.5 × 5, 4 × 5, 4 × 6, 5 × 7, and 8 × 10 inches; 5 × 8 cm,
+  9 × 13 cm, 10 × 15 cm, 13 × 18 cm, 15 × 20 cm, and 20 × 25 cm;
+  Wallet, **CD Cover Size**, **Passport**, **Contact Sheet**, and
+  **FullPage**. CD Cover Size is disabled. Contact Sheet means many
+  small pictures on a page, as described below. FullPage is selected by
+  default, and the choice is remembered.
 
-  A lista alatt hat **gyorsgomb** áll: öt tetszőleges méret és a
-  **FullPage**. Az ötöt a **Beállítások ▸ Nyomtatás** fülön te
-  választod meg ([Beállítások](beallitasok.md)). Az öt gomb alapértéke
-  a számítógéped **területi mértékegységétől** függ (nem a felület
-  nyelvétől): metrikus
-  környezetben 10 × 15, 13 × 18, 15 × 20 és 20 × 25 cm, valamint az
-  **Indexképek**, hüvelykesben Tárcaméret, 3,5 × 5, 4 × 6, 5 × 7 és
-  8 × 10.
+  Six quick buttons appear below the list: five custom sizes and
+  FullPage. Choose the five sizes on the **Print** tab in **Settings**
+  ([Settings](beallitasok.md)). The defaults depend on the computer's
+  regional measurement system, not the interface language.
 
-  A **FullPage** felirata magyar felületen is angolul áll: az eredeti
-  Picasa is így írta, és ezen nem változtatunk.
-- **Tájolás**: **Automatikus**, **Álló** vagy **Fekvő**. A nyomtatási
-  feladat egyetlen lapállást használ. **Automatikus** beállításnál a
-  papír **álló** marad, és a program a nyomatot fordítja el, ha úgy
-  kevesebb lap kell; **Álló** vagy **Fekvő** választásával te döntöd el.
-- **Illesztés a laphoz**: **A teljes kép**, vagy a **Lapkitöltés
-  (vágással)** — utóbbinál a kép kitölti a helyét, a széle pedig
-  levágódik. A párbeszéd első megnyitáskor a **Lapkitöltés
-  (vágással)** állással indul, ahogy az eredeti Picasa. Ha átváltasz, a
-  kis előnézet azonnal az új illesztést mutatja.
-- **Példány képenként**.
+  FullPage stays in English, as it did in the original Picasa.
+- **Orientation:** choose **Auto**, **Portrait**, or **Landscape** for
+  the whole print job. Auto keeps the paper in portrait orientation and
+  rotates individual prints when that uses fewer sheets. Choose
+  Portrait or Landscape to set the paper direction yourself.
+- **Fit to page:** choose **Whole picture** or **Fill the page (crop)**.
+  The latter fills the print area and crops the edges. Fill the page
+  (crop) is the initial setting, as in Picasa. The preview updates when
+  you change it.
+- The number of copies per picture.
 
-Ha a nyomatméret helyén az **Indexképek** áll, a **Példány képenként**, a
-kis előnézet és a képminőség két sora **eltűnik** — indexképnél ezeknek
-nincs értelme, ott mindig a teljes kép kerül a cellába. Helyettük az
-**Oszlopok** mező jelenik meg. A nyomtató, a tájolás és az illesztés
-marad.
+With Contact Sheet selected, the copies setting, small preview, and two
+picture-quality lines are hidden; they do not apply. A **Columns:** field
+appears instead. Printer, orientation, and fit remain available.
 
-A nyomtató neve alatt egy sor mutatja, **milyen lapra** fogsz nyomtatni:
-a papír neve, a mérete milliméterben és a tájolása — például
-`A4 — 210 × 297 mm, álló`. Ez a sor a nyomtató beállításait követi, tehát
-a **Nyomtató telepítése** ablak bezárása után rögtön frissül.
+A line below the printer name shows the paper, its dimensions in
+millimeters, and its orientation, for example `A4 - 210 × 297 mm,
+portrait`. It updates as soon as you close Printer Setup.
 
-A párbeszéd kiírja, hány képet fog nyomtatni. Alatta két sor a
-képminőségről: **Legkisebb kép: *N* képpont/hüvelyk**, és új sorban vagy
-**Készen áll a nyomtatásra.**, vagy — ha van kevés felbontású kép —
-**Nézze át nyomtatás előtt.** és hogy hány kis kép van. Egy kép akkor
-számít kicsinek, ha a választott nyomatméretre kevesebb mint **150
-képpont jut hüvelykenként**.
+The dialog shows how many pictures will be printed. Quality information
+below reports the smallest picture's pixels per inch and whether it is
+ready to print or should be reviewed. A picture is considered small if
+the selected print size gives it less than 150 pixels per inch.
 
-Ez alatt két választógomb áll: **Normál** és **Optimalizált**. Ez a
-nyomtatás élességét szabja meg:
+Choose **Normal** or **Optimized** quality:
 
-- **Optimalizált** - a képek **teljes felbontással** mennek a
-  nyomtatóra. Élesebb, de lassabb, és több memóriát kér.
-- **Normál** (ez az alapérték) - a **Beállítások ▸ Nyomtatás** fül
-  **Nyomtató minősége:** sorát követi: **Kompatibilis** esetén fél
-  felbontással, **Magas minőség** esetén teljes felbontással nyomtat
-  (lásd [Beállítások](beallitasok.md)).
+- **Optimized** sends pictures to the printer at full resolution for
+  sharper output, but takes longer and uses more memory.
+- **Normal** is the default. It follows the **Printer quality:** option
+  on the Print tab in [Settings](beallitasok.md): Compatible uses half
+  resolution, while High quality uses full resolution.
 
-A választás megmarad a következő nyomtatásig, és átváltáskor a kis
-előnézet is frissül.
+The choice is remembered, and the preview updates when you change it.
 
-### Minőségellenőrzés
+### Review picture quality
 
-Ha van kis kép, mellette egy **Ellenőrzés** gomb jelenik meg. Rákattintva
-egy lista mutatja **minden** nyomtatandó képet, a felbontásával és
-minősítésével. A képek minőség szerint csoportosítva állnak, a
-leggyengébbekkel elöl; egy csoporton belül a nyomtatás sorrendjében:
+If a picture may print poorly, choose **Review** to see every picture
+with its resolution and rating. Pictures are grouped by quality, lowest
+first; within a group they keep the print order:
 
-- **Legjobb minőség** — legalább 150 képpont/hüvelyk,
-- **Jó minőség** — 100 és 149 között,
-- **Gyenge minőség** — 100 alatt.
+- Best quality: at least 150 pixels per inch;
+- Good quality: 100-149 pixels per inch;
+- Poor quality: below 100 pixels per inch.
 
-A lap szövege: „Néhány kép túl kicsi a jó minőségű nyomtatáshoz."
-Három kimenet közül választasz:
+You can remove selected pictures with **Remove Selected Items**, remove
+all poor-quality pictures with **Remove Low Quality Pictures**, print
+them anyway with **OK**, or choose **Cancel** and select another print
+size. If removing poor-quality pictures would remove every picture,
+PicasaPy asks first. **Remove** and stop closes the print dialog without
+printing; **Don't Remove** leaves the selection unchanged.
 
-- **eltávolítod** a képeket: a **Kijelölt elemek eltávolítása** a listában
-  kijelölt képet, a **Gyenge minőségű képek eltávolítása** az összes
-  gyengét kiveszi a nyomtatásból (a képfájl nem törlődik);
-  ha viszont **minden** kép gyenge minőségű, a **Gyenge minőségű képek
-  eltávolítása** előbb rákérdez: „Ezzel a művelettel eltávolítja az
-  összes képet, és leállítja a nyomtatást. Folytatja?" Az **Eltávolítás
-  és megszakítás** kiveszi mind a képeket, és bezárja a nyomtatási
-  ablakot, nyomtatás nélkül; az **Eltávolítás mellőzése** semmit nem
-  változtat;
-- **mégis kinyomtatod** őket: az **OK**;
-- vagy **megszakítod** a **Mégse** gombbal, és más nyomatméretet
-  választasz.
+When all pictures are ready, the dialog says so. If the settings cannot
+produce a valid print, it reports the problem.
 
-Ha minden kép rendben van, a lista ezt írja: „Az összes kép készen áll a
-nyomtatásra."
+## Arrange prints on paper
 
-Ha a beállításokból nem jön ki érvényes nyomtatás, a program megnevezi a
-hibát: **Érvénytelen nyomtatási beállítás:** és utána, mi a baj.
+The chosen print size is the size of each print, not the whole sheet.
+Prints fill a grid from left to right. When a row is full, the next row
+starts; when the page is full, printing continues on another sheet. For
+example, an A4 sheet can hold two 10 × 15 cm prints.
 
-## Ahogy a nyomatok a lapra kerülnek
+PicasaPy distributes unused space evenly among the prints on each page.
+A partly filled final row is left-aligned with the rows above it.
 
-A választott **nyomatméret** nem az egész lapot jelenti: a program
-ekkora **helyeket** rak a papírra, **rácsban**, sorfolytonosan. Ha egy
-sor betelt, új sort kezd; ha a lapon már nem fér el több sor, **új lapon
-folytatja** ott, ahol abbahagyta. Egy A4-es lapra így például két 10×15
-cm-es nyomat is felkerül, nem csak egy.
+Copies per picture fill the same grid. Two pictures with two copies each
+need four print spaces. Copies of a picture are placed together.
 
-A maradék helyet a program laponként egyenletesen osztja szét a nyomatok
-közt. Egy félig teli utolsó sor a teli sorok oszlopaihoz igazodik, balra
-zárva.
+If a print size cannot fit on the paper at all, such as FullPage or a
+size just larger than A4, PicasaPy prints one picture per sheet using
+the whole printable area.
 
-A **példány képenként** ezt a rácsot tölti: két kép × két példány négy
-helyet kér, és hogy ez hány lap, a nyomatmérettől és a papírtól függ.
-Egy kép példányai egymás után jönnek.
+## Passport photos
 
-Ha a választott nyomatméret **egyáltalán nem fér el** a papíron — ilyen
-a **FullPage**, vagy egy A4-nél alig nagyobb méret —, a program
-visszatér a régi működéshez: **egy kép egy lapra**, a teljes
-nyomtatható területre.
+**Tools** ▸ **Experimental** ▸ **Passport photo...** also opens this
+dialog, with a face crop and Passport print size. See [Passport
+photo](utlevelkep.md).
 
-## Útlevélkép
+## Preview and page count
 
-Az **Eszközök ▸ Kísérleti ▸ Útlevélkép…** szintén ezt a párbeszédet
-nyitja meg, arcra vágott képpel és **Útlevél** nyomatmérettel — a
-részletek: [Útlevélkép](utlevelkep.md).
+The small preview below the printer shows the actual sheet and its grid
+of prints. When there are several pages, use the page controls below it
+to see the current page and total page count before printing.
 
-## Az előnézet és a lapszám
+## Borders and captions
 
-A nyomtató alatti kis előnézet a **tényleges lapot** mutatja, a rácsba
-rendezett nyomatokkal. Ha több lap lesz, az előnézet alatt lapozó áll,
-középen a **jelenlegi lap / összes lap** számmal — ebből tudod meg
-előre, hány lapot fogsz elhasználni.
+Choose **Border and Text Options** to set a border and caption for the
+printed picture:
 
-## Szegély és felirat
+- Caption source - No text, Captions, File name, or Exif information;
+- caption position - below the picture, on the picture, or on the border;
+- font and size, plus **Wrap text**;
+- **Border** - None, Max., Bottom only, or **Even width border**;
+- **Text color** and **Border color**.
 
-A **Szegély- és szövegopciók…** gombbal külön lap nyílik, ahol a
-nyomtatott kép szegélyét és feliratát állítod be:
+Choose **Apply** to update the preview. These choices are remembered.
+They are unavailable for contact sheets, as the dialog explains.
 
-- **Felirat forrása** — *Nincs szöveg*, *Képfeliratok*, *Fájlnév* vagy
-  *Exif-adatok*;
-- **Felirat helye** — *A kép alatt*, *A képen* vagy *A szegélyen*;
-- **Betűtípus** és **méret**, valamint a **Szöveg tördelése** kapcsoló;
-- **Szegély** — *Egyik sem*, *Maximális*, *Csak alul*, illetve
-  **Egyenletes szélességű szegély**;
-- **Szöveg színe** és **Szegély színe**.
+## Printing progress
 
-Az **Alkalmaz** után az előnézet rögtön megmutatja az eredményt. A
-beállítások megmaradnak a következő indításig.
+While printing, the dialog shows the current picture number, such as
+`Printing: 2 / 12`, and the progress bar advances. This also applies to
+PDF output. The **Print** button cannot start another job while one is
+in progress.
 
-Indexképek nyomtatásakor ezek a beállítások nem használhatók — a lap ezt
-ki is írja.
+## Contact sheets
 
-## A nyomtatás haladása
+Choose **Folder** ▸ **Print Contact Sheet...** (Ctrl+Shift+P) to put many
+small pictures on a page. With nothing selected, it uses the pictures
+in the open folder. Set the number of pictures in each row with
+**Columns:**.
 
-Nyomtatás közben a párbeszéd kiírja, hol tart („Nyomtatás: 2 / 12"),
-laponként lépve, és az alsó sáv is jelzi a munkát. Ez a nyomtatóra
-küldésre és a PDF-be mentésre egyaránt áll. Amíg fut, a **Nyomtatás**
-gomb nem indít újabb feladatot.
+You can also choose **Contact Sheet** at the end of the Print size list.
+There is no page preview in this mode, but the count tells you how many
+pages will be printed. Contact Sheet mode is temporary: after closing
+the dialog, Ctrl+P opens the usual size-based print view.
 
-## Indexképek nyomtatása
+## Printer selection
 
-**Mappa ▸ Indexképek nyomtatása…** (Ctrl+Shift+P) egy lapra sok kis képet
-tesz. A Ctrl+Shift+P kijelölés nélkül is működik: ilyenkor a megnyitott
-mappa képeiből készít indexképes nyomtatást. Az **Oszlopok** mezővel állítod, hány kép legyen egy sorban.
-
-Ugyanide jutsz a szokásos nyomtatási párbeszédből is: válaszd a
-**Nyomatméret** lista utolsó tételét, az **Indexképek**-et. Ilyenkor
-lapozható előnézet nincs, de a darabszám-sor megmondja, **hány lap** lesz
-belőle.
-
-Az indexkép-mód **nem ragad meg**: ha a nyomtatást bezárod, a következő
-Ctrl+P megint méret szerinti nyomtatással nyílik.
-
-## Megjegyzés a nyomtató-választóhoz
-
-A PicasaPy saját, egyszerű nyomtató-választót használ a rendszer natív
-nyomtatási ablaka helyett. A papírméretet, a tájolást és a margókat a
-**Nyomtató telepítése** gombbal éred el. A további, nyomtatóra jellemző
-beállításokat (kétoldalas nyomtatás, papírtálca) a nyomtató saját
-kezelőfelületén vagy a PDF-be nyomtatás után a PDF-olvasóban tudod
-megadni.
+PicasaPy has its own simple printer selector instead of the system's
+native print dialog. Use **Printer Setup** for paper size, orientation,
+and margins. Set printer-specific options such as duplex printing or
+paper tray in the printer's own control panel, or in the PDF viewer
+after printing to PDF.

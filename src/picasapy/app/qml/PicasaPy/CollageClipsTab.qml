@@ -4,8 +4,7 @@ import QtQuick.Controls
 // A Kollázs-panel „Klipek" lapja (#949, a #920 8/8, ZÁRÓ lépcsője).
 //
 // Spec: `docs/specs/kollazs-panel-ui-spec.md` **4.3**; a feliratok és a
-// buboréksúgók hivatalos magyarja a `picasa-create-features.md` **1.10.6**
-// (a `qsTr` forrásszövege angol, a magyar a `picasapy_hu.ts`-ben áll).
+// buboréksúgók forrása a `picasa-create-features.md` **1.10.6**.
 //
 // ## #1276 — a lap a VÁLASZTHATÓKAT mutatja, nem a kollázst
 //

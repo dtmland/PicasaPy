@@ -1,96 +1,85 @@
-# Duplikátumok keresése
+# Find duplicate photos
 
-Két külön eszköz van rá, és más-más célra valók:
+There are two ways to work with duplicates, each for a different
+purpose:
 
-- a **másodpéldány-nézet** gyorsan megmutatja, miből van több példány a
-  könyvtáradban — böngészésre való;
-- a **másodpéldány-kezelő** párbeszéd végigvezet a takarításon, és a
-  feleslegeseket a Kukába teszi.
+- The duplicate view quickly shows which photos have copies in your
+  library. It is for browsing.
+- PicasaPy also has a separate duplicate-management dialog that guides
+  you through cleanup and sends unwanted photos to the system Trash.
 
-Mindkettő az **Eszközök ▸ Kísérleti** almenüben van. (Az eredeti
-Picasában is a Kísérleti almenüben volt a helye.)
+Both are in **Tools** ▸ **Experimental**. The original Picasa also put
+its duplicate command in the Experimental submenu.
 
-## A másodpéldány-nézet
+## The duplicate view
 
-**Eszközök ▸ Kísérleti ▸ Fájlok másodpéldányainak megjelenítése.** Ez
-**nem nyit ablakot**: a rács átvált szűrt nézetbe, és csak azokat a
-képeket mutatja, amikből több példány van a könyvtárban.
+Choose **Tools** ▸ **Experimental** ▸ **Show Duplicate Files**. This does
+not open a window: the grid switches to a filtered view that shows only
+photos with copies in the library.
 
-A keresés a teljes könyvtárat átnézi, ezért eltarthat pár másodpercig.
-Amíg tart, sárga sáv jelzi: **„Másodpéldányok keresése…"**. Utána a zöld
-eredménysávon a **Másodpéldányok** felirat mutatja, hogy ebben a módban
-vagy.
+The search scans the whole library and may take a few seconds. A yellow
+progress bar appears while it runs. When the scan is complete, the green
+results bar shows **Duplicate Files** to indicate that this view is
+active.
 
-A nézetet a keresőmező melletti **⌄** panel **Csak a másodpéldányok
-mutatása** gombja is be- és kikapcsolja — lásd [Keresés és
-szűrés](kereses.md).
+The small filter panel beside the search field also has a control for
+showing only duplicate files; see [Search and filtering](kereses.md).
 
-Kilépni két módon lehet:
+Leave the view in either of these ways:
 
-- a zöld sáv **Vissza az összes megtekintéséhez** gombjával, vagy
-- a keresősáv szűrő-gombjai közt megjelenő **másodpéldány-jelvényre**
-  (két egymásra csúszó lap) kattintva.
+- Use **Back to View All** on the green bar, or
+- Click the duplicate badge among the search-bar filters. The badge,
+  shown as two overlapping pages, appears only in this view; it cannot
+  turn the view on. To enable the view, use the menu command or press
+  `Ctrl+F6`. This matches the original Picasa behavior.
 
-Ez a jelvény **csak ebben a módban látszik** — bekapcsolni nem lehet
-vele, arra a menüpont (vagy a **Ctrl+F6**) való. Ez az eredeti Picasa
-viselkedése.
+### What counts as a duplicate
 
-### Mit tekint másodpéldánynak
+Picasa uses a fingerprint calculated from the beginning and end of each
+file. Two photos count as duplicates when those fingerprints match; the
+file names and full contents are not compared. This lets the scan stay
+fast in a large library because it does not read every file from start
+to finish.
 
-Azt, amit az eredeti Picasa: a fájl elejéből és végéből számolt
-ujjlenyomatot. Két kép akkor másodpéldány, ha ez az ujjlenyomat
-megegyezik — nem a fájlnév és nem a teljes tartalom dönt. A program így
-egyetlen fájlt sem olvas végig, ezért gyors marad nagy könyvtárnál is.
+Only identical files appear in this view. To find photos that look
+similar but are not identical, use [Search for similar photos](kereses.md).
 
-Ebbe a nézetbe **csak az azonos fájlok** kerülnek bele. A csak
-hasonló, de nem azonos felvételekhez a
-[Keresés hasonló képekre](kereses.md) parancs való.
+## Duplicate cleanup
 
-## A másodpéldány-kezelő
+The separate duplicate-management dialog is a PicasaPy addition; the
+original Picasa did not have this tool. Its menu item is shown in blue.
 
-**Eszközök ▸ Kísérleti ▸ Másodpéldányok kezelése…** — ez a PicasaPy saját
-kiegészítése, az eredeti Picasában nincs ilyen, ezért a menüben kék
-felirattal látszik.
+### Choose where to search
 
-### A keresés
+Choose either **Whole library** or **This folder and its subfolders**
+as the search location. Start the scan with its button. The program
+first analyzes the photos, then compares the files. Progress remains
+visible, and you can interrupt the scan with **Cancel**. Cancelling
+also works if the scan finishes at that moment; groups already found
+are kept.
 
-A **Keresés helye** választóban:
+If there are no results, the dialog reports that it found no duplicates.
 
-- **Teljes könyvtár**, vagy
-- **Ez a mappa és az almappái**.
+### Review the results
 
-A **Duplikátumok keresése** gomb indítja. Közben a program először a
-képeket elemzi, majd a fájlokat hasonlítja össze; a haladás végig
-látszik, és a **Mégse** gombbal megszakítható. A megszakítás akkor is
-azonnal hat, ha a keresés épp abban a pillanatban ért véget — a már
-megtalált csoportok megmaradnak.
+Results are grouped into exact file copies and photos that look very
+similar but are not identical. For similar photos, a distance value
+shows how much they differ: a smaller value means a closer match.
 
-Ha nem talál semmit, kiírja: „Nincs talált duplikátum."
+Expand a group to see its photos, then choose which one to keep.
 
-### Az eredmény
+### Remove the extras
 
-Két csoportban jelennek meg a találatok:
+The action for removing the other photos in a group keeps the selected
+photo and moves the rest to the system Trash. It does not permanently
+delete them; you can restore them from the Trash later.
 
-- **Pontos duplikátumok** — teljesen egyforma fájlok.
-- **Hasonló képek** — nem azonos, de nagyon hasonló felvételek. A
-  csoport mellett a „távolság" szám mutatja, mennyire térnek el: minél
-  kisebb, annál hasonlóbbak.
+The dialog shows how many photos are selected so you can review the
+scope before acting.
 
-Egy csoportot kinyitva látod a képeket. Válaszd ki, melyiket tartod meg.
+## During import
 
-### A feloldás
-
-A **Többi törlése a Kukába** gombbal a kijelölt kép marad meg, a többit
-a program a rendszer Kukájába helyezi. **Nem töröl véglegesen** — ha
-meggondolod magad, a Kukából visszaállíthatók.
-
-A párbeszéd mindig kiírja, hány kép van kijelölve, hogy lásd, mi fog
-történni.
-
-## Importáláskor
-
-Az importáló ablak **Duplikátumok kizárása** jelölője azokat a képeket
-hagyja ki, amik már benne vannak a könyvtáradban. Ugyanez a beállítás a
-**Beállítások ▸ Általános** fülön is megvan **Másodpéldányok észlelése
-az importálás során** néven: a két hely ugyanazt az egy kapcsolót
-mutatja. Alapból be van kapcsolva.
+The import window's **Exclude Duplicates** option skips photos that are
+already in your library. The same setting is available under **Tools**
+▸ **Options** ▸ **General**, as **Detect duplicates while importing**.
+Both controls represent the same setting. It is on by default.

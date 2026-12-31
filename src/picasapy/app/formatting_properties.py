@@ -15,8 +15,7 @@ from .formatting_sizes import _EXIF_LOCALE, format_exposure, format_size
 from .tulajdonsag_sorok import file_date_text, person_tags_text
 
 #: A `Flash` EXIF-mező és a többi felsorolt érték Picasa-kulcsszavai →
-#: angol felirat. A magyar a `picasapy_hu.ts`-ben él, a
-#: `Picasa3i18n.dll`-ből kinyert szótár szerint (#529,
+#: angol felirat. A `Picasa3i18n.dll`-ből kinyert szótár szerint (#529,
 #: `referencia/exif-cimkek-en-hu.tsv`) — így a nyers EXIF-kulcs SOSEM
 #: kerül a felületre.
 _ENUM_LABELS = {
@@ -43,7 +42,7 @@ _ENUM_LABELS = {
 
 #: #3535: a Tömörítés sor `EXIF::…` azonosítói → az eredeti alapszövege
 #: (spec `picasa-metaadat-tulajdonsagok.md` 14.). A magyar a `stringres`
-#: szerint a `picasapy_hu.ts`-ben; a `JBIG B&W`-nek nincs magyar szövege.
+#: szerint.
 _COMPRESSION_LABELS = {
     "Uncompressed": "Uncompressed",
     "CCITT1D": "CCITT 1D",

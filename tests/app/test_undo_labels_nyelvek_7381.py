@@ -9,7 +9,7 @@ kettőspontos, a többi nyelv szóközös, a japán és a két kínai alak szók
 nélküli (CJK).
 
 Az alábbi tábla az eredeti nyelvi erőforrás (`stringres.xml`,
-`CFilterStackUI::undoname` / `redoname`) kiolvasott értéke, MIND a 41
+`CFilterStackUI::undoname` / `redoname`) kiolvasott értéke, MIND a 40
 nyelvre, a `%1` a lépés neve helyén. A forrás privát (a termék-repóba nem
 kerülhet), ezért a tábla másolat: a teszt azt őrzi, hogy a `.ts` fordítása
 egyezik vele.
@@ -51,7 +51,6 @@ _ERESETI_ALAKOK: dict[str, tuple[str, str]] = {
     "it": ("Annulla %1", "Ripeti %1"),
     "lv": ("Atsaukt %1", "Atcelt atsaukšanu %1"),
     "lt": ("Anuliuoti %1", ""),  # a redo: nyitott kérdés, ld. lent
-    "hu": ("Visszavonás: %1", "Újra: %1"),
     "nl": ("Ongedaan maken %1", "Opnieuw %1"),
     "no": ("Angre %1", "Gjør om %1"),
     "pl": ("Cofnij %1", "Powtórz %1"),
@@ -97,7 +96,7 @@ def _elvart(code: str) -> tuple[str, str]:
 def test_a_tabla_mind_a_41_nyelvet_lefedi():
     lefedett = set(_ERESETI_ALAKOK) | set(_NYITOTT_ALAKOK)
     assert lefedett == set(SUPPORTED_LANGUAGES)
-    assert len(lefedett) == 41
+    assert len(lefedett) == 40
 
 
 def test_az_eredeti_alakok_a_lepes_nevenek_helyen_tartalmazzak_a_helykitoltot():
@@ -140,7 +139,7 @@ def test_a_lepes_alak_nyelvenkent_az_eredeti_undoname_redoname(code, _qt_app):
     assert (undo, redo) == _elvart(code)
 
 
-@pytest.mark.parametrize("code", ["hu", "de", "tr", "ja", "en", "fa", "lt"])
+@pytest.mark.parametrize("code", ["de", "tr", "ja", "en", "fa", "lt"])
 def test_a_kesz_felirat_a_nyelv_alakjat_hasznalja(code, _qt_app):
     """A kész gombfelirat = a nyelv alakja a lépés LEFORDÍTOTT nevével."""
     from PySide6.QtCore import QCoreApplication

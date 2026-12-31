@@ -1,14 +1,14 @@
-# Első lépések
+# Getting started
 
-## Mire van szükség
+## Requirements
 
-A PicasaPy Linuxon és Windowson egyaránt fut. Windowson a telepítő
-mindent magával hoz; Linuxon Python 3.12 vagy újabb és a Qt 6 grafikus
-készlete kell hozzá.
+PicasaPy runs on both Linux and Windows. The Windows installer includes
+everything. On Linux, you need Python 3.12 or newer and the Qt 6 graphics
+libraries.
 
 ### Linux (Debian, Raspberry Pi OS)
 
-Rendszercsomagokból a legegyszerűbb:
+Installing the system packages is the simplest option:
 
 ```bash
 sudo apt install \
@@ -22,174 +22,180 @@ sudo apt install \
   libegl1 libgl1 libxkbcommon0 libpulse0
 ```
 
-A `python3-pyside6.qtprintsupport` csomag a **nyomtatáshoz** kell, és
-csak akkor, ha a Qt-t a rendszer csomagjaiból telepíted (a `pip`-es
-változat magával hozza). A négy `lib…` csomag a grafikus megjelenítéshez
-és a hanghoz kell; asztali rendszeren általában már fent van.
+The `python3-pyside6.qtprintsupport` package is needed for printing only
+when you install Qt from the system packages; the `pip` version includes it.
+The four `lib...` packages support graphics and audio and are usually already
+installed on desktop systems.
 
-Két további csomag ajánlott: az `xdg-utils` (ezzel adja át a program a
-képeket mellékletként a levelezőprogramnak) és a `cups-client` (a
-nyomtatáshoz). A PicasaPy Debian-csomagja ezt a kettőt ajánlásként
-magától felkínálja.
+Two more packages are recommended: `xdg-utils`, which lets the application
+pass photos as attachments to your email program, and `cups-client` for
+printing. The PicasaPy Debian package offers both as recommended packages.
 
-Ha a programot a forrásból indítod, az első indításkor a felület
-fordításait is maga készíti el; ehhez a `pyside6-lrelease` eszköz kell (a
-`pip`-pel telepített PySide6 tartalmazza). Ha nem találja, és a fordítás
-még nem készült el, a felület angolul jelenik meg. A telepítővel feltett
-program a fordításokat készen hozza, ott ez nem kérdés.
+When launched from source, the application builds its interface translations
+on first run; it needs the `pyside6-lrelease` tool for this. The tool is
+included with PySide6 installed through `pip`. If it is unavailable and the
+translations have not been built yet, the interface appears in English. The
+installer already includes the built translations.
 
 ### Windows
 
-**A rendes út a telepítő.** Minden kiadáshoz készül egy
-`PicasaPy-Setup-<verzió>.exe` fájl: letöltöd, elindítod, kész. **Pythont
-nem kell telepítened** — a program mindent magával hoz. A telepítő Start
-menü bejegyzést és — ha kéred — asztali ikont készít, és a Programok és
-szolgáltatások alól ugyanúgy eltávolítható, mint bármelyik más program.
-A telepítőt a projekt letöltési oldalán (Releases) találod.
+The recommended option is the installer. Each release includes a
+`PicasaPy-Setup-<version>.exe` file: download it, run it, and you are ready.
+You do not need to install Python; the application includes everything it
+needs. The installer adds a Start menu entry and, if you choose, a desktop
+shortcut. You can uninstall it from Apps and Features like any other program.
+Find the installer on the project's Releases page.
 
-Ha inkább a forrásból futtatnád, ahhoz Python 3.12 vagy újabb kell, és a
-csomagok:
+If you prefer to run from source, you need Python 3.12 or newer and these
+packages:
 
 ```powershell
 pip install PySide6 opencv-python pillow piexif watchdog
 ```
 
-A windowsos futtatás kísérleti: a fejlesztés Linuxon folyik.
+The Windows build is experimental; development takes place on Linux.
 
-## Indítás
+## Launching the application
 
-A program indításakor megadhatod, melyik mappákat nézze:
+You can specify which folders to scan when starting the program:
 
 ```bash
-./picasapy ~/Kepek
+./picasapy ~/Pictures
 ```
 
-Windowson:
+On Windows:
 
 ```powershell
-python picasapy C:\Kepek
+python picasapy C:\Pictures
 ```
 
-Indításkor azonnal megjelenik a képernyő közepén egy keret és címsor
-nélküli kis indulóablak, fehér alapon a PicasaPy emblémájával és
-nevével. A főablak betöltése után magától eltűnik.
+When you start the program, a small startup window without a frame or
+title bar appears immediately in the middle of the screen, showing the
+PicasaPy emblem and name on a white background. It disappears by itself
+once the main window has loaded.
 
-Mappa megadása nélkül is elindul; a figyelt mappákat utólag is fel tudod
-venni (lásd [Mappakezelő](features/mappakezelo.md)).
+The application also starts without a folder argument. You can add watched
+folders later in [Folder Manager](features/mappakezelo.md).
 
-Mappa helyett **képfájlt** is megadhatsz, akár többet is:
+You can provide one or more image files instead of a folder:
 
 ```bash
-./picasapy ~/Kepek/nyaralas.jpg
+./picasapy ~/Pictures/vacation.jpg
 ```
 
-Ilyenkor a program nem a könyvtárat tölti be, hanem a képet rögtön a
-**egyszerűsített nézőben** nyitja meg (lásd [Nézegetés](features/nezegetes.md)).
-Linuxon a program az első indításkor bejegyzi magát a képtípusok mellé,
-így a fájlkezelő **Megnyitás ezzel** listájában is ott lesz a PicasaPy.
+In this case, the application opens the photo directly in a simplified
+viewer instead of loading the library. See [Viewing photos](features/nezegetes.md).
+On Linux, the first launch registers PicasaPy for image file types, so it
+also appears in the file manager's **Open With** list.
 
-A programnak ezen kívül nincs parancssori felülete - minden művelet az
-ablakban érhető el.
+There is no other command-line interface; all operations are available in
+the window.
 
-## Az első indítás
+## First launch
 
-Az első indításkor a PicasaPy megkérdezi, hol keressen képeket. Két
-lehetőség közül választhatsz:
+On first launch, PicasaPy asks where it should look for photos. You can
+choose one of two options:
 
-- **Csak a Dokumentumok, a Képek és az Asztal átnézése** — gyors, és a
-  legtöbb embernek elég.
-- **Az egész számítógép átnézése** — ha több lemezen, szétszórt
-  mappákban tartod a képeket.
+- Scan only Documents, Pictures, and Desktop - quick, and enough for most
+  people.
+- Scan the entire computer - useful if your photos are spread across several
+  drives and folders.
 
-Ha a számítógéped nyelve nem angol, és a PicasaPy tud ilyen nyelvet,
-az **első indításkor** a program megkérdezi, váltson-e a rendszer
-nyelvére (**Igen** / **Nem**). A kérdés csak egyszer jön; a nyelvet
-később a **Beállítások ▸ Általános** fülön vagy az **Eszközök ▸ Nyelv**
-menüben bármikor átállíthatod — lásd
-[Beállítások, nyelv, megjelenés](features/beallitasok.md).
+If your computer is set to a language other than English and PicasaPy
+supports it, the application asks once whether to switch to the system
+language (Yes / No). You can change the language later in the language
+selector under **Options** or from the Tools menu. See
+[Settings, language, and appearance](features/beallitasok.md).
 
-A keresés **soha nem mozgat és nem másol fájlokat**. Csak megnézi, mi hol
-van.
+Scanning never moves or copies files. It only checks where they are.
 
-Ha korábban használtál Picasát ezen a gépen, a PicasaPy felajánlja, hogy
-**átveszi a beállításait**: a figyelt mappák listáját. Az **Átvétel**
-gombbal elfogadod, a **Most nem** gombbal kihagyod.
+If you used Picasa on this computer before, PicasaPy offers to import its
+watched-folder settings. Choose the option to import those settings, or skip
+the import.
 
-Amíg az első átnézés fut, a program már használható — a képek fokozatosan
-jelennek meg.
+You can use the application while the initial scan is running; photos appear
+as they are found.
 
-## A főablak részei
+## The main window
 
-Felülről lefelé:
+From top to bottom:
 
-**Menüsor** — Fájl, Szerkesztés, Nézet, Mappa, Kép, Létrehozás, Eszközök,
-Súgó. A **szürke** tétel vagy még nem működik, vagy **most nem
-használható** — például mert nincs kijelölt kép, vagy mert a nézőben
-állsz. Az utóbbi esetben elég kijelölni egy képet, és a tétel felélesedik.
-Ami soha nem lesz elérhető, arról az [Ami még nem érhető
-el](features/meg-nem-erheto-el.md) fejezet ír. Bármikor **F1**-et nyomva
-előjön ez a súgó (lásd [A beépített súgó](features/sugo.md)).
+### Menu bar
 
-A menüben néhány tétel **kék** felirattal látszik. Ezek a PicasaPy saját
-parancsai, az eredeti Picasában nem voltak meg: ilyen a **Nézet ▸ Sötét
-téma**, az **Eszközök ▸ Arcok keresése…** és a **Súgó ▸
-Teljesítmény-monitor**. Ha az egeret fölé viszed, a súgócímke is
-elmondja: „Ez a PicasaPy kiegészítése — az eredeti Picasában nem volt
-ilyen."
+**File**, **Edit**, **View**, **Folder**, **Picture**, **Create**, **Tools**,
+and **Help**. A disabled item is either not
+implemented yet or unavailable in the current context - for example,
+because no photo is selected or because you are in the viewer. In the latter
+case, select a photo to enable the item. The
+[Features not yet available](features/meg-nem-erheto-el.md) chapter lists
+items that are not implemented. Press `F1` at any time to open this guide;
+see [Built-in help](features/sugo.md).
 
-**Eszköztár** — bal oldalt az **Importálás** gomb, az új album gombja, a
-két kis nézetváltó gomb és mellettük egy **▾** gomb, ami a mappanézet
-beállításait nyitja le; középen a szűrők (csillagozott képek, arcot
-tartalmazó képek, videók, geocímkézett képek), jobbra a **Keresés** mező.
-Keskeny ablakban a kis gombok és a szűrők elrejtőznek; az **Importálás**
-gomb és a **Keresés** mező marad. A menüsorból ilyenkor is minden
-elérhető.
+Some menu items are shown in blue. These are PicasaPy additions that were
+not part of the original Picasa, such as the dark theme option, face search,
+and the performance monitor.
 
-**Bal hasáb** — a mappák, albumok, gyűjtemények és projektek listája.
-Innen választod ki, mit mutasson a rács.
+### Toolbar
 
-**Háttérművelet-jelző**: az eszköztárban, a **Keresés** mezőtől jobbra,
-vele egy sorban álló kis jelző, ami **csak akkor látszik, ha a program a
-háttérben dolgozik** (beolvasás, arckeresés, színindex). Pörgővel mutatja,
-hogy fut valami, és ha a munka leállítható, a pörgő mellett megjelenik a
-× leállító gomb is: „A háttérművelet leállítása". A leállítás előtt a
-program rákérdez, aztán tényleg megállítja a munkát. Hogy épp mi fut, azt
-az alsó sáv kék csíkja is kiírhatja, lásd [A beépített
-súgó](features/sugo.md). A jelző mellett, a jobb szélen a program
-verziószáma háttérmunka közben is látszik.
+On the left, the **Import** button, a control for creating an
+album, two view buttons and a dropdown for folder-view options; in the
+middle, filters for starred photos, photos with faces, videos, and geotags;
+on the right, the **Search** field. In a narrow window the small buttons and
+filters are hidden, while **Import** and **Search** remain. Everything is
+still available from the menu bar.
 
-Hálózati mappán a lassabb fájlolvasás (a mappa leírása, a kép adatai, a
-kép betöltése szerkesztéshez) is a háttérben fut, így a felület közben
-nem akad meg; ezt is a jelző mutatja.
+### Left pane
 
-**Rács** — a kiválasztott mappa vagy album indexképei. Egy képre kattintva
-kijelölöd, duplán kattintva megnyitod a nézőben.
+Folders, albums, collections, and projects appear here. Choose what to show
+in the thumbnail grid.
 
-**Alsó sáv (képtálca)** — kék információs csík a kijelölésről, alatta a
-tálca a kijelölt képekkel, és a műveletgombok: csillag, forgatás,
-nagyító, indexkép-méret, **Kollázs**, **Mozgófilm**, **Exportálás**,
-**Nyomtatás**, **E-mail**, valamint a zöld **Feltöltés a Google
-Fotókba** gomb (lásd [Feltöltés a Google Fotókba](features/google-fotok.md)).
-A nézőben ugyanebben a sávban van a
-nagyítás három vezérlője.
+### Background activity indicator
 
-**Jobb oldali fiók** — a Címkék, Emberek, Helyek és Tulajdonságok panel.
-A Nézet menüből, a tálca gombjaival vagy a **Ctrl+0** billentyűvel
-nyitható, és **becsúszva** nyílik ki, illetve zárul be. Van egy negyedik
-út is: a fiók bal széle mentén — csukott fiók esetén az ablak jobb szélén
-— egy **nem látszó, keskeny sáv** húzódik, amire kattintva a fiók
-ki-be billen. **Egy** fiók van, közös fejléccel: a fejléc közepén annak
-a panelnek a neve áll, amelyik éppen látszik. Balra a **Váltás a kis és
-a nagy oldalpanel közt** gomb: a fiók keskeny és széles állás közt vált.
-Jobbra az **Oldalpanel bezárása** gomb.
+A small indicator in the toolbar, to the right of the **Search** field and
+in line with it, appears only while the application is working in the
+background, for example, scanning, searching for faces, or building the
+color index. A spinner shows that work is in progress. If the operation can
+be stopped, a × stop button appears next to the spinner; the
+application asks for confirmation before stopping. The blue strip in the
+bottom bar can also show what is running; see [Built-in
+Help](features/sugo.md). The application's version number stays visible
+next to the indicator, at the right edge, even while background work runs.
 
-## Hova kerülnek az adataid
+In network folders, slower file reads (the folder description, photo
+details, and loading a photo for editing) also run in the background, so
+the window does not freeze meanwhile; the indicator shows this work too.
 
-A PicasaPy **nem írja át a képeidet**. A szerkesztéseket, csillagokat és
-feliratokat a képek mellé, a mappában lévő `.picasa.ini` fájlba menti —
-ugyanabba, amit az eredeti Picasa is használ. Így a két program
-párhuzamosan is használható ugyanazon a fotótáron.
+### Thumbnail grid
 
-A gyors kereséshez ezen kívül egy külön adatbázist és indexkép-gyorstárat
-tart fenn; ezt bármikor újra fel lehet építeni. Részletek:
-[Az adatbázis](features/adatbazis.md).
+Thumbnails from the selected folder or album appear here. Click a photo to
+select it, or double-click to open it in the viewer.
+
+### Bottom area (Photo Tray)
+
+A blue selection summary, the tray containing
+the selected photos, and operation buttons: star, rotate, zoom, thumbnail
+size, **Collage**, **Movie**, **Export**, **Print**, **E-Mail**, and the green
+**Upload to Google Photos** button. See
+[Upload to Google Photos](features/google-fotok.md). The viewer has three
+zoom controls in this area as well.
+
+### Right-hand drawer
+
+The **Tags**, **People**, **Places**, and
+**Properties** panels. Open it from the View menu, the tray buttons, or
+`Ctrl+0`. It slides open and closed. You can also click the narrow
+invisible strip along its left edge (at the right edge of the window when
+the drawer is closed). There is one shared drawer and header; the header
+shows the name of the panel currently displayed. On the left is the
+**Switch between small/large side panel** button. On the right is the
+**Close this side panel** button.
+
+## Where your data is stored
+
+PicasaPy does not modify your photos. It saves edits, stars, and captions in
+the `.picasa.ini` file alongside the photos, in the same file used by the
+original Picasa. Both applications can therefore use the same photo library.
+
+PicasaPy also maintains a separate search database and thumbnail cache to
+speed things up. Both can be rebuilt at any time. See
+[The database](features/adatbazis.md).

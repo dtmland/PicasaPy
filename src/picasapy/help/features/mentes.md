@@ -1,174 +1,151 @@
-# Mentés, visszaállítás, visszavonás
+# Save, restore, and undo
 
-A PicasaPy alapból nem nyúl a fájljaidhoz: a szerkesztéseket a képek
-melletti `.picasa.ini` fájlban tartja. Ha viszont a **fájlba** is bele
-akarod égetni a változtatásokat — mert máshol nyitod meg, vagy elküldöd
-—, ezek a parancsok állnak rendelkezésre.
+By default, PicasaPy leaves your files untouched and stores edits in
+the `.picasa.ini` file beside the photos. To write your changes into a
+file - for example, to open or send the edited version elsewhere - use
+the commands described here.
 
-## Mentés
+## Save
 
-**Fájl ▸ Mentés** (Ctrl+S) a kijelölt képeket a szerkesztésekkel együtt
-kiírja a lemezre.
+Choose **File** ▸ **Save** (`Ctrl+S`) to write selected photos to disk
+with their edits.
 
-A parancs csak akkor használható, ha a kijelölt képen van **még el nem
-mentett szerkesztés**, ahogy az eredeti Picasában. Különben a menütétel
-és a képek fölötti fejléc **Mentés** gombja szürke, és a Ctrl+S sem
-csinál semmit.
+The command is available only when a selected photo has unsaved edits,
+as in the original Picasa. Otherwise the menu item, the **Save** button
+above the photos, and `Ctrl+S` are disabled.
 
-A mentés előtt a program megkérdezi: **Lemezre menti a
-módosításokat?** Alatta jelzi, hogy **biztonsági másolatot készít** a
-fájlról (vagy fájlokról). A **Mentés** gomb ment, a **Mégse** semmit nem
-változtat. Ha a **Ne kérdezzen újra.** jelölőt bejelölöd, és a
-**Mentés** gombra kattintasz, a program a továbbiakban nem kérdez rá; a
-**Mégse** gombnál a jelölő nem számít.
+Before saving, PicasaPy asks **Save changes to disk?** and notes that
+it will make a backup copy of each file. Choose **Save** to continue or
+**Cancel** to leave the files unchanged. If you check **Do not ask me
+again.** and then choose Save, PicasaPy will no longer ask. Choosing
+Cancel does not apply that preference.
 
-A biztonsági másolat az eredeti mappában marad, egy külön almappában, így
-később még visszaléphetsz. A másolat megőrzi az eredeti fájl módosítási
-dátumát is.
+The backup stays in a separate subfolder beside the original and
+preserves its modification date. It moves with the photo if you rename,
+move, or copy it, so **Restore** still works at the new location. If
+something would be overwritten at the destination, the operation does
+not start; PicasaPy never overwrites another photo's preserved
+original.
 
-Ez a megőrzött eredeti **együtt mozog a képpel**: ha átnevezed,
-áthelyezed vagy lemásolod a fotót, a másolata is odakerül, és a
-**Visszaállítás** az új helyen is működik. Ha a célhelyen valami útban
-van, a művelet inkább el sem indul, és az üzenet megmondja, mi
-akadályozza — a program soha nem ír felül egy másik kép megőrzött
-eredetijét.
+If a photo has an edit PicasaPy cannot render, such as an effect from an
+older Picasa version, it warns you before saving. The edit will be
+omitted from the file and its settings will be lost; this cannot be
+undone.
 
-Ha valamelyik képen olyan szerkesztés van, amit a program még nem tud
-megjeleníteni (például egy régi Picasa-változat effektje), a mentés előtt
-figyelmeztet: „A mentés ezek nélkül írja ki a képet, és a beállítások
-elvesznek. Ez nem vonható vissza."
+After saving, restoring, or undoing a save, the grid and open viewer
+refresh automatically. The editor reloads the file and edit list from
+disk, so it shows the current file contents. If an operation fails, an
+error dialog explains why.
 
-Ha a mentés, a visszaállítás vagy a mentés visszavonása véget ér, a rács
-és a megnyitott néző **magától frissül**: a nézőben a szerkesztő a lemezen
-lévő friss fájlt és szerkesztéslistát olvassa újra, tehát azt látod, ami
-most a fájlban van. Ha a művelet nem sikerül, **hibaablak** mondja meg az
-okot.
+If saving fails because of a disk problem (for example the file or
+folder is read-only, or the disk is full), the error dialog's title is
+**Error**, as in the original Picasa. Below the message you see the
+file name and an `error(...)` number. This number is the original
+Picasa's own error code, not the system's: 11 when you are not allowed
+to write the file, 10 when the file or folder cannot be found, and
+usually 2 in every other case, including a full disk. The name
+collision and unsupported format dialogs also use the **Error** title.
 
-Ha a mentés **lemezhiba** miatt nem sikerül (például írásvédett a fájl
-vagy a mappa, vagy megtelt a lemez), a hibaablak címe **Hiba**, mint az
-eredeti Picasában. Az üzenet alatt a fájl neve és egy `hiba(…)`
-szám áll. Ez a szám az eredeti Picasa saját hibakódja, nem a
-rendszeré: 11, ha nincs jogod írni a fájlt, 10, ha a fájl vagy a mappa
-nem található, minden más esetben (a megtelt lemezt is beleértve)
-többnyire 2. A **Hiba** címet kapja a névütközés és a nem menthető
-formátum hibaablaka is.
+If the finished picture cannot be put in place of the original (for
+example because the file is read-only), your photo stays unchanged.
+For a JPEG photo the finished, edited version is not lost: you find it
+next to the photo with a name ending in `.jpg.jpg` (for example
+`holiday.jpg.jpg`), as in the original Picasa. If a file with that name
+already exists, it is not overwritten. No backup copy is made in this
+case, because the original file did not change.
 
-Ha a kész képet nem sikerül az eredeti helyére tenni (például mert a
-fájl írásvédett), a képed változatlan marad. JPEG-képnél a már
-elkészült, szerkesztett változat ilyenkor nem vész el: a kép mellett
-`.jpg.jpg` végű néven megtalálod (például `nyaralas.jpg.jpg`), ahogy az
-eredeti Picasában is. Ha ilyen nevű fájl már van, a program nem írja
-felül. Biztonsági másolat ilyenkor nem készül, mert az eredeti fájl nem
-változott.
+If saving stops with an error at any other point (for example the disk
+fills up during the save, or the list of edits cannot be written), the
+program returns to the state before the save: the photo and its edits
+stay unchanged, and this save leaves no preserved original or copy in
+the hidden `.picasaoriginals` folder. Your edits remain, and you can
+try saving again later.
 
-Ha a mentés bármely más ponton hibával áll le (például megtelik közben a
-lemez, vagy a szerkesztéslistát nem sikerül kiírni), a program
-visszaáll a mentés előtti állapotra: a kép és a szerkesztései
-változatlanok, és ebből a mentésből nem marad megőrzött eredeti vagy
-másolat a rejtett `.picasaoriginals` mappában. A szerkesztéseid
-megmaradnak, a mentést később újra megpróbálhatod.
+## Undo Save
 
-## Mentés visszavonása
+After saving, choose **Undo Save** in the confirmation message to
+restore the file to its state before that save. Your edits remain in
+PicasaPy. This affects only the most recent save.
 
-A mentés után megjelenő üzenetben a **Mentés visszavonása** gombbal
-visszahozod a fájl mentés előtti állapotát — a szerkesztéseid közben
-megmaradnak. Az üzenet ezt így mondja: „Az utolsó mentés visszavonásához
-és a szerkesztések megtartásához kattintson a »Mentés visszavonása«
-gombra." Csak a legutóbbi mentésre hat.
+If the picture is open in the editor, after saving the editor's **Undo**
+button reads **Undo Save**. Clicking it does the same: the file gets back
+its state before the save, and your edits remain. Afterwards **Undo**
+undoes the edits that remain (for example a straightening); if the only
+change left is not an edit step (for example text on the picture), the
+button is disabled. **Redo** is disabled.
 
-Ha a kép a szerkesztőben van nyitva, a mentés után a szerkesztő
-**Visszavonás** gombjának felirata **Mentés visszavonása** lesz. Erre
-kattintva ugyanez történik: a fájl visszakapja a mentés előtti
-állapotát, a szerkesztések megmaradnak. Utána a **Visszavonás** gomb
-a megmaradt szerkesztéseket vonja vissza (például a kiegyenesítést); ha
-csak olyan változtatás maradt, ami nem szerkesztési lépés (például a
-képre írt szöveg), a gomb szürke. Az **Újra** gomb szürke.
+## Save As and Save a Copy
 
-## Mentés másként és Másolat mentése
+- **File** ▸ **Save As...** writes the edited photo with a different
+  name or in another location. JPEG and WebP are available.
+- **File** ▸ **Save a Copy** writes an edited copy beside the original
+  with a name chosen automatically. When several photos are selected,
+  only the highlighted (focused) photo is copied.
 
-- **Fájl ▸ Mentés másként…** — a szerkesztett képet más néven, más helyre
-  írja ki. JPEG és WebP formátumot kínál.
-- **Fájl ▸ Másolat mentése** — az eredeti mellé ír egy szerkesztett
-  másolatot, magától adott névvel. Ha több kép van kijelölve, csak a
-  kiemelt (fókuszban lévő) képről készül másolat.
+If the chosen name is already in use, PicasaPy reports that it cannot
+save another file with that name.
+If the copy cannot be written because of a disk error, it says: "Unable
+to save files due to a disk error. The disk may be full or read-only."
 
-Ha a választott név foglalt, a program szól: „A fájl mentése nem
-lehetséges. Már van ilyen nevű fájl." Ha a másolatot lemezhiba miatt nem
-lehet kiírni, ezt írja: „Lemezhiba miatt nem lehetséges a fájlok
-mentése. Lehet, hogy a lemez megtelt vagy írásvédett."
+Both commands are disabled for a video and when no photo is selected.
 
-Videónál, és amíg nincs kijelölt kép, mindkét menüpont szürke.
+## Restore
 
-## Visszaállítás
+Choose **File** ▸ **Restore** to replace a file with its original
+version from the save-time backup. This command is enabled only when
+such a backup exists. It is available immediately after saving; you do
+not need to change the selection.
 
-**Fájl ▸ Visszaállítás** a fájlt az eredeti változatára állítja vissza.
-Ez a mentéskor készült biztonsági másolatot használja, ezért csak akkor
-kapcsolható be, ha van ilyen másolat. Mentés után a
-tétel azonnal használható, nem kell hozzá a kijelölést megváltoztatni.
+PicasaPy asks for confirmation. For one photo it asks whether to
+restore the original, with an extra **Undo Save** button that only
+undoes the last save and keeps your edits (see above). For several photos
+it asks "Revert to original version of these files?" and there is no
+**Undo Save** button. Cancel has focus when the dialog opens, so an
+accidental `Enter` does not restore anything.
 
-A program rákérdez. Egyetlen képnél a kérdés: „Visszatér a fájl eredeti
-változatához?", a gombok **Visszaállítás**, **Mentés visszavonása** és
-**Mégse**. A **Mentés visszavonása** itt is csak az utolsó mentést vonja
-vissza, a szerkesztéseket megtartva (lásd fent). Több képnél a kérdés:
-„Visszatér a fájlok eredeti változatához?", és csak a **Visszaállítás**
-és a **Mégse** gomb van. Megnyitáskor a **Mégse** kapja a fókuszt, így
-egy véletlen **Enter** nem állít vissza semmit.
+If another program has changed a file since it was saved, PicasaPy warns
+once more, because reverting also discards that change: "This file has
+been changed outside of PicasaPy. Reverting will lose those changes."
+(for several files "These files have changed..."), followed by "Do you
+want to revert?". The buttons are **Revert Anyway** and **Cancel**;
+**Cancel** has focus.
 
-Ha egy fájlt a mentés óta **egy másik program módosított**, a program
-még egyszer figyelmeztet, mert a visszaállítás ezt a változást is
-eldobja: „Ez a fájl a PicasaPy programon kívül módosult. Ha a
-visszaállítást választja, a módosítások elvesznek." (több fájlnál
-„Ezek a fájlok…"), alatta „Vissza szeretne térni?". A gombok
-**Visszaállítás ennek ellenére** és **Mégse**; a fókusz a **Mégse**
-gombon áll.
+Reverting also clears the photo's rotation, mirroring, and text, so it
+really appears in its original state.
 
-A visszaállított kép elforgatása, tükrözése és a képre írt szövege is
-törlődik, tehát a kép tényleg az eredeti állapotában jelenik meg.
+A floating progress indicator appears while files are restored. If the
+disk is full or read-only, PicasaPy reports that it could not restore
+all files. After a successful restore, the grid simply shows the
+original photo.
 
-Visszaállítás közben ugyanaz a lebegő folyamatjelző látszik, mint
-mentéskor (ott „Fájl mentése: …%" áll), itt **Fájlok visszaállítása**
-felirattal. Ha a lemez hibát jelez
-(például megtelt vagy írásvédett), a program ezt írja: „Lemezhiba miatt
-nem lehetséges az összes fájl visszaállítása. Lehet, hogy a lemez megtelt
-vagy írásvédett." Sikeres visszaállítás után külön üzenet nem jön: a rács
-egyszerűen az eredeti képet mutatja.
+## Undo all Edits
 
-## Összes szerkesztés visszavonása
+Choose **Picture** ▸ **Undo all Edits** to clear the edit list without
+changing the file. The photo returns to its original appearance. Besides
+the edits, it also clears mirroring, text written on the photo, and the
+edit history; the rotation stays.
 
-**Kép ▸ Összes szerkesztés visszavonása** nem a fájlt, hanem a
-szerkesztések listáját törli. A fájl érintetlen marad; a kép egyszerűen
-újra úgy néz ki, mint eredetileg. A szerkesztések mellett a **tükrözést**,
-a képre írt **szöveget** és a szerkesztési előzményeket is törli; az
-**elforgatás** viszont megmarad.
+The command is available only if the first edited photo in the selection
+is not merely rotated. It is disabled when nothing is selected, when no
+selected photo is edited, or when the first edited photo is only rotated.
 
-A menüpont csak akkor választható, ha a kijelölésben az első szerkesztett
-kép nem csupán el van forgatva. Szürke, ha nincs kijelölt kép, ha egyik
-kijelölt kép sincs szerkesztve, vagy ha az első szerkesztett kép csak
-elforgatott.
+PicasaPy asks for confirmation in a **Confirm** dialog. Choose
+**Remove Edits** to continue or **No** to cancel. In the viewer, the
+prompt refers to the current photo. If a photo has a red-eye correction,
+PicasaPy warns that **Redo** cannot bring it back. The warning names the
+affected photo or photos.
 
-A program rákérdez egy **Jóváhagyás** című ablakban: „Ezzel a művelettel
-eltávolít minden módosítást, amelyet az ÖSSZES kijelölt képre
-alkalmazott. Folytatja?" (a nézőben, egyetlen képnél az aktuális képről
-szól a kérdés). A két gomb **Szerkesztések eltávolítása** és **Nem**.
-Külön figyelmeztet, ha a képen
-**vörösszem-javítás** van: azt az **Újra** paranccsal sem lehet
-visszahozni. A figyelmeztetés **megnevezi a képet** (több képnél
-mindegyiket, vesszővel).
-
-## Melyik mit csinál?
-
-| parancs | mire hat | elvész-e a szerkesztés |
+| Command | Affects | Are the edits lost? |
 |---|---|---|
-| Mentés | a fájlra a lemezen | nem, csak beleég |
-| Mentés visszavonása | az utolsó lemezre írásra | nem |
-| Visszaállítás | a fájlra a lemezen | igen |
-| Összes szerkesztés visszavonása | csak a szerkesztéslistára | igen (a fájl ép) |
+| Save | The file on disk | No, they are written into it |
+| Undo Save | The last write to disk | No |
+| Restore | The file on disk | Yes |
+| Undo all Edits | Only the edit list | Yes; the file is unchanged |
 
-## Ha nem sikerül a mentés
+## If saving fails
 
-- **„Fájlformázási hiba miatt a fájl nem menthető."** — a fájl formátumát
-  a program nem tudja kiírni.
-- **„A képet nem lehet kicserélni. Próbálja újra másik fájlnévvel."** — a
-  cél fájl épp foglalt vagy nem írható.
-- Ha a lemez megtelt vagy csak olvasható, a program erről is szól, és
-  megnevezi az érintett fájlt.
+- A file-format error means PicasaPy cannot write that format.
+- A replacement error means the destination file is busy or cannot be
+  written; try another name.
+- If the disk is full or read-only, PicasaPy reports the problem and
+  identifies the affected file.

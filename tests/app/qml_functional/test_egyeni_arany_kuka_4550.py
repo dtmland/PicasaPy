@@ -173,7 +173,7 @@ class TestMagyarFordítas:
         import picasapy.app
 
         ts = (Path(picasapy.app.__file__).parent / "i18n"
-              / "picasapy_hu.ts").read_text(encoding="utf-8")
+              / "picasapy_en.ts").read_text(encoding="utf-8")
         for forras, fordit in (
             ("Dimensions:", "Méretek:"),
             ("Example:", "Példa:"),

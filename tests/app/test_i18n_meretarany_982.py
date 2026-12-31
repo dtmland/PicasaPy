@@ -23,7 +23,7 @@ from pathlib import Path
 import picasapy.app
 
 _TS_FORRAS = (
-    Path(picasapy.app.__file__).parent / "i18n" / "picasapy_hu.ts"
+    Path(picasapy.app.__file__).parent / "i18n" / "picasapy_en.ts"
 ).read_text(encoding="utf-8")
 
 
@@ -38,9 +38,8 @@ def test_a_forditasokban_nincs_keparany():
 
 
 def test_a_hivatalos_alak_all_a_helyen():
-    """A Picasa saját magyarja SZÓ SZERINT — az „Add Custom Aspect
-    Ratio…" felirat mindkét kontextusban ugyanaz."""
+    """The English catalog retains the original source labels."""
     assert (
-        "<translation>Egyéni méretarány hozzáadása…</translation>" in _TS_FORRAS
+        "<translation>Add Custom Aspect Ratio…</translation>" in _TS_FORRAS
     )
-    assert "<translation>Egyéni méretarány hozzáadása</translation>" in _TS_FORRAS
+    assert "<translation>Add Custom Aspect Ratio</translation>" in _TS_FORRAS

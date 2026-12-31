@@ -1,521 +1,415 @@
-# A szerkesztő és a hat fül
+# The Editor and its six tabs
 
-## Nem-destruktív szerkesztés
+## Non-destructive editing
 
-A PicasaPy **soha nem írja felül a képfájlodat magától**. A szerkesztések
-utasításként kerülnek a mappa `.picasa.ini` fájljába, és a program
-minden megjelenítésnél újraszámolja őket. Az eredeti fájl érintetlen
-marad, amíg te magad nem mented ki (lásd [Mentés,
-visszaállítás](mentes.md)).
+PicasaPy never overwrites your picture file by itself. Edits are stored
+as instructions in the folder's `.picasa.ini` file and recalculated
+whenever the picture is displayed. The original file stays unchanged
+until you save an edited copy (see [Save and Revert](mentes.md)).
 
-## A szerkesztő megnyitása
+## Open the editor
 
-Nyisd meg a képet a nézőben; a bal oldali panel a szerkesztő. Hat fül van
-benne, balról jobbra:
+Open a picture in the viewer. The panel on the left is the editor; it
+has six tabs:
 
-| fül | mire való |
+| Tab | Purpose |
 |---|---|
-| **Gyakori javítások** | a leggyakoribb műveletek |
-| **Finomhangolás** | fény és szín csúszkákkal |
-| **Effektek** | az alap effektkészlet |
-| **Kreatív** | további effektek |
-| **Művészi** | hangulatos, erősebb effektek |
-| **Régi effektek** | a motorban meglévő, de az eredeti Picasa felületén gomb nélküli effektek, és a régi Picasa-változatokból örökölt szűrők |
+| **Common Fixes** | Frequently used edits |
+| **Fine Tuning** | Adjust light and color with sliders |
+| **Effects** | The standard set of effects |
+| **Creative** | Additional effects |
+| **Artistic** | Stronger effects for a particular look |
+| **Legacy Effects** | Effects available in the engine but without a button in the original Picasa interface, plus filters carried over from older Picasa versions |
 
-A 3-6. fül csempéin a **kék jelvény** az egykattintásos effekteket
-jelöli — lásd [Effektek](effektek.md).
+A blue badge on tiles in tabs 3-6 marks one-click effects. See
+[Effects](effektek.md) for the full list and details.
 
-Az effektek részletes listája: [Effektek](effektek.md).
+The detailed list is available in [Effects](effektek.md).
 
-## A bal panel elrejtése
+## Hide the left panel
 
-A néző bal oldali szerkesztőpanelje elrejthető, hogy a kép nagyobb helyet
-kapjon. A **Nézet ▸ Szerkesztési vezérlők megjelenítése** kapcsoló mutatja
-és rejti, és a panel szélén középen lévő kis **‹** / **›** nyíl ugyanezt
-teszi (buboréksúgója: *Szerkesztési vezérlők megjelenítése/elrejtése*). A
-kettő ugyanazt az állapotot kapcsolja, és a választás **megmarad** a
-következő indításig. Billentyűvel a **Ctrl+9** teszi ugyanezt, amíg a
-néző nyitva van. A menütétel csak a megnyitott nézőben használható;
-könyvtárnézetben szürke, és nincs előtte pipa.
+The viewer's editor panel can be hidden to make more room for the
+picture. **View** ▸ **Show Edit Controls** toggles it, as does the small
+left/right arrow at the center of the panel edge. The two controls share
+the same state, which is remembered until the next application start.
+Ctrl+9 toggles the panel while the viewer is open. The menu command is
+disabled in the library view and has no check mark there.
 
-## Szöveg megjelenítése és elrejtése a képen
+## Show or hide text on a picture
 
-Ha a képen van szöveg, a **Szöveg** csempe alján megjelenik a **Szöveg
-megjelenítése** jelölő (buboréksúgója: *Fotón lévő szöveg megjelenítése
-vagy elrejtése*). Kikapcsolva a szöveg nem látszik a képen, de nem vész
-el. Több képre egyszerre a **Kép ▸ Csoportos szerkesztés** almenüje adja
-ugyanezt — lásd [Csoportos szerkesztés](csoportos-szerkesztes.md).
+When a picture has text, the Text tile shows a **Show Text** checkbox.
+Turning it off hides the text without removing it. The **Picture** ▸
+**Batch Edit** submenu offers the same command for several pictures at
+once; see [Batch Edit](csoportos-szerkesztes.md).
 
-## A lassú effektek és az előnézet
+## Slow effects and the preview
 
-Az effektek előnézete a **háttérben** készül el, akkor is, amikor egy
-csúszkát húzol. A legtöbb effektnél ez észrevétlen, de van, amelyik sokat
-számol: ilyen az **Élesítés**, a **Filmszemcse**, a **Ragyogás**, az
-**Áttűnés**, a **Képregény**, az **Árnyékvetés**, a **HDR-szerű**, a
-**Holga-szerű**, a **Lomo-szerű**, a **Neon**, az **Orton-szerű**, a
-**Ceruzarajz** és a **Poszterizálás**. Ezeknél látszik igazán, mit jelent
-a háttérben számolás:
+Effect previews are calculated in the background, even while you drag
+a slider. For most effects you will not notice, but some require
+substantial processing, including Sharpen, Film Grain, Glow, Cross
+Process, Comic Book, Drop Shadow, HDR-ish, Holga-ish, Lomo-ish, Neon,
+Orton-ish, Pencil Sketch, and Posterize. With these, background
+calculation means:
 
-- **Az ablak közben használható marad**: a menük nyílnak, a csúszka
-  mozog, semmi nem fagy be.
-- A kép a számolás **végén** frissül. Addig az előző előnézet látszik —
-  ha nem történik semmi egy-két másodpercig, a program dolgozik, nem
-  akadt el.
-- Az alsó kék sávon **haladásjelzés** fut, amíg tart.
+- The window remains usable: menus open and sliders move while the
+  calculation runs.
+- The picture updates when processing finishes. Until then, the previous
+  preview remains visible; a short pause means PicasaPy is working, not
+  frozen.
+- A progress indicator appears in the blue bar at the bottom.
 
-Van, amelyik csak **teljes felbontáson** ad helyes eredményt — a
-szemcse, a képpontnagyítás és a fókusznagyítás mérete például a kép
-valódi méretéhez igazodik. Ezeket a program a kép eredeti méretén
-számolja ki, és csak utána kicsinyíti le a képernyőre, hogy az előnézet
-azt mutassa, ami a kimentett fájlba is kerül. Nagy képnél ez érezhetően
-lassabb.
+Some effects produce the right result only at full resolution. Grain,
+pixelation, and focus magnification, for example, depend on the
+picture's actual size. PicasaPy calculates them at the original
+resolution and then scales the preview down, so it matches the saved
+file. Large pictures can take longer.
 
-## Nyitott effektpanel mellett a bal panel letiltva
+## The left panel while an effect is open
 
-Ha egy **csúszkás effekt** panelje nyitva van (a csempe megnyomása után,
-az **Alkalmaz** és a **Mégse** gombbal), a bal panel többi része nem
-használható. Ha ilyenkor egy fülre kattintasz, a program **nem vált
-fület**: a panel tartalma elmosva, letiltva látszik, és az effekt
-előnézete megmarad. Ez az eredeti Picasa viselkedése. Az effektet az
-**Esc** elveti.
+When a slider-based effect is open with **Apply** and **Cancel** buttons,
+the rest of the left panel is temporarily unavailable. Clicking another
+tab does not switch it: the panel is dimmed and the effect preview stays
+open. This matches the original Picasa. Press Esc to discard the effect.
 
-## Az effektek sorrendje számít
+## Effect order matters
 
-A szerkesztések abban a sorrendben futnak le, **ahogy felrakod őket**.
-Ennek ott van jelentősége, ahol keretet (**Szegély**, **Múzeumi matt**,
-**Árnyékvetés**, **Polaroid**, **Kinemaszkóp**) vagy vágást teszel a
-képre: ami a keret **után** jön — mondjuk egy Szépia vagy egy Vignetta
-—, az a keretre is ráfut. Az eredeti Picasa is így dolgozik.
+Edits are applied in the order you add them. This matters when adding a
+frame or crop: later effects, such as Sepia or Vignette, also affect the
+frame. Picasa works the same way.
 
-A szerkesztő előnézete ugyanazt mutatja, mint ami mentéskor,
-exportáláskor és a bélyegképen készül. A Vámpírszem ecsettel festett
-területe a mentett képbe beég, az exportba és a bélyegképbe viszont még
-nem kerül át. Lásd a *Festés ecsettel* szakaszt.
+The editor preview matches the image used for saving, exporting, and
+thumbnails. Paint applied with the legacy eye-effect brush is included
+in a saved picture, but is not yet included in exports or thumbnails.
+See the brush-painting section below.
 
-## A jobb oldali fiók szerkesztés közben
+## The right-side panels while editing
 
-A **Címkék**, **Emberek**, **Helyek** és **Tulajdonságok** panel a
-szerkesztőben is megnyílik: a képtálca négy panelkapcsolójával, a
-**Nézet** menüből, vagy a **Ctrl+0** billentyűvel. Így a szerkesztésből
-kilépés nélkül tudsz címkézni, nevet adni egy arcnak vagy megnézni a
-kép adatait.
+The Tags, People, Places, and Properties panels remain available in the
+editor. Open them with the four panel controls in the photo tray, from
+the **View** menu, or with Ctrl+0. You can tag photos, name a face, or
+check picture information without leaving the editor.
 
-> Korábban a négy gomb közül három csak benyomódott, de nem hozott elő
-> semmit a nézőben — ez megjavult.
+## Common fixes
 
-## Gyakori javítások
+Hover over an editor button or effect tile to see a tooltip explaining
+it. Tooltips for effects such as Crop and Sepia use the original Picasa
+text. Apply, Cancel, Undo, and Redo also have tooltips.
 
-Ha az egeret a szerkesztő egy gombja vagy effektcsempéje fölé viszed,
-rövid súgóbuborék mondja meg, mire való — például a **Vágás**-nál „Vágja
-ezt a fotót más alakúra", a **Szépia**-nál „Átalakítja a fotót szépia
-tónusúvá". A buborékok szövege az eredeti Picasáé. Ugyanígy kap
-buborékot az **Alkalmaz**, a **Mégse**, a **Visszavonás** és az
-**Újra** gomb is.
+Nine common controls are available:
 
-Kilenc gomb:
+- **Crop** opens the separate crop tool. If the picture already has a crop, the button reads **Recrop**.
+- **Straighten** levels a tilted horizon with a slider.
+- **Red Eye** corrects red eyes.
+- **I'm Feeling Lucky** applies a general one-click correction.
+- **Auto Contrast** adjusts highlights and shadows automatically.
+- **Auto Color** neutralizes color automatically.
+- **Retouch** removes a spot with a brush.
+- **Text** adds text to the picture.
+- **Fill Light** brightens dark areas with a slider. This slider is independent of the slider of the same name on the **Fine Tuning** tab: each sets its own layer, and moving one does not move the other. The Undo button then reads "Undo Fill Light". If the picture already has Fill Light, the new adjustment is added next to it, and the two effects add up.
 
-- **Vágás**: külön eszköz, lásd lentebb. Ha a képen már van vágás, a
-  gomb felirata **Vágás megismétlése**.
-- **Kiegyenesítés** — a ferde horizont igazítása csúszkával.
-- **Vörösszem** — a vörös szemek javítása.
-- **Jó napom van** — egy kattintásos, általános javítás.
-- **Automatikus kontraszt** — a fények és árnyékok automatikus
-  kiegyenlítése.
-- **Automatikus szín** — a színek automatikus semlegesítése.
-- **Retusálás** — folt eltüntetése ecsettel.
-- **Szöveg** — felirat írása a képre.
-- **Derítőfény**: a sötét részek felderítése csúszkával. Ez a csúszka
-  független a **Finomhangolás** fül azonos nevű csúszkájától: a kettő
-  külön réteget állít, és az egyik mozgatása nem viszi magával a
-  másikat. A Visszavonás gomb ilyenkor „Visszavonás: Derítőfény" feliratot
-  mutat. Ha a képen már van Derítőfény, az újabb állítás mellé kerül, és a
-  kettő hatása összeadódik.
+### Where to find Apply and Cancel
 
-### Hol van az Alkalmaz és a Mégse
+Crop, Retouch, Text, and Red Eye have their own **Apply** and **Cancel**
+buttons in the left panel. Straighten is different: its slider and
+buttons float in a bar over the picture.
 
-A vágás, a retusálás, a szöveg és a vörösszem **Alkalmaz** és **Mégse**
-gombja a saját paneljében van, a bal oldalon.
+### Straighten
 
-Egy kivétel a **Kiegyenesítés**: ott a csúszka és a két gomb a **kép
-fölött lebegő sávban** áll.
+When Straighten opens, a grid appears over the picture to help align the
+horizon. The bar is at the bottom of the picture and remains horizontal
+even when the photo is rotated. **APPLY** is on the left and **CANCEL** on
+the right. The viewer switches to the fitted view and remains there
+after you close the tool.
 
-### Kiegyenesítés
+Dragging the slider changes only the preview. **APPLY** saves the
+straightening and adds it to the edit history only if the value changed.
+**CANCEL**, Esc, navigation, or closing the viewer restores the picture
+as it was when the tool opened. While Straighten is open, the left panel
+is disabled and its Undo/Redo row is hidden. After applying, Undo is
+available and identifies the edit.
 
-A **Kiegyenesítés** megnyitásakor a kép fölé **négyzethálót** rajzol a
-program, hogy a horizontot a vonalakhoz igazíthasd. A sáv a kép alján áll,
-és **forgatott képnél is vízszintes** marad. A sáv gombjai **ALKALMAZ**
-(balra) és **MÉGSE** (jobbra). A kép a megnyitáskor az illesztett nézetre
-áll, és bezárás után is ott marad.
+If you open Straighten again on a picture that is already straightened,
+the slider starts from the middle, at 0. Applying again does not replace
+the earlier straightening; it adds a new one after it, and each is a
+separate **Undo** step.
 
-- A csúszka húzása közben csak az előnézet változik. **A Kiegyenesítést
-  csak az ALKALMAZ menti el** (és csak akkor kerül be a szerkesztések és
-  a Visszavonás közé, ha az érték meg is változott).
-- A **MÉGSE**, és minden más kilépés — lapozás, az Esc, a néző bezárása —
-  a **megnyitáskori képet** adja vissza: a félkész állítás nem mentődik.
-- Amíg a Kiegyenesítés nyitva van, a **bal panel szürke**, és nem
-  kattintható; a panel alján a Visszavonás/Újra sor nem látszik.
-- Az **ALKALMAZ** után a **Visszavonás** gomb azonnal aktív, és megnevezi a
-  lépést.
-- Ha egy már kiegyenesített képen újra megnyitod, a csúszka **középről, 0
-  értékről** indul. Az újabb **ALKALMAZ** nem írja át a korábbi
-  kiegyenesítést, hanem mögé tesz egy újat, és mindegyik külön
-  **Visszavonás**-lépés.
+## Crop
 
-## Vágás
+Choose **Crop** to place a crop frame over the picture. Drag its corners
+or sides to resize it, or drag inside it to move it.
 
-A **Vágás** gomb átfedő vágókeretet nyit a képre. A keret sarkainál és
-oldalainál fogva méretezhető, belül húzva mozgatható.
+- The aspect-ratio list includes freehand, the current ratio, square
+  (CD cover), common print sizes, A4, and screen ratios such as 4:3,
+  16:10, 16:9, and 5:3. Choose the command for a custom ratio to enter
+  width and height and give it a name. A preview explains the ratio.
+  Enter fractional values with a comma or decimal point. Custom ratios
+  appear under their own heading. Select one and use the trash control
+  to delete it after confirmation; built-in ratios cannot be deleted.
+  The list also shows the crop's pixel dimensions and the picture's
+  current dimensions.
+- **Rotate** swaps the ratio's width and height.
+- Suggested crops appear as up to three small previews, composed around
+  detail, color, horizon, or faces. The previews have no titles or
+  captions; the image shows the proposed crop.
+- **Preview** shows the result. **Apply** saves the crop
+  non-destructively, **Cancel** discards it, and **Reset** removes a
+  crop that was already applied.
 
-- **Képarány**: kézi vágás, a kép jelenlegi aránya, négyzet
-  (CD-borító), a papírképek méretei centiméterben (5×8, 9×13, 10×15,
-  13×18, 20×25), **A4** teljes oldal, valamint a képernyő-arányok:
-  **4:3** (szabvány képernyő), **16:10** (széles monitor), **16:9**
-  (HDTV) és **5:3** (széles digitális képkeret). Az **Egyéni méretarány
-  hozzáadása…** paranccsal saját arányt vehetsz fel: az ablakban a
-  **Méretek:** sorba a szélességet és a magasságot, a **Név:** sorba a
-  nevét írod; alatta egy **Példa:** sor mutatja, mire gondol a program
-  (4x6, kisméretű nyomat). Tört értéket tizedesvesszővel (`1,5`) és
-  tizedesponttal (`1.5`) is beírhatsz. A saját arányok a listában az **Egyéni
-  méretarányok** cím alatt állnak. Törölni a lista melletti kis
-  **kukával** tudod: válaszd ki a saját arányt, kattints a kukára, és
-  hagyd jóvá a kérdést („Törli ezt az egyéni méretarányt?"). Beépített
-  aránynál a kuka szürke.
-  A lista első két sora a
-  pixelméretet is kiírja: a **Kézi** sor a kijelölt keret méretét (például
-  „Kézi: 1200x800"), a **Jelenlegi méretarány** sor a teljes kép méretét.
-  A kézi sor értéke követi a keretet, amíg húzod.
-- **Forgatás** gomb — a képarány oldalainak cseréje.
-- **Javasolt vágások** - a program legfeljebb három kivágást kínál kis
-  előnézeti képként: a részletre, a színre, a horizontra, illetve az
-  arcokra komponálva vagy az arcokra szűkítve. Az eredetihez hasonlóan
-  az előnézetek fölött nincs cím, alattuk nincs felirat: a kép maga
-  mutatja, mit vágna ki.
-- **Előnézet** — megnézed, milyen lesz.
-- **Alkalmaz** véglegesíti (nem-destruktívan), **Mégse** elveti,
-  **Alaphelyzet** eldobja a már alkalmazott vágást.
+**Rotate**, **Preview**, and **Apply** are disabled until you drag a crop
+frame on the picture.
 
-A **Forgatás**, az **Előnézet** és az **Alkalmaz** gomb szürke, amíg nem
-húztál vágókeretet a képre.
+### Recrop
 
-### Újravágás
+If the last edit on a picture was a crop and you crop again, **Apply**
+replaces that crop instead of adding another one. A single **Undo**
+therefore removes both crops, and **Redo** brings back the second one. If
+you made other edits after the crop, the new crop is added after them as
+a separate step.
 
-Ha egy kép utolsó szerkesztése vágás volt, és újra vágsz, az **Alkalmaz**
-a meglévő vágást írja át, nem tesz mellé egy újabbat. Két egymás utáni
-vágást így egyetlen **Visszavonás** vesz vissza, az **Újra** pedig a
-második vágást hozza vissza. Ha a vágás után más szerkesztést is
-végeztél, az új vágás a többi után, külön lépésként kerül a képre.
+### Constrain the crop ratio while dragging
 
-### Arány kényszerítése húzás közben
+Hold a key while drawing a new frame to constrain its ratio:
 
-Miközben **új keretet húzol**, a lenyomva tartott billentyű megköti a
-keret oldalarányát:
-
-| billentyű | milyen arányt ad |
+| Key | Ratio |
 |---|---|
-| Shift | a fénykép saját aránya |
-| Ctrl | ennél egyharmaddal szélesebb |
-| Alt | ennél felével szélesebb |
+| Shift | The picture's own ratio |
+| Ctrl | One third wider |
+| Alt | One half wider |
 
-Amit érdemes tudni:
+Shift does not make a square unless the picture is square; the original
+Picasa behaves the same way. If you hold more than one key, Alt takes
+precedence over Ctrl, and Ctrl over Shift. The constraint is temporary
+and ends as soon as you release the key. While drawing, it overrides the
+ratio selected in the list; resizing a completed frame uses the list
+setting again. The same keys constrain red-eye and face-addition frames.
 
-- A **Shift nem négyzetet ad**, hanem a kép saját arányát — négyzetet
-  csak négyzetes fényképen. Ezt az eredeti Picasa is így csinálta.
-- Ha többet tartasz lenyomva, az **Alt üt mindent**, a **Ctrl** pedig a
-  Shiftet.
-- A kényszer **pillanatnyi**: amint felengeded a billentyűt, a keret
-  húzás közben is azonnal szabaddá válik. Nem marad bekapcsolva.
-- A vágónál a lenyomott billentyű a **Képarány** listából választott
-  arányt is felülírja, amíg húzol. A kész keret utólagos méretezésekor
-  viszont már nincs hatása — ott a listából választott arány szabályoz.
+## Red Eye
 
-Ugyanez a három billentyű működik a **vörösszem** és az **arc-hozzáadás**
-keretének húzásakor is.
+The panel's title is **Redeye Repair**.
 
-## Vörösszem
+Choose **Auto** to find red eyes automatically. If PicasaPy finds any, the
+panel says so, and it draws a square around each corrected eye, including
+automatically corrected ones. Click inside a square to undo only that
+correction. **Reset** undoes all automatic fixes.
 
-A panel címe **Vörösszem kijavítása**.
+Automatic correction is limited to eyes in detected faces; it does not
+change unrelated red objects such as a lamp or clothing. If face
+detection is unavailable, PicasaPy searches the whole picture as
+before. If the detector gives an implausible eye position, that face is
+skipped while the other corrections continue.
 
-Az **Automatikus** gomb magától megkeresi a vörös szemeket. Ha talált,
-ezt a panelen jelzi, és **minden kijavított szem köré négyzetet rajzol**,
-ugyanúgy, mint a kézzel jelölt szemek köré. Az automatikusan javított
-szemeket így egyenként is visszavonhatod: kattints a négyzetükbe (lásd
-lentebb). Az **Alaphelyzet** az automatikus javítást is visszaveszi.
+If Straighten has rotated the picture, clicking Red Eye first opens an
+**Info** window warning that red-eye frames may be inaccurate. Undo
+Straighten first, correct the eyes, and straighten again if needed. The
+panel opens only after you click **OK**; if you close the window with Esc,
+the panel does not open.
 
-Az automatikus javítás a **felismert arcok szemére** korlátozódik: az arcon
-kívüli vörös részeket — például egy piros lámpát vagy ruhát — nem bántja.
-Ha az arcfelismerő nem érhető el, a program a korábbi módon, a teljes
-képen keres. Ha az arcfelismerő egy arcnál értelmetlen szemhelyet ad,
-a program azt kihagyja, és a javítás a többi szemmel lefut.
+You can also drag a frame around an eye. Shift, Ctrl, and Alt constrain
+its ratio as described above. The panel counts the marked areas. Undo
+removes the last one; Reset removes them all. Click inside a frame to
+remove just that mark. The pointer changes over a removable frame. If
+frames overlap, the most recently added one is on top. These operations
+work before applying the correction; afterward, the correction is part
+of the picture and the frames are gone. A control hides the square
+outlines to show the result clearly.
 
-Ha a képet a **Kiegyenesítés** elforgatta, a Vörösszem gombra kattintva
-előbb egy **Információ** ablak figyelmeztet: a forgatott képen a szem köré
-húzott keretek pontatlanok lehetnek. Ilyenkor vond vissza a
-Kiegyenesítést, javítsd a vörös szemeket, és szükség esetén egyenesítsd
-ki újra a képet. A panel csak az **OK** gomb után nyílik meg; ha az
-ablakot Esc-kel zárod be, a panel nem nyílik meg.
+## Retouch
 
-Kézzel is jelölhetsz: húzz keretet a szem köré. Húzás közben a
-**Shift**, a **Ctrl** és az **Alt** itt is megköti a keret arányát — ahogy
-a vágásnál, a fentebbi „Arány kényszerítése húzás közben" szakasz szerint.
-A panel számolja, hány területet jelöltél ki. A **Visszavonás** az utolsó
-jelölést veszi vissza, az **Alaphelyzet** mindet.
+The panel title is **Retouch blemishes**.
 
-Egyetlen keretet is kivehetsz: **kattints bele** — a panel is ezt írja
-(„Megjegyzés: a keretbe kattintva visszavonhatja a változást"). Az egér
-mutatója megváltozik a keret fölött, ebből látod, hogy odatalálsz. Ha két
-keret átfedi egymást, a később felvett esik ki: azt látod felül.
+Use the **Brush Size** slider to set the spot size. When the panel opens,
+the slider handle is in the middle. The slider grows the brush evenly, and
+the brush size does not depend on the picture's resolution. When you zoom
+in, the circle grows with the zoom, and when you zoom out it shrinks, but
+it always covers the same part of the picture. Click the area to
+repair, move the pointer to preview the replacement, then click again
+to apply it. A circle shows the brush size; after the first click, the
+target and source circles remain visible until the repair finishes.
+When zoomed in, hold Ctrl and drag to pan.
 
-Ez az **Alkalmazás** előtt működik. Utána a javítás már a képpontokban
-van, és a keretek nem jönnek vissza.
+Retouching matches the source texture, such as skin or grass, while
+adjusting its brightness and color to the target area. This helps it
+blend in even when the source was lighter or darker. **Undo Patch** and
+**Redo Patch** move through individual repairs; **Reset** removes them
+all.
 
-Van egy kapcsoló, amivel a négyzetes körvonalak nélkül nézheted meg az
-eredményt.
+If you have marked the area to repair but not yet chosen the source,
+**Cancel** (or a click on an empty part of the panel) discards only
+that unfinished patch, and Retouch stays open. The next **Cancel**
+closes the tool.
 
-## Retusálás
+If you remove an applied retouch with the editor's **Undo** button, the
+program first asks in a **Confirm** window: "Retouch fixes cannot be
+recovered with redo. Are you sure you want to undo?" The two buttons are
+**Undo** and **No**; **No** has the focus. If you choose to undo, the
+**Redo** button is disabled afterwards: the retouch cannot be brought
+back.
 
-A panel címe **Szennyeződések retusálása**.
+## Text
 
-Az **Ecset mérete** csúszkával állítod a folt méretét. Megnyitáskor a
-csúszka fogantyúja középen áll. A csúszka egyenletesen növeli az ecsetet,
-és az ecset mérete nem függ a kép felbontásától. Nagyított képen a kör
-a nagyítással együtt nő, kicsinyített képen kisebb, de mindig ugyanakkora
-részt fed le a képből. Kattintással
-jelölöd ki a javítandó területet; utána az egeret mozgatva előnézetben
-látod, mivel pótolná a program, és egy újabb kattintás véglegesíti.
-Az egérmutató helyén az ecset méretű **kör** látszik (a rendszermutató
-ilyenkor nem jelenik meg); az első kattintás után a **cél** körét, a
-másodiknál a **forrásét** is látod a képen, amíg a javítás el nem készül.
-Nagyított képen a **Ctrl** lenyomva tartásával húzva pásztázhatsz.
+You type text directly onto the picture; the panel has no text field.
+Until you click, the middle of the picture shows the hint "Type anywhere
+to add text". Click where the text should go: a text cursor appears at
+that point. What you type appears on the picture inside a rounded frame.
+The text starts below the point you clicked: for left-aligned text its
+top-left corner is at the point, for centered text the middle of the
+line, and for right-aligned text its right edge. A picture can
+have several text boxes: after applying one, click elsewhere to add
+another. Click an existing box to select it, then edit or move it or
+change its settings. **Apply** updates the selected box.
 
-A retusálás nem egyszerűen átmásolja a forrás részletét a foltra: a
-mintázatát (például a bőr vagy a fű szerkezetét) átveszi, a világosságát
-és a színét viszont a folt **környezetéhez igazítja**. Így a javított hely
-akkor sem üt el a környékétől, ha a forrást egy világosabb vagy
-sötétebb részről vetted.
-**Folt visszavonása** és **Folt újra** léptet a foltok között, az
-**Alaphelyzet** mindet törli.
+A translucent rotation dial with tick marks appears around the selected
+text, as in the original Picasa. Drag the handle on the dial around to
+rotate the text. While you rotate, the angle gently snaps to multiples
+of 45 and 15 degrees, so it is easy to set the text exactly horizontal,
+vertical, or diagonal.
 
-Ha már kijelölted a javítandó területet, de a forrást még nem, a
-**Mégse** (vagy egy kattintás a panel üres részén) csak ezt a
-félbehagyott foltot dobja el, a Retusálás nyitva marad. A következő
-**Mégse** zárja be az eszközt.
+You can set the font and size, bold, italic, or underline; align text
+left, center, or right; choose text and outline colors and outline
+thickness; adjust transparency; or show only the outline without a fill.
+The size list contains Picasa's sixteen sizes, from 8 to 96, with 12 as
+the default. Text size is relative to the picture height, not the
+screen, so it keeps the same proportions on larger pictures. Resizing a
+box selects the nearest size in the list. Set outline thickness
+continuously; zero removes the outline.
 
-Ha az alkalmazott retusálást a szerkesztő **Visszavonás** gombjával
-veszed le, a program előbb rákérdez egy **Jóváhagyás** ablakban: „A
-retusálási javítások nem állíthatók helyre ismételt alkalmazással.
-Biztosan visszavonja a műveletet?" A két gomb **Visszavonás** és
-**Nem**; a kijelölés a **Nem**-en áll. Ha a visszavonást választod, az
-**Újra** gomb utána szürke: a retusálás nem hozható vissza.
+**Copy Caption** inserts the picture's existing caption as text.
+**Clear All** removes all text on the picture (its tooltip reads "Remove
+all existing text"). Until you apply, the removal exists only inside the
+tool: **Cancel** brings the text back, and **Apply** makes the removal
+final.
 
-## Szöveg
+Text settings, including font, size, bold, outline thickness, and
+colors, are stored in `.picasa.ini`. The caption therefore looks the
+same next time and in Windows Picasa.
 
-A szöveget **közvetlenül a képre** gépeled, a panelben nincs szövegmező.
-Amíg nem kattintottál, a kép közepén ez a felirat áll: „Szöveg
-elhelyezéséhez kezdjen el gépelni". Kattints a képre oda, ahova a szöveget
-szeretnéd: a kattintás helyén megjelenik a szövegkurzor. Amit begépelsz,
-az a képen látszik, lekerekített keretben. A szöveg a kattintott pont
-alatt kezdődik: balra igazított szövegnél a bal felső sarka áll a
-ponton, középre igazítottnál a sor közepe, jobbra igazítottnál a jobb
-széle. Egy képre
-**több szövegdoboz** is felvehető: az **Alkalmaz** után kattints egy másik
-helyre, és írd be a következőt. Egy meglévő szövegre kattintva kijelölöd
-(kék keret jelzi), és átírhatod, áthelyezheted vagy a beállításait
-módosíthatod; az **Alkalmaz** a kijelölt dobozt frissíti.
+### Copy text to other pictures
 
-A kijelölt szöveg körül egy áttetsző **forgatókorong** jelenik meg,
-körben osztásokkal, mint az eredeti Picasában. A korongon lévő
-fogantyút körbehúzva a szöveget elforgatod. Forgatás közben a szög
-enyhén rátapad a 45 és a 15 fok többszöröseire, így könnyű pontosan
-vízszintesre, függőlegesre vagy átlósra állítani. Beállítható:
+Use **Edit** ▸ **Copy Text** on a selected picture that has text added
+with the Text tool. Select the destination pictures and choose **Edit**
+▸ **Paste Text**. The text is applied to every selected picture,
+replacing matching text there. Text is not added to videos. Paste Text
+is available after copying text, or when the first selected picture
+already has text that can be copied to the others.
 
-- **Betűtípus** és **betűméret**, valamint **félkövér**, **dőlt** és
-  **aláhúzott** stílus. A betűtípus listája a gépre telepített
-  betűcsaládokat sorolja, és a választott család a képen is úgy látszik,
-  ahogy kiválasztottad,
-- **igazítás** balra, középre, jobbra — a három gombon külön jel mutatja,
-  melyik melyik,
-- **Szöveg színe** és **Körvonal színe**, **Körvonal vastagsága**,
-- **Átlátszóság**,
-- kapcsoló, amivel csak a körvonal látszik, kitöltés nélkül.
+## Color picker and recent colors
 
-A **betűméret** az eredeti Picasa tizenhat méretéből választható:
-8, 10, 12, 14, 16, 18, 20, 22, 26, 30, 36, 48, 60, 72, 84, 96 —
-alapértelmezésben 12. A méret a **kép magasságához** igazodik, nem a
-képernyőhöz: ugyanaz a felirat egy nagyobb képen is ugyanolyan arányú
-marad. Ha a feliratot a fogantyújával méretezed át, a választó a
-legközelebbi listaértéket mutatja.
+Effect color pickers, such as the one for Neon, show five recent colors
+below the palette, with the newest first. They remain available until
+the next application start. The Text tool has the same recent colors
+for text and outline color, shown in smaller swatches beside its
+palette.
 
-A **Körvonal vastagsága** csúszka a legvékonyabb és a legvastagabb
-körvonal között folyamatosan állítható; nullára húzva nincs körvonal.
+Choose **Pick Color** to open the larger color picker, arranged like
+Picasa's. It shows five recent colors, then thirty preset swatches, and
+a large field for selecting hue and brightness. Empty recent-color
+slots are dim and unavailable. Click or drag in the field to choose a
+color; it takes effect immediately and is added to the recent list.
 
-A **Felirat átvétele** gomb a kép meglévő képfeliratát írja be szövegnek.
-Az **Az összes törlése** gomb letörli a képre írt szövegeket (a
-buboréksúgója: „Minden meglévő szöveg törlése"). A törlés addig csak az
-eszközön belül él: a **Mégse** visszahozza a szövegeket, az **Alkalmaz**
-véglegesíti a törlést.
+You can also sample a color from the picture with the eyedropper. The
+pointer becomes a crosshair; click a pixel to use its color. It is
+added to recent colors, and the eyedropper turns off after one click.
 
-A beállítások a `.picasa.ini`-be kerülnek — a **betűtípus**, a
-**betűméret**, a **félkövér** állás, a **körvonal vastagsága** és a
-színek is —, tehát a felirat legközelebb is úgy néz ki, ahogy
-beállítottad, és a windowsos Picasa is így látja.
+## Brush painting: where the legacy eye effect applies
 
-### A képre írt szöveg átvitele más képekre
+Only the legacy eye effect can be painted. Boost, Pixelate, Soften, and
+Tint apply to the whole picture in the editor, thumbnails, and exports.
+The legacy effect has no tile of its own. Its brush controls appear only
+for a picture that already has this effect in its settings, such as a
+picture edited in Picasa:
 
-A **Szöveg** eszközzel írt szöveget egy mozdulattal más képekre is
-átteheted, ugyanazzal a betűvel, színnel és helyen:
+- The brush-size slider changes the pointer circle.
+- Paint over the picture to mark where the effect should apply.
+- Check Eraser to remove painted areas; its size control is then shown.
 
-1. Jelöld ki a könyvtárban azt a képet, amelyre már írtál szöveget, és
-   válaszd a **Szerkesztés ▸ Szöveg másolása** parancsot.
-2. Jelöld ki a célképeket, és válaszd a **Szerkesztés ▸ Szöveg
-   beillesztése** parancsot.
+Painted areas exist only for the editor session. They are discarded
+when you switch pictures and are not yet saved in the effect data.
+Original Picasa stores those brush strokes; PicasaPy does not support
+that storage yet.
 
-A beillesztés a kijelölt képek **mindegyikére** ráteszi a szöveget; ha
-valamelyiken már volt ilyen szöveg, azt lecseréli. Videóra nem kerül
-szöveg. A **Szöveg másolása** csak akkor használható, ha a kijelölés
-első képén van a **Szöveg** eszközzel írt szöveg. A **Szöveg
-beillesztése** akkor használható, ha már másoltál szöveget, vagy ha a
-kijelölés első képén van ilyen szöveg: ilyenkor másolás nélkül is azt
-viszi át a kijelölés többi képére.
+When saving from the editor with **File** ▸ **Save**, Save a Copy, or
+**Save As...**, the output includes the painted effect, including on
+rotated or mirrored pictures. The other listed effects cannot be
+painted and continue to affect the whole image. The current painted
+legacy effect is baked into the saved picture, but its brush strokes
+are not retained in the effect data.
 
-> Korábban a program minden feliratot félkövérként mentett, a körvonal
-> vastagsága pedig mindig elveszett. Mindkettő megjavult; a régebben
-> mentett feliratokat érdemes egyszer ellenőrizni.
+## Fine Tuning
 
-## Színválasztó és a legutóbbi színek
+Sliders adjust Fill Light, Highlights, Shadows, and Color Temperature.
+Two one-click corrections adjust exposure and color. Neutral Color
+Picker lets you sample a neutral gray point in the picture so PicasaPy
+can correct the colors around it.
 
-Az effektek színválasztóján — például a **Neon** színénél — a színek
-rácsa alatt **öt „legutóbbi szín"** rekesz áll: a legutóbb választott öt
-színt őrzi, a legfrissebb elöl. A rekeszek **megmaradnak** a következő
-indításig is, és a színekre rákattintva újra használhatod őket.
+The eyedropper samples only on this tab: on other tabs, clicking the
+picture does not change the colors. When you switch to the **Fine Tuning**
+tab, or move to another picture, the eyedropper is off; turn it on again
+if you want to use it. The eyedropper reads the color from the picture as
+it was before the settings on this tab, and it does not look at a
+single pixel but averages a small area around the point you click. The
+neutralized colors match the original Picasa.
 
-A **Szöveg** eszköz **Szöveg színe** és **Körvonal színe** választóján is
-ott vannak a legutóbbi színek: a keskeny panel miatt kisebb rekeszekben, a
-paletta mellett.
+The sliders always start from their default position: when you open
+the tab, after switching tabs or pictures, and after **Undo** or
+**Redo**. Earlier adjustments stay on the picture. One visit to the tab
+is a single new edit, and a single **Undo** removes it. If you change
+nothing on the tab (or drag everything back to zero), no undo step is
+left behind.
 
-A rögzített palettán túl **bármilyen színt** választhatsz: a választó
-színkerék-gombja (buboréksúgója: **Színválasztás**) egy nagyobb
-színválasztót nyit, az eredeti Picasáéval azonos elrendezésben. Ebben
-felül az öt legutóbbi szín rekesze áll; amíg egy rekesz még üres, egy
-halvány alapszín tölti ki, és nem kattintható. Alatta egy sorban harminc
-kész színminta, legalul pedig egy nagy színmező, amelyben az összes
-árnyalat és világosság megtalálható. A színmezőben kattintva vagy az
-egeret nyomva húzva választasz. Amire kattintasz, az azonnal
-érvényesül a képen, és bekerül a legutóbbi színek közé.
+The **Fill Light** slider here is independent of the Fill Light slider on
+the Common fixes tab.
 
-A színt **magáról a képről** is kiveheted: a színmező melletti kis
-**pipettagombra** kattints (buboréksúgója: **Színválasztás**), majd a
-képre. A mutató ilyenkor célkereszt. A kattintott képpont színe lesz az
-effekt színe, és ez is bekerül a legutóbbi színek közé. A pipetta egy
-kattintás után magától kikapcsol.
+## Histogram
 
-## Festés ecsettel: hol hasson a Vámpírszem
+The histogram below the editor shows the distribution of light in the
+picture. Nearby, the photo information includes camera name, focal
+length and its 35 mm equivalent, shutter speed, aperture, and ISO. If
+the file has no EXIF information, PicasaPy reports that. Flash
+information is in the Properties panel, as it was in Picasa.
 
-Csak a **Vámpírszem** festhető; a **Felpörgetés**, a **Képpontnagyítás**,
-a **Lágyítás** és az **Árnyalás** ecset nélkül, az egész képre hatnak a
-szerkesztőben, a bélyegképen és exportáláskor is. A Vámpírszemnek nincs
-saját effektcsempéje. Az ecset vezérlője csak olyan képnél jelenik meg,
-amelynek beállításai között már szerepel a Vámpírszem — például egy
-Picasában szerkesztett képnél:
+## Effect Slice
 
-- az **Ecsetméret** csúszkával a mutató kör méretét állítod;
-- a képen húzva felfested, hol érvényesüljön a hatás;
-- a **Radír** bejelölésével ugyanazzal a mozdulattal veszed vissza a
-  befestett részt (a felirat ilyenkor **Radír mérete**).
+This is a PicasaPy feature; the original Picasa has no Effect Slice. The small
+box above the histogram shows, on a slowly rotating 3D surface, what the
+effect you are editing, or the photo's complete edit chain, does to the
+picture.
 
-A festett terület a szerkesztő **munkamenetében** él: másik képre
-váltva eldobódik, és a PicasaPy egyelőre nem őrzi meg a vonásokat az effekt
-adatai között. Az eredeti Picasa a Vámpírszem vonásait eltárolja; ennek
-PicasaPy-beli támogatása még nincs kész.
+In **View** ▸ **Effect Slice**, **Always** shows it for every photo, **While
+Editing** shows it on every tab of the editing panel (Basic Fixes, Fine
+Tuning and the effect grid tabs; the default), and **Never** hides it. With no effect being edited
+the box shows the photo's whole chain; with an empty chain it shows the
+straight diagonal and the "No applied effect" note.
 
-Ha a szerkesztőből **mented** a képet (**Fájl ▸ Mentés**, **Másolat
-mentése**, **Mentés másként…**), a mentett fájlban a hatás pontosan ott
-lesz, ahová festetted — elforgatott és tükrözött képen is.
+There are five view types:
 
-> **Amit a festés ma még nem visz magával.** A Felpörgetés, a
-> Képpontnagyítás, a Lágyítás és az Árnyalás nem festhetők; a szerkesztőben,
-> a bélyegképen és exportáláskor is a teljes képre hatnak. A Vámpírszem
-> ecsetvonásai még nem maradnak meg az effekt adatai között; mentéskor az
-> aktuális festett hatás beég a képbe.
+- Tone surface: input brightness horizontally, output brightness
+  vertically, and the full range of the slider in depth. The orange line is
+  the slider's current position. If the chain also shifts color, separate
+  red, green and blue lines replace it.
+- Color cube: the grid of the RGB color space. Each point lands where the
+  effect takes that color and takes on the new color; the dashed cube is the
+  original color space.
+- Image plane map: a top view of the image; height shows where and how
+  strongly the effect changes it.
+- Point response: what the effect does to one bright pixel: a blur
+  spreads it into a mound, sharpening may add a dark ring.
+- Grain terrain: the effect's deviation on an even gray field.
 
-## Finomhangolás
+For effects with several sliders (such as the four Fine Tuning sliders) the
+depth axis always follows the slider you moved last; its name appears in the
+bottom row of the box. In a mixed chain, the small header button cycles
+through the view types the chain contains. Local tone mapping effects (such
+as HDR-ish and Orton-ish) and automatic effects are
+measured on a reduced copy of the photo, so their slices are approximations.
+Where a surface makes no sense (crop, border, straighten) the box says so.
 
-Csúszkák: **Derítőfény**, **Kiemelések**, **Árnyékok**,
-**Színhőmérséklet**. Emellett két egykattintásos javítás (megvilágítás és
-szín), valamint az **Alapszínválasztás**: egy pipettával kijelölsz a
-képen egy semleges szürke pontot, és a program ahhoz igazítja a színeket.
+Click the box to pause the rotation and click again to resume; drag
+horizontally with the button held down to rotate by hand. The **3D** button
+also pauses or resumes the rotation, and the program remembers its state.
 
-A pipetta csak ezen a fülön vesz mintát: más fülön a képre kattintás nem
-állítja a színeket. Amikor a **Finomhangolás** fülre lépsz, vagy másik
-képre váltasz, a pipetta kikapcsolt állapotban van; ha használni akarod,
-kapcsold be újra. A pipetta a kép színét a fülön tett állítások
-**előtti** állapotból olvassa, és nem egyetlen képpontot néz, hanem a
-kattintott pont körüli kis terület átlagát. A semlegesítés színei
-ugyanazok, mint az eredeti Picasában.
+## Undo
 
-A csúszkák minden alkalommal **alaphelyzetből** indulnak: a fül
-megnyitásakor, fülváltás és képváltás után, és **Visszavonás** vagy
-**Újra** után is. A korábbi állítások közben a képen maradnak. Egy
-látogatás a fülön egyetlen új szerkesztési lépés, és egyetlen
-**Visszavonás** veszi le. Ha a fülön semmit nem változtattál (vagy
-mindent visszahúztál nullára), nem marad utána visszavonási lépés.
-
-Az itteni **Derítőfény** csúszka független a **Gyakori javítások** fül
-Derítőfény-csúszkájától.
-
-## Hisztogram
-
-A szerkesztő alatt a **hisztogram** mutatja a kép fényeloszlását, mellette
-pedig a felvétel adatai: a fényképezőgép neve, a gyújtótávolság (és ennek
-kisfilmre átszámított értéke), a záridő, a rekesz és az ISO-érzékenység.
-Ha a fájlban nincs EXIF-információ, ezt írja: „Nincs elérhető EXIF-adat."
-
-A vaku adata **nem** itt van, hanem a Tulajdonságok panelen — az eredeti
-Picasában is ott volt.
-
-## Effekt-térszelvény
-
-Ez a PicasaPy saját nézete, az eredeti Picasában nincs Effekt-térszelvény. A
-hisztogram fölötti kis doboz lassan forgó 3D felületen mutatja, mit csinál a
-képpel a szerkesztett effekt, illetve a fotó teljes szerkesztési lánca.
-
-A **Nézet ▸ Effekt-térszelvény** almenüben a **Mindig** minden nézőképnél
-megjeleníti, a **Szerkesztés közben** a szerkesztőpanel minden fülén mutatja
-(Gyakori javítások, Finomhangolás és az effektrácsos fülök; ez az alapérték), a
-**Soha** pedig elrejti. Szerkesztett effekt nélkül a doboz a fotó teljes
-láncát mutatja, üres láncnál az egyenes átlót és a „Nincs alkalmazott effekt”
-feliratot.
-
-Öt nézettípus van:
-
-- **Tónus-felület:** vízszintesen a bemenő fényesség, magasságban a kimenő
-  fényesség, hátrafelé a csúszka teljes tartománya. A narancs vonal a
-  csúszka mostani állása. Ha a lánc színt is tol, helyette külön piros,
-  zöld és kék vonal látszik.
-- **Színkocka:** az RGB-színtér rácsa. Minden pont oda kerül és olyan színű
-  lesz, ahová és amilyenre az effekt viszi; a szaggatott kocka az eredeti
-  színtér.
-- **Képsík-térkép:** a kép felülnézete, a magasság mutatja, hol és mennyire
-  hat az effekt.
-- **Pontválasz:** mit csinál az effekt egyetlen fényes képponttal:
-  homályosításnál szétfolyó domb, élesítésnél sötét gyűrű is lehet körülötte.
-- **Szemcse-domborzat:** egy egyszínű szürke felület eltérése az effekt után.
-
-Több csúszkás effektnél (például a Finomhangolás négy csúszkája) a
-mélységtengelyre mindig az utoljára mozgatott csúszka kerül, a neve a doboz
-alsó sorában olvasható. Vegyes láncnál a fejléc kis gombjával válthatsz a
-láncban előforduló nézettípusok között. A helyi tónusleképezések (például a
-HDR-szerű és az Orton-szerű) és az automatikus effektek a
-fotó kicsinyített változatán mérődnek, ezért ezek a térszelvények
-közelítések. Ahol a felületnek nincs értelme (vágás, keret, kiegyenesítés),
-a doboz ezt kiírja.
-
-A dobozra kattintva a forgás megáll, újabb kattintásra indul; lenyomott
-egérgombbal vízszintesen húzva kézzel forgathatod. A **3D** gomb is a
-forgást állítja meg vagy indítja, és a program megjegyzi az állapotát.
-
-## Visszavonás
-
-A nézőben lévő **Visszavonás** és **Újra** gomb lépésenként veszi vissza,
-illetve állítja helyre a szerkesztéseket. A **Kép ▸ Összes szerkesztés
-visszavonása** egy lépésben törli az összes szerkesztést a kijelölt
-képekről.
+**Undo** and **Redo** in the viewer move backward and forward through
+edits one step at a time. The button names the step without a colon, for
+example "Undo Straighten" or "Redo Crop", as in the original Picasa. **Picture** ▸ **Undo All Edits** removes all
+edits from the selected pictures in one step.
